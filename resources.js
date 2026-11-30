@@ -48,8 +48,16 @@ const studentResources = [
     
 
     { name: "Learn Pandas - Kaggle", url: "https://www.kaggle.com/learn/pandas", description: "Practice pandas with these tutorials and exercises", section: "Foundations of AI", tag: "exercises" },
-    { name: "Harvard's Introduction to AI", url: "https://cs50.harvard.edu/ai/", description: "Harvard's course on Artificial Intelligence with", section: "Foundations of AI", tag: "course" },
+    { name: "Harvard's Introduction to AI", url: "https://cs50.harvard.edu/ai/", description: "Harvard's course on Artificial Intelligence with Python", section: "Foundations of AI", tag: "course" },
+    { name: "Machine Learning Crash Course", url: "https://developers.google.com/machine-learning/crash-course", description: "Google's crash course on common data science and AI topics", section: "Foundations of AI", tag: "course" },
+    { name: "Pandas Exercises", url: "https://github.com/guipsamora/pandas_exercises", description: "Practice pandas with datasets", section: "Foundations of AI", tag: "exercises" },
+    { name: "TensorFlow Playground", url: "https://playground.tensorflow.org/#activation=tanh&batchSize=10&dataset=circle&regDataset=reg-plane&learningRate=0.03&regularizationRate=0&noise=0&networkShape=4,2&seed=0.22059&showTestData=false&discretize=false&percTrainData=50&x=true&y=true&xTimesY=false&xSquared=false&ySquared=false&cosX=false&sinX=false&cosY=false&sinY=false&collectStats=false&problem=classification&initZero=false&hideText=false", description: "Visualize a neural network", section: "Foundations of AI", tag: "tool" },
+    { name: "Guess the Correlation", url: "https://guessthecorrelation.com/", description: "Guess the r value based on the scatterplot", section: "Foundations of AI", tag: "game" },
+    { name: "Data Crime Stories", url: "https://github.com/ahmadvh/Data-Crime-Stories", description: "Can you solve these cases with Python?", section: "Foundations of AI", tag: "game" },
+    { name: "Essence of Linear Algebra - 3Blue1Brown", url: "https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab", description: "Learn basic linear algebra concepts", section: "Foundations of AI", tag: "course" },
+    { name: "Practical Deep Learning", url: "https://course.fast.ai/", description: "Free course on machine learning with Python", section: "Foundations of AI", tag: "course" },
 
+    
     { name: "Advent of Code", url: "https://adventofcode.com/", description: "Solve these 25 programming problems leading up to December 25th or work through previous years' challenges", section: "Looking for a Challenge?", tag: "exercises" },
     { name: "LeetCode", url: "https://leetcode.com/", description: "Practice for interviews in any language by solving these programming challenges in shorter runtime than peers", section: "Looking for a Challenge?", tag: "exercises" },
     { name: "HackerRank", url: "https://www.hackerrank.com/", description: "Similar to LeetCode", section: "Looking for a Challenge?", tag: "exercises" },
