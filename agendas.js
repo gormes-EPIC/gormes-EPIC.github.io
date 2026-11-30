@@ -56,6 +56,7 @@ const agendas = {
     "Data-Structures-and-Algorithms": [
     ],
     "Software-Engineering": [ 
+        "2026-12-02",
         "2026-11-30",
         "2026-11-19",
         "2026-11-17",

@@ -30,9 +30,14 @@ const studentResources = [
     { name: "Java Tutor", url: "https://pythontutor.com/java.html#", description: "Step through code and see your variables in your Java Program", section: "Data Structures and Algorithms", tag: "tool" },
     { name: "CodingBat Java", url: "https://codingbat.com/java", description: "Practice Java programming with these problems", section: "Data Structures and Algorithms", tag: "exercises" },
     { name: "Exercism", url: "https://exercism.org/", description: "Practice programming in any language", section: "Data Structures and Algorithms", tag: "exercises" },
+    { name: "Kattis", url: "https://open.kattis.com/", description: "Solve small programming challenges in Java", section: "Data Structures and Algorithms", tag: "exercises" },
     { name: "CSAwesome", url: "https://runestone.academy/ns/books/published/csawesome/index.html", description: "Interactive textbook on Java fundamentals", section: "Data Structures and Algorithms", tag: "course" },
+    { name: "Robocode", url: "https://robocode.sourceforge.io/", description: "Practice programming in Java to battle others using robots", section: "Data Structures and Algorithms", tag: "game" },
+    { name: "AlgoRythmics", url: "https://www.youtube.com/@AlgoRythmics/videos", description: "Watch dancers act out common sorting algorithms", section: "Data Structures and Algorithms", tag: "course" },
+    { name: "Open Data Structures", url: "https://opendatastructures.org/ods-java/", description: "Online textbook on common data structures in Java", section: "Data Structures and Algorithms", tag: "course" },
+    { name: "Think Data Structures", url: "https://greenteapress.com/thinkdast/html/index.html", description: "Another free online textbook", section: "Data Structures and Algorithms", tag: "course" },
 
-
+    
     { name: "Learn Git Branching", url: "https://learngitbranching.js.org/", description: "Visualize Git commands to practice branching", section: "Software Engineering", tag: "game" },
     { name: "SQLBolt", url: "https://sqlbolt.com/", description: "Learn SQL queries with this interactive site", section: "Software Engineering", tag: "exercises" },
     { name: "SQL Murder Mystery", url: "https://mystery.knightlab.com/", description: "Practice SQL queries by solving this murder mystery", section: "Software Engineering", tag: "game" },
@@ -55,6 +60,7 @@ const studentResources = [
     { name: "roadmap.sh", url: "https://roadmap.sh/", description: "Find topics and courses associated with CS careers", section: "Study Tools", tag: "tool" },
 
     { name: "Simon Tatham's Portable Puzzle Collection", url: "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/", description: "Logic puzzles to practice computational thinking", section: "Just for Fun!", tag: "game" },
+    { name: "Turing Machine Game", url: "https://www.turingmachine.info/", description: "Logic puzzle game where you create code with punchcards", section: "Just for Fun!", tag: "game" },
     { name: "Nand Game", url: "https://nandgame.com/", description: "Build your own computer using nand gates", section: "Just for Fun!", tag: "game" },
     { name: "VIM Adventures", url: "https://vim-adventures.com/", description: "Practice VIM commands while playing a game", section: "Just for Fun!", tag: "game" },
     { name: "RegEx Crossword", url: "https://regexcrossword.com/", description: "Solve crosswords that fulfill regex expressions", section: "Just for Fun!", tag: "game" },
