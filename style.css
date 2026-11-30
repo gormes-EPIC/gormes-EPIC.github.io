@@ -2673,3 +2673,131 @@ body:not([class*="-mode"]) .unit-section .unit-heading.unit-panel:hover {
     padding: 0;
 }
 .class-banner-outline svg { display: block; }
+
+/* --- Old School with the redesign: text only. No photos, gradients, or icons; plain classic links
+   and buttons. (Images inside lab pages stay, since they're part of the lesson.) --- */
+body.oldschool-mode .class-banner,
+body.oldschool-mode .class-tile {
+    background-image: none !important; /* The photo is set inline, so this needs !important */
+    background-color: transparent;
+}
+body.oldschool-mode .class-banner::before,
+body.oldschool-mode .class-tile::before { display: none; }
+
+/* Banner: black Times title on white, with a classic rule underneath */
+body.oldschool-mode .class-banner {
+    color: #000000;
+    border-bottom: 2px groove #c0c0c0;
+}
+body.oldschool-mode .class-banner-title {
+    color: #000000;
+    font-family: "Times New Roman", Times, serif;
+    font-weight: bold;
+    text-transform: none;
+    bottom: 0.1em;
+}
+body.oldschool-mode .class-banner a.class-banner-back,
+body.oldschool-mode .class-banner-search-label,
+body.oldschool-mode .class-banner-input,
+body.oldschool-mode .class-banner .class-banner-outline {
+    border-radius: 0;
+    corner-shape: round;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    font-family: Arial, Helvetica, sans-serif;
+}
+body.oldschool-mode .class-banner a.class-banner-back,
+body.oldschool-mode .class-banner a.class-banner-back:visited {
+    height: auto;
+    padding: 0;
+    border: none;
+    background: none;
+    color: #0000ee;
+    text-decoration: underline;
+    font-family: "Times New Roman", Times, serif;
+    font-size: 1rem;
+}
+body.oldschool-mode .class-banner-input {
+    height: auto;
+    padding: 2px 4px;
+    border: 2px inset #c0c0c0;
+    background: #ffffff;
+    color: #000000;
+}
+body.oldschool-mode .class-banner-search-label,
+body.oldschool-mode .class-banner .class-banner-outline {
+    height: auto;
+    width: auto;
+    padding: 2px 8px;
+    border: 2px outset #f0f0f0;
+    background: #dddddd;
+    color: #000000;
+    font-size: 0.8rem;
+}
+/* The outline button says "Outline" instead of showing the three-line icon */
+body.oldschool-mode .class-banner-outline svg { display: none; }
+body.oldschool-mode .class-banner-outline::after { content: "Outline"; }
+
+/* Home page: the classes are plain blue underlined links */
+body.oldschool-mode .class-tile,
+body.oldschool-mode a.class-tile:visited {
+    aspect-ratio: auto;
+    padding: 0.25rem 0;
+    border: none;
+    border-radius: 0;
+    color: #0000ee;
+    text-decoration: underline;
+    box-shadow: none;
+    transform: none;
+}
+body.oldschool-mode .class-tile:hover { transform: none; box-shadow: none; }
+body.oldschool-mode .class-tile-title {
+    font-family: "Times New Roman", Times, serif;
+    font-size: 1.25rem;
+    font-weight: normal;
+    text-transform: none;
+}
+body.oldschool-mode .hub-grid { gap: 0.5rem 2rem; }
+
+/* No unit, agenda, type, or warm-up icons */
+body.oldschool-mode .unit-icon,
+body.oldschool-mode .type-dot { display: none; }
+body.oldschool-mode .unit-number {
+    font-family: "Times New Roman", Times, serif;
+    font-weight: bold;
+    font-size: 1.6rem;
+    transform: none;
+}
+
+/* --- Star Wars with the redesign: no photos on the banner or class tiles. They're see-through, so
+   the starfield shows behind the yellow Star Jedi titles. --- */
+body.starwars-mode .class-banner,
+body.starwars-mode .class-tile {
+    background-image: none !important; /* The photo is set inline, so this needs !important */
+    background-color: transparent;
+}
+body.starwars-mode .class-banner::before,
+body.starwars-mode .class-tile::before { display: none; }
+body.starwars-mode .class-banner { border-bottom: 1px solid #2a3050; }
+body.starwars-mode .class-banner-title {
+    text-shadow: 0 0 12px rgba(255, 232, 31, 0.35);
+    /* Star Jedi sits lower in its line than Uni Sans, so lift it to keep the letters off the
+       bottom edge (where the banner trims anything below it) */
+    bottom: 0.06em;
+}
+body.starwars-mode .class-tile { border-color: #2a3050; }
+body.starwars-mode .class-tile:hover,
+body.starwars-mode .class-tile:focus-visible {
+    border-color: #4fc3f7;
+    box-shadow: 0 0 8px rgba(79, 195, 247, 0.7), 0 0 2px #ffffff inset;
+}
+body.starwars-mode .class-tile-title {
+    font-family: "Star Jedi", "Liberation Sans", sans-serif;
+    font-weight: normal;
+    text-transform: lowercase; /* Star Jedi's capitals are swash shapes; its lowercase are the plain caps */
+    letter-spacing: 0.04em;
+    color: #ffe81f;
+}
+/* Star Wars: the unit and agenda panels are a blue-gray that goes with the navy and lightsaber colors */
+body.starwars-mode .unit-section .unit-heading.unit-panel,
+body.starwars-mode .unit-section .unit-heading.unit-panel:hover { background: #7c89a6; }
