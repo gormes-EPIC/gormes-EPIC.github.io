@@ -3,11 +3,12 @@
 **This assignment is under construction for the 26-27 school year.**
 
 ## Objectives
-1. Calculate measures of center (mean, median, mode) and spread (range, standard deviation) for a dataset.
-2. Represent data as vectors and matrices, and identify their dimensions.
-3. Perform basic matrix operations, including addition, scalar multiplication, and transposition.
-4. Describe how transformations such as scaling, rotation, and reflection change a set of points.
-5. Use a Venn diagram to organize data and find probabilities.
+1. Calculate measures of center (mean, median, mode) and spread (range, standard deviation), and explain how missing values change them.
+2. Summarize data by group with counts, totals, averages, and rates, and choose a chart that fits a question.
+3. Represent data and images as vectors and matrices, and identify their dimensions.
+4. Perform basic matrix operations, including addition, scalar multiplication, and transposition, and crop, compress, flip, and rotate a grid of pixels.
+5. Describe how transformations such as scaling, rotation, and reflection change a set of points.
+6. Use a Venn diagram to organize data and find probabilities.
 
 ## Exercise 1
 
@@ -88,6 +89,83 @@ Both classes have the same mean. Which class has the larger standard deviation? 
 
 ## Exercise 6
 
+A student's quiz scores are 8, 10, *missing*, 6, *missing*. They were absent for the two missing quizzes.
+
+1. Find the mean of the scores you have.
+2. Find the mean if you fill each missing score with 0.
+3. Which mean better describes how the student does on quizzes?
+
+<details>
+<summary>Click here to view the answer</summary>
+
+1. $(8 + 10 + 6) / 3 = 24 / 3 = 8$
+2. $(8 + 10 + 0 + 6 + 0) / 5 = 24 / 5 = 4.8$
+3. **The first one (8).** Filling with 0 treats "absent" like "scored zero" and drags the mean down. How you handle missing values can change your results.
+
+</details>
+
+## Exercise 7
+
+Six World Cup matches:
+
+| Team | Goals |
+| --- | --- |
+| Brazil | 3 |
+| Germany | 1 |
+| Brazil | 1 |
+| Germany | 4 |
+| Brazil | 2 |
+| Italy | 0 |
+
+Group the rows by team. For each team, find the **count** of matches, the **total** goals, and the **average** goals per match. Which team is "best"?
+
+<details>
+<summary>Click here to view the answer</summary>
+
+| Team | Count | Total | Average |
+| --- | --- | --- | --- |
+| Brazil | 3 | 6 | 2 |
+| Germany | 2 | 5 | 2.5 |
+| Italy | 1 | 0 | 0 |
+
+It depends on what "best" means. Brazil scored the **most goals**, but Germany scored the **most per match**.
+
+</details>
+
+## Exercise 8
+
+1. Team A won 40 of its 80 matches. Team B won 25 of its 40 matches. Which team is more successful?
+2. A country won 6 of its 8 matches when it hosted the World Cup, and 20 of its 50 matches everywhere else. Find both win rates. Does this prove hosts have an advantage?
+
+<details>
+<summary>Click here to view the answer</summary>
+
+1. Team A has more wins, but Team B has a higher **win rate**: $\frac{25}{40} = 62.5\%$ vs. $\frac{40}{80} = 50\%$. Rates make teams fair to compare when they played different numbers of matches.
+2. Home: $\frac{6}{8} = 75\%$. Away: $\frac{20}{50} = 40\%$. It **suggests** an advantage, but 8 matches is a small sample. Check other host countries before you decide.
+
+</details>
+
+## Exercise 9
+
+Choose the best chart (bar chart, line graph, histogram, or scatter plot) for each question.
+
+1. How did ticket sales change each month this year?
+2. Which of 5 countries has the highest average goals per match?
+3. How are the heights of 200 students spread out?
+4. Do students who study longer get higher test scores?
+
+<details>
+<summary>Click here to view the answer</summary>
+
+1. **Line graph** (change over time)
+2. **Bar chart** (comparing categories)
+3. **Histogram** (the distribution of one variable)
+4. **Scatter plot** (the relationship between two variables)
+
+</details>
+
+## Exercise 10
+
 A dataset describes three houses using three features: number of bedrooms, number of bathrooms, and square footage.
 
 | House | Bedrooms | Bathrooms | Square Feet |
@@ -111,7 +189,7 @@ A dataset describes three houses using three features: number of bedrooms, numbe
 
 </details>
 
-## Exercise 7
+## Exercise 11
 
 Give the dimensions (rows × columns) of each of the following.
 
@@ -128,7 +206,7 @@ Remember: dimensions are always written as **rows × columns**.
 
 </details>
 
-## Exercise 8
+## Exercise 12
 
 A grayscale image is 28 pixels tall and 28 pixels wide. Each pixel stores one brightness value.
 
@@ -145,7 +223,26 @@ A grayscale image is 28 pixels tall and 28 pixels wide. Each pixel stores one br
 
 </details>
 
-## Exercise 9
+## Exercise 13
+
+A color photo is 400 pixels tall and 600 pixels wide. Each pixel stores 3 values: red, green, and blue (RGB), each from 0 to 255.
+
+1. What is the shape of the image array, written as (height, width, channels)?
+2. How many numbers are needed to store the whole image?
+3. What color is each pixel? $[255, 0, 0]$, $[0, 0, 0]$, $[255, 255, 255]$, $[255, 255, 0]$
+
+<details>
+<summary>Click here to view the answer</summary>
+
+1. $(400, 600, 3)$
+2. $400 \cdot 600 \cdot 3 = 720{,}000$ numbers
+3. Red, black, white, and yellow (red + green light makes yellow)
+
+`plt.imread()` loads `.png` files with values from 0 to 1 instead, so red is $[1, 0, 0]$.
+
+</details>
+
+## Exercise 14
 
 Use the matrices below to answer the question.
 
@@ -162,9 +259,9 @@ $A + B = \begin{bmatrix} 1 + 5 & 2 + 0 \cr 3 + (-1) & 4 + 2 \end{bmatrix} = \beg
 
 </details>
 
-## Exercise 10
+## Exercise 15
 
-Using the same matrices $A$ and $B$ from Exercise 9, find $3A$ and $2A - B$.
+Using the same matrices $A$ and $B$ from Exercise 14, find $3A$ and $2A - B$.
 
 <details>
 <summary>Click here to view the answer</summary>
@@ -177,7 +274,24 @@ $2A - B = \begin{bmatrix} 2 & 4 \cr 6 & 8 \end{bmatrix} - \begin{bmatrix} 5 & 0 
 
 </details>
 
-## Exercise 11
+## Exercise 16
+
+A tiny grayscale image has brightness values from 0 (black) to 255 (white):
+
+$G = \begin{bmatrix} 100 & 200 \cr 50 & 250 \end{bmatrix}$
+
+1. Find $0.5G$. What happens to the image?
+2. Find $1.2G$. What problem do you run into?
+
+<details>
+<summary>Click here to view the answer</summary>
+
+1. $0.5G = \begin{bmatrix} 50 & 100 \cr 25 & 125 \end{bmatrix}$. Every pixel is half as bright, so the image gets **darker**.
+2. $1.2G = \begin{bmatrix} 120 & 240 \cr 60 & 300 \end{bmatrix}$. The image gets brighter, but $300$ is above the max of $255$. It gets cut off to $255$ (pure white).
+
+</details>
+
+## Exercise 17
 
 Find the transpose of $C = \begin{bmatrix} 1 & 2 & 3 \cr 4 & 5 & 6 \end{bmatrix}$. How do the dimensions change?
 
@@ -190,7 +304,7 @@ The rows become columns, so the dimensions change from $2 \times 3$ to $3 \times
 
 </details>
 
-## Exercise 12
+## Exercise 18
 
 Can you add a $2 \times 3$ matrix to a $3 \times 2$ matrix? Why or why not?
 
@@ -201,7 +315,43 @@ Can you add a $2 \times 3$ matrix to a $3 \times 2$ matrix? Why or why not?
 
 </details>
 
-## Exercise 13
+## Exercise 19
+
+The image from Exercise 13 has shape $(400, 600, 3)$. Give the shape of each new image.
+
+1. A 100 × 100 crop from the top right corner. Which rows and columns does it keep?
+2. Keep every other row and every other column. What fraction of the pixels is left?
+3. Keep every 4th row and every 4th column.
+
+<details>
+<summary>Click here to view the answer</summary>
+
+1. $(100, 100, 3)$. It keeps rows 0 to 99 and the **last** 100 columns (500 to 599).
+2. $(200, 300, 3)$. Half the rows times half the columns leaves $\frac{1}{4}$ of the pixels.
+3. $(100, 150, 3)$, which is $\frac{1}{16}$ of the pixels. Fewer pixels make the image look more pixelated.
+
+</details>
+
+## Exercise 20
+
+Think of this matrix as a tiny image, where each number is one pixel:
+
+$M = \begin{bmatrix} 1 & 2 & 3 \cr 4 & 5 & 6 \end{bmatrix}$
+
+1. Flip it left to right.
+2. Flip it upside down.
+3. Rotate it 90° counterclockwise. What are its new dimensions?
+
+<details>
+<summary>Click here to view the answer</summary>
+
+1. $\begin{bmatrix} 3 & 2 & 1 \cr 6 & 5 & 4 \end{bmatrix}$
+2. $\begin{bmatrix} 4 & 5 & 6 \cr 1 & 2 & 3 \end{bmatrix}$
+3. $\begin{bmatrix} 3 & 6 \cr 2 & 5 \cr 1 & 4 \end{bmatrix}$, which is $3 \times 2$. The last column became the top row.
+
+</details>
+
+## Exercise 21
 
 A triangle has corners at $(1, 1)$, $(3, 1)$, and $(1, 2)$. Every point is **scaled by 2** (both coordinates are multiplied by 2).
 
@@ -216,7 +366,7 @@ A triangle has corners at $(1, 1)$, $(3, 1)$, and $(1, 2)$. Every point is **sca
 
 </details>
 
-## Exercise 14
+## Exercise 22
 
 Reflect the point $(2, 3)$:
 
@@ -231,7 +381,7 @@ Reflect the point $(2, 3)$:
 
 </details>
 
-## Exercise 15
+## Exercise 23
 
 Rotating a point 90° counterclockwise around the origin moves $(x, y)$ to $(-y, x)$.
 
@@ -246,7 +396,7 @@ The distance does **not** change. Both points are $\sqrt{10}$ away from the orig
 
 </details>
 
-## Exercise 16
+## Exercise 24
 
 For each change below, name the transformation (scaling, rotation, or reflection).
 
@@ -263,7 +413,7 @@ For each change below, name the transformation (scaling, rotation, or reflection
 
 </details>
 
-## Exercise 17
+## Exercise 25
 
 A spam filter checks 50 emails for two words.
 

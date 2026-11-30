@@ -25,7 +25,7 @@ const studentResources = [
     { name: "Code Wars", url: "https://www.codewars.com/", description: "Python katas at multiple difficulty levels", section: "Pi's and Python", tag: "exercises" },
     { name: "Code Combat", url: "https://codecombat.com/play", description: "Learn Python or JavaScript by defeating dungeons", section: "Pi's and Python", tag: "exercises" },
     { name: "How to Think Like a Computer Scientist", url: "https://runestone.academy/ns/books/published/thinkcspy/index.html", description: "Online textbook and interactive modules to learn and practice Python", section: "Pi's and Python", tag: "course" },
-    
+    { name: "Automate the Boring Stuff with Python", url: "https://automatetheboringstuff.com/3e/", description: "Online version of the textbook that includes projects and exercises", section: "Pi's and Python", tag: "course" },
 
     { name: "Java Tutor", url: "https://pythontutor.com/java.html#", description: "Step through code and see your variables in your Java Program", section: "Data Structures and Algorithms", tag: "tool" },
     { name: "CodingBat Java", url: "https://codingbat.com/java", description: "Practice Java programming with these problems", section: "Data Structures and Algorithms", tag: "exercises" },
@@ -54,10 +54,12 @@ const studentResources = [
     { name: "Unfog", url: "https://unfogtimer.com", description: "Prioritize your tasks and use a timer to keep you on track", section: "Study Tools", tag: "tool" },
     { name: "roadmap.sh", url: "https://roadmap.sh/", description: "Find topics and courses associated with CS careers", section: "Study Tools", tag: "tool" },
 
+    { name: "Simon Tatham's Portable Puzzle Collection", url: "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/", description: "Logic puzzles to practice computational thinking", section: "Just for Fun!", tag: "game" },
     { name: "Nand Game", url: "https://nandgame.com/", description: "Build your own computer using nand gates", section: "Just for Fun!", tag: "game" },
     { name: "VIM Adventures", url: "https://vim-adventures.com/", description: "Practice VIM commands while playing a game", section: "Just for Fun!", tag: "game" },
     { name: "RegEx Crossword", url: "https://regexcrossword.com/", description: "Solve crosswords that fulfill regex expressions", section: "Just for Fun!", tag: "game" },
     { name: "RegexOne", url: "https://regexone.com/", description: "Learn regular expressions with this interactive site", section: "Just for Fun!", tag: "exercises" },
+    { name: "Regex Golf", url: "https://alf.nu/RegexGolf?world=regex&level=r00", description: "Solve these regular expressions in the fewest number of characters", section: "Just for Fun!", tag: "exercises" },
 
     { name: "Nand to Tetris", url: "https://www.nand2tetris.org/", description: "Online course about building Tetris using nand gates", section: "Just for Fun!", tag: "course" },
     { name: "MOOC.FI", url: "https://www.mooc.fi/en/courses/", description: "Online courses by the University of Helsinki", section: "Just for Fun!", tag: "course" },

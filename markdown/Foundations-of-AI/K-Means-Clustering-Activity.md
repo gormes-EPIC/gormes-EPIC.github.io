@@ -1,7 +1,5 @@
 # K-Means Clustering Activity
 
-**This assignment is under construction for the 26-27 school year.**
-
 ## Objectives
 1. Explain how K-Means groups data points by distance to cluster centers.
 2. Scale features so each one counts equally when measuring distance.

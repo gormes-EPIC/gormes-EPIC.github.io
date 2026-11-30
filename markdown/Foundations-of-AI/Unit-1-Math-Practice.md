@@ -1,13 +1,12 @@
 # Unit 1 Math Practice
 
-**This assignment is under construction for the 26-27 school year.**
-
-
 ## Objectives
-1. Interpret the slope and intercept of a line, and use $y = mx + b$ to make predictions.
-2. Calculate the probability of simple, combined, and conditional events.
-3. Compute a loss value, such as mean squared error, to measure how far predictions are from actual values.
-4. Explain how optimization adjusts model parameters step by step to reduce loss.
+1. Interpret the slope, intercept, and weights of a linear model, and use it to make predictions.
+2. Encode categories and scale features so a model can compare them fairly.
+3. Calculate distances and centroids, and use them to cluster and classify points.
+4. Compute loss values (MSE and MAE), and explain how learning rate and epochs affect optimization.
+5. Calculate probabilities, and use a confusion matrix to find accuracy, precision, recall, and F1 score.
+6. Interpret correlation coefficients, F-scores, p-values, and explained variance.
 
 ## Exercise 1
 
@@ -64,6 +63,272 @@ A phone's battery level is modeled by $y = -12x + 100$, where $x$ is the number 
 
 ## Exercise 4
 
+A linear regression model can use more than one feature. Each feature gets its own **weight** (slope). A model predicts flight prices in rupees (₹):
+
+$$\text{price} = 4000 + 300 \cdot \text{duration} - 60 \cdot \text{days left} + 45000 \cdot \text{business}$$
+
+duration is in hours, days left is the number of days until the flight, and business is 1 for Business class and 0 for Economy.
+
+1. Predict the price of a 2 hour Economy flight booked 10 days early.
+2. Predict the price of the same flight in Business class.
+3. What does the weight $-60$ mean?
+
+<details>
+<summary>Click here to view the answer</summary>
+
+1. $4000 + 300(2) - 60(10) + 45000(0) = 4000$, so **₹4,000**
+2. Same, plus $45000$: **₹49,000**
+3. Each extra day you book ahead **lowers the price by ₹60**.
+
+</details>
+
+## Exercise 5
+
+A dataset has a `city` column with three values: Delhi, Mumbai, and Chennai.
+
+1. **Label encoding** turns them into Delhi = 0, Mumbai = 1, Chennai = 2. Why could this confuse a linear regression model?
+2. Write the **one-hot encoded** columns for each city.
+3. `stops` has the values zero, one, and two_or_more. Why is it OK to turn this column into 0, 1, 2?
+
+<details>
+<summary>Click here to view the answer</summary>
+
+1. The model treats the numbers as amounts, so it thinks Chennai is "twice" Mumbai. Cities don't have an order like that.
+2. One-hot encoding:
+
+| city | city_Delhi | city_Mumbai | city_Chennai |
+| --- | --- | --- | --- |
+| Delhi | 1 | 0 | 0 |
+| Mumbai | 0 | 1 | 0 |
+| Chennai | 0 | 0 | 1 |
+
+3. Stops have a real order and size: 2 stops really is more than 1.
+
+</details>
+
+## Exercise 6
+
+Find the distance between the points $(1, 2)$ and $(4, 6)$.
+
+Use the distance formula $d = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}$
+
+<details>
+<summary>Click here to view the answer</summary>
+
+$d = \sqrt{(4 - 1)^2 + (6 - 2)^2} = \sqrt{9 + 16} = \sqrt{25} = 5$
+
+</details>
+
+## Exercise 7
+
+A K-Means cluster has three points: $(1, 2)$, $(3, 4)$, and $(5, 0)$.
+
+1. Find the **centroid** (the average of the points).
+2. Find the cluster's **inertia**: the sum of the squared distances from each point to the centroid.
+
+<details>
+<summary>Click here to view the answer</summary>
+
+1. Average the x's and the y's: $\left(\frac{1 + 3 + 5}{3}, \frac{2 + 4 + 0}{3}\right) = (3, 2)$
+2. Squared distances to $(3, 2)$:
+
+| Point | Squared distance |
+| --- | --- |
+| $(1, 2)$ | $(-2)^2 + 0^2 = 4$ |
+| $(3, 4)$ | $0^2 + 2^2 = 4$ |
+| $(5, 0)$ | $2^2 + (-2)^2 = 8$ |
+
+Inertia $= 4 + 4 + 8 = 16$
+
+</details>
+
+## Exercise 8
+
+A K-nearest neighbors (KNN) model predicts a new point's class by a **majority vote** of its K closest points. A new passenger is at $(2, 2)$.
+
+| Passenger | Point | Survived? |
+| --- | --- | --- |
+| A | $(1, 2)$ | yes |
+| B | $(2, 4)$ | no |
+| C | $(3, 3)$ | yes |
+| D | $(5, 2)$ | no |
+| E | $(2, 0.5)$ | no |
+
+Find the distance from the new passenger to each point. Then predict if they survive when K = 1, K = 3, and K = 5.
+
+<details>
+<summary>Click here to view the answer</summary>
+
+Sorted by distance: A $= 1$, C $= \sqrt{2} \approx 1.41$, E $= 1.5$, B $= 2$, D $= 3$
+
+| K | Nearest | Vote | Prediction |
+| --- | --- | --- | --- |
+| 1 | A | 1 yes | **survived** |
+| 3 | A, C, E | 2 yes, 1 no | **survived** |
+| 5 | all | 2 yes, 3 no | **did not survive** |
+
+Changing K can change the prediction.
+
+</details>
+
+## Exercise 9
+
+Three passengers:
+
+| Passenger | Age | Fare |
+| --- | --- | --- |
+| A | 20 | 100 |
+| B | 60 | 100 |
+| C | 20 | 160 |
+
+1. Without scaling, which passenger is closer to A?
+2. Scale each value with a **z-score**: $z = \frac{x - \text{mean}}{\text{standard deviation}}$. Age has mean 30 and standard deviation 10. Fare has mean 50 and standard deviation 100.
+3. After scaling, which passenger is closer to A?
+
+<details>
+<summary>Click here to view the answer</summary>
+
+1. A to B $= 40$, A to C $= 60$. **B** looks closer, even though B is 40 years older.
+2. Scaled: A $= (-1, 0.5)$, B $= (3, 0.5)$, C $= (-1, 1.1)$
+3. A to B $= 4$, A to C $= 0.6$. Now **C** is closer. Without scaling, the feature with the bigger numbers (fare) controls the distance.
+
+</details>
+
+## Exercise 10
+
+A model made predictions for three data points. Calculate the mean squared error (MSE).
+
+| Actual | Predicted |
+| --- | --- |
+| 3 | 4 |
+| 5 | 5 |
+| 8 | 6 |
+
+Use the formula $\text{MSE} = \frac{1}{n}\sum (\text{actual} - \text{predicted})^2$
+
+<details>
+<summary>Click here to view the answer</summary>
+
+1. Errors: $3 - 4 = -1$, $5 - 5 = 0$, $8 - 6 = 2$
+2. Squared errors: $1, 0, 4$
+3. Sum: $5$
+4. Divide by $n = 3$: $\text{MSE} = \frac{5}{3} \approx 1.67$
+
+</details>
+
+## Exercise 11
+
+Two models predict the same three values. The actual values are 10, 20, and 30.
+
+- Model A predicts: 12, 18, 30
+- Model B predicts: 10, 20, 36
+
+Calculate the MSE and the **mean absolute error** (MAE) for each model. Which model is better?
+
+Use the formula $\text{MAE} = \frac{1}{n}\sum |\text{actual} - \text{predicted}|$
+
+<details>
+<summary>Click here to view the answer</summary>
+
+| Model | Errors | MSE | MAE |
+| --- | --- | --- | --- |
+| A | $2, 2, 0$ | $\frac{8}{3} \approx 2.67$ | $\frac{4}{3} \approx 1.33$ |
+| B | $0, 0, 6$ | $\frac{36}{3} = 12$ | $\frac{6}{3} = 2$ |
+
+**Model A** is better on both. MSE punishes Model B's one big miss much more because it squares the errors. MAE is easier to read: Model A is off by about 1.33 on average, in the same units as the data.
+
+</details>
+
+## Exercise 12
+
+A line $y = 2x + 1$ is used to predict the data points $(1, 4)$, $(2, 5)$, and $(3, 7)$. Calculate the MSE.
+
+<details>
+<summary>Click here to view the answer</summary>
+
+1. Predictions: $2(1) + 1 = 3$, $2(2) + 1 = 5$, $2(3) + 1 = 7$
+2. Errors: $4 - 3 = 1$, $5 - 5 = 0$, $7 - 7 = 0$
+3. Squared errors: $1, 0, 0$
+4. $\text{MSE} = \frac{1}{3} \approx 0.33$
+
+</details>
+
+## Exercise 13
+
+Why do we **square** the errors when calculating loss instead of just adding them up? Use a model with errors of $+5$ and $-5$ as an example.
+
+<details>
+<summary>Click here to view the answer</summary>
+
+If you just add the errors, $+5$ and $-5$ cancel out to $0$, which makes the model look perfect even though both predictions were wrong. Squaring makes every error positive ($25 + 25 = 50$), so errors can't cancel each other out.
+
+</details>
+
+## Exercise 14
+
+A model has one parameter, $m$. Its loss is $L = (m - 3)^2$, and the slope of the loss at any value of $m$ is $2(m - 3)$.
+
+Gradient descent updates the parameter with this rule:
+
+$$\text{new } m = m - (\text{learning rate}) \cdot (\text{slope of loss})$$
+
+Start at $m = 7$ with a learning rate of $0.25$. Perform **three** update steps. What value is $m$ heading toward?
+
+<details>
+<summary>Click here to view the answer</summary>
+
+| Step | Current $m$ | Slope $2(m - 3)$ | New $m$ |
+| --- | --- | --- | --- |
+| 1 | 7 | 8 | $7 - 0.25(8) = 5$ |
+| 2 | 5 | 4 | $5 - 0.25(4) = 4$ |
+| 3 | 4 | 2 | $4 - 0.25(2) = 3.5$ |
+
+$m$ is heading toward **3**, where the loss is $0$ (its minimum). The steps get smaller as the model gets closer because the slope of the loss gets smaller.
+
+</details>
+
+## Exercise 15
+
+Repeat Exercise 14, starting at $m = 7$, but use a learning rate of $1$. Perform two update steps. What goes wrong?
+
+<details>
+<summary>Click here to view the answer</summary>
+
+1. Slope is $2(7 - 3) = 8$. New $m = 7 - 1(8) = -1$
+2. Slope is $2(-1 - 3) = -8$. New $m = -1 - 1(-8) = 7$
+
+The model jumps back and forth between $7$ and $-1$ forever and **never reaches the minimum** at 3. A learning rate that is too large overshoots. A learning rate that is too small would work, but would take many more steps.
+
+</details>
+
+## Exercise 16
+
+A model's loss was recorded after each **epoch** (one pass through the training data):
+
+50, 30, 18, 12, 10, 9.5, 9.4, 9.4
+
+Describe what is happening during training. When would it make sense to stop?
+
+<details>
+<summary>Click here to view the answer</summary>
+
+The loss drops a lot at first, then the improvements shrink. By the end, it has leveled off at about 9.4, which means the model has **converged**. Stop around epoch 7. More epochs won't improve the model.
+
+</details>
+
+## Exercise 17
+
+In your own words, explain how a model "learns" using loss and optimization. Use the words **parameters**, **loss**, and **step** in your answer.
+
+<details>
+<summary>Click here to view the answer</summary>
+
+Example answer: A model starts with some **parameters** (like the slope and intercept of a line). It makes predictions, and the **loss** measures how wrong those predictions are. Optimization looks at which direction would make the loss smaller and adjusts the parameters a small **step** in that direction. This repeats over and over until the loss stops going down.
+
+</details>
+
+## Exercise 18
+
 A bag has 4 red marbles and 6 blue marbles. You pick one marble at random. What is the probability that it is red?
 
 <details>
@@ -73,49 +338,7 @@ $P(\text{red}) = \frac{4}{10} = 0.4$
 
 </details>
 
-## Exercise 5
-
-You flip a coin and roll a standard six-sided die. What is the probability of getting heads **and** a 6?
-
-<details>
-<summary>Click here to view the answer</summary>
-
-The events are independent, so multiply their probabilities:
-
-$P(\text{heads and } 6) = \frac{1}{2} \cdot \frac{1}{6} = \frac{1}{12} \approx 0.083$
-
-</details>
-
-## Exercise 6
-
-You roll a standard six-sided die. What is the probability of rolling an even number **or** a number greater than 4?
-
-<details>
-<summary>Click here to view the answer</summary>
-
-- Even numbers: 2, 4, 6
-- Greater than 4: 5, 6
-
-Combine them without counting 6 twice: 2, 4, 5, 6. That's 4 outcomes out of 6.
-
-$P(\text{even or greater than } 4) = \frac{4}{6} = \frac{2}{3} \approx 0.67$
-
-</details>
-
-## Exercise 7
-
-Using the same bag from Exercise 4 (4 red, 6 blue), you pick two marbles **without putting the first one back**. What is the probability that both marbles are red?
-
-<details>
-<summary>Click here to view the answer</summary>
-
-After the first red marble is taken, there are only 3 red marbles left out of 9 total.
-
-$P(\text{both red}) = \frac{4}{10} \cdot \frac{3}{9} = \frac{12}{90} = \frac{2}{15} \approx 0.13$
-
-</details>
-
-## Exercise 8
+## Exercise 19
 
 A spam filter looked at 100 emails and recorded whether each one was spam and whether it contained the word "free."
 
@@ -140,131 +363,121 @@ Notice that answers 2 and 3 are different. With conditional probability, the ord
 
 </details>
 
-## Exercise 9
+## Exercise 20
 
-A model made predictions for three data points. Calculate the mean squared error (MSE).
+A model predicted survival for 150 passengers. "Positive" means *survived*.
 
-| Actual | Predicted |
-| --- | --- |
-| 3 | 4 |
-| 5 | 5 |
-| 8 | 6 |
+| | Predicted: did not survive | Predicted: survived |
+| --- | --- | --- |
+| **Actual: did not survive** | 80 (true negatives) | 10 (false positives) |
+| **Actual: survived** | 20 (false negatives) | 40 (true positives) |
 
-Use the formula $\text{MSE} = \frac{1}{n}\sum (\text{actual} - \text{predicted})^2$
+Find the:
+1. **Accuracy**: correct predictions ÷ all predictions
+2. **Precision**: of the passengers predicted to survive, the fraction who did. $\frac{TP}{TP + FP}$
+3. **Recall**: of the passengers who survived, the fraction the model caught. $\frac{TP}{TP + FN}$
+4. **F1 score**: $\frac{2 \cdot TP}{2 \cdot TP + FP + FN}$
 
 <details>
 <summary>Click here to view the answer</summary>
 
-1. Errors: $3 - 4 = -1$, $5 - 5 = 0$, $8 - 6 = 2$
-2. Squared errors: $1, 0, 4$
-3. Sum: $5$
-4. Divide by $n = 3$: $\text{MSE} = \frac{5}{3} \approx 1.67$
+1. Accuracy $= \frac{80 + 40}{150} = 0.8$
+2. Precision $= \frac{40}{40 + 10} = 0.8$
+3. Recall $= \frac{40}{40 + 20} \approx 0.67$
+4. F1 $= \frac{80}{80 + 10 + 20} = \frac{80}{110} \approx 0.73$
+
+Precision and recall are conditional probabilities, like Exercise 19: $P(\text{survived} \mid \text{predicted survived})$ and $P(\text{predicted survived} \mid \text{survived})$.
 
 </details>
 
-## Exercise 10
+## Exercise 21
 
-Two models predict the same three values. The actual values are 10, 20, and 30.
-
-- Model A predicts: 12, 18, 30
-- Model B predicts: 10, 20, 36
-
-Calculate the MSE for each model. Which model is better?
+In a group of 100 passengers, 90 did not survive. A lazy model always predicts "did not survive." Find its accuracy and its F1 score. What does this show?
 
 <details>
 <summary>Click here to view the answer</summary>
 
-- **Model A:** Squared errors $4, 4, 0$. $\text{MSE} = \frac{8}{3} \approx 2.67$
-- **Model B:** Squared errors $0, 0, 36$. $\text{MSE} = \frac{36}{3} = 12$
+- Accuracy $= \frac{90}{100} = 0.9$
+- It never predicts "survived," so $TP = 0$ and F1 $= 0$.
 
-**Model A** is better because it has the lower loss. Model B got two predictions exactly right, but squaring makes its one big miss count a lot. MSE punishes large errors much more than small ones.
+High accuracy can hide a useless model when one class is much bigger. F1 catches this.
 
 </details>
 
-## Exercise 11
+## Exercise 22
 
-A line $y = 2x + 1$ is used to predict the data points $(1, 4)$, $(2, 5)$, and $(3, 7)$. Calculate the MSE.
+Three models were scored on their training and testing data. Is each one overfit, underfit, or a good fit?
+
+| Model | Training accuracy | Testing accuracy |
+| --- | --- | --- |
+| A | 0.98 | 0.70 |
+| B | 0.82 | 0.80 |
+| C | 0.60 | 0.58 |
 
 <details>
 <summary>Click here to view the answer</summary>
 
-1. Predictions: $2(1) + 1 = 3$, $2(2) + 1 = 5$, $2(3) + 1 = 7$
-2. Errors: $4 - 3 = 1$, $5 - 5 = 0$, $7 - 7 = 0$
-3. Squared errors: $1, 0, 0$
-4. $\text{MSE} = \frac{1}{3} \approx 0.33$
+- **A: overfit.** Great on training data, much worse on new data. It memorized instead of learning.
+- **B: good fit.** High and about the same on both.
+- **C: underfit.** Low on both. It's too simple.
 
 </details>
 
-## Exercise 12
+## Exercise 23
 
-Why do we **square** the errors when calculating loss instead of just adding them up? Use a model with errors of $+5$ and $-5$ as an example.
+The **correlation coefficient** $r$ goes from $-1$ to $1$. The sign gives the direction, and the size gives the strength. A **p-value** under 0.05 means the relationship is unlikely to be random chance.
+
+Interpret these results for Titanic passengers:
+
+| Feature vs. survived | $r$ | p-value |
+| --- | --- | --- |
+| `fare` | 0.26 | 0.000001 |
+| `age` | -0.08 | 0.02 |
 
 <details>
 <summary>Click here to view the answer</summary>
 
-If you just add the errors, $+5$ and $-5$ cancel out to $0$, which makes the model look perfect even though both predictions were wrong. Squaring makes every error positive ($25 + 25 = 50$), so errors can't cancel each other out.
+- **`fare`:** weak positive. Higher fares went with more survival, and it's not chance.
+- **`age`:** very weak negative. Older passengers survived slightly less. The p-value says it's real, but it's tiny.
+
+A small p-value means a relationship is real, **not** that it's strong.
 
 </details>
 
-## Exercise 13
+## Exercise 24
 
-A model has one parameter, $m$. Its loss is $L = (m - 3)^2$, and the slope of the loss at any value of $m$ is $2(m - 3)$.
+An **ANOVA F-test** checks if the means of 3 or more groups are different. Mean passenger age by class:
 
-Gradient descent updates the parameter with this rule:
+| First | Second | Third |
+| --- | --- | --- |
+| 38 | 30 | 25 |
 
-$$\text{new } m = m - (\text{learning rate}) \cdot (\text{slope of loss})$$
-
-Start at $m = 7$ with a learning rate of $0.25$. Perform **three** update steps. What value is $m$ heading toward?
+The F-score is 57 and the p-value is less than 0.001. What can you conclude? How could this help you fill in missing ages?
 
 <details>
 <summary>Click here to view the answer</summary>
 
-| Step | Current $m$ | Slope $2(m - 3)$ | New $m$ |
-| --- | --- | --- | --- |
-| 1 | 7 | 8 | $7 - 0.25(8) = 5$ |
-| 2 | 5 | 4 | $5 - 0.25(4) = 4$ |
-| 3 | 4 | 2 | $4 - 0.25(2) = 3.5$ |
-
-$m$ is heading toward **3**, where the loss is $0$ (its minimum). The steps get smaller as the model gets closer because the slope of the loss gets smaller.
+The mean age is **significantly different** for each class (big F-score, tiny p-value). So a missing age is better filled with the mean age of that passenger's class than with the overall mean.
 
 </details>
 
-## Exercise 14
+## Exercise 25
 
-Repeat Exercise 13, starting at $m = 7$, but use a learning rate of $1$. Perform two update steps. What goes wrong?
+**PCA** combines features into new features called principal components. Each component keeps part of the data's information (its **explained variance**). A dataset with 5 features gives these components:
 
-<details>
-<summary>Click here to view the answer</summary>
+| PC1 | PC2 | PC3 | PC4 | PC5 |
+| --- | --- | --- | --- | --- |
+| 50% | 25% | 15% | 7% | 3% |
 
-1. Slope is $2(7 - 3) = 8$. New $m = 7 - 1(8) = -1$
-2. Slope is $2(-1 - 3) = -8$. New $m = -1 - 1(-8) = 7$
-
-The model jumps back and forth between $7$ and $-1$ forever and **never reaches the minimum** at 3. A learning rate that is too large overshoots. A learning rate that is too small would work, but would take many more steps.
-
-</details>
-
-## Exercise 15
-
-A model's loss was recorded after each training step:
-
-50, 30, 18, 12, 10, 9.5, 9.4, 9.4
-
-Describe what is happening during training. When would it make sense to stop?
+1. How much of the information do you keep with 2 components?
+2. How many components do you need to keep at least 90%?
+3. Why might a model trained on 2 components score lower than one trained on all 5 features?
 
 <details>
 <summary>Click here to view the answer</summary>
 
-Early on, each step makes the loss drop a lot because the parameters are far from their best values. As the model gets closer to the minimum, the improvements shrink. By the end, the loss has leveled off at about 9.4, which means the model has **converged**. It makes sense to stop once the loss stops meaningfully decreasing, since more steps won't improve the model.
-
-</details>
-
-## Exercise 16
-
-In your own words, explain how a model "learns" using loss and optimization. Use the words **parameters**, **loss**, and **step** in your answer.
-
-<details>
-<summary>Click here to view the answer</summary>
-
-Example answer: A model starts with some **parameters** (like the slope and intercept of a line). It makes predictions, and the **loss** measures how wrong those predictions are. Optimization looks at which direction would make the loss smaller and adjusts the parameters a small **step** in that direction. This repeats over and over until the loss stops going down.
+1. $50\% + 25\% = 75\%$
+2. **3** components: $50\% + 25\% + 15\% = 90\%$
+3. It lost 25% of the information. In exchange, the model is simpler and faster.
 
 </details>

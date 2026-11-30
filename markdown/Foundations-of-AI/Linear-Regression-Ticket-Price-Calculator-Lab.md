@@ -1,8 +1,93 @@
-# Linear Regression Ticket Price Calculator 
+# Linear Regression Ticket Price Calculator Lab
 
-
-## Objective
+## Objectives
 1. Engineer and select features that improve a model’s ability to predict ticket prices.
 2. Build and train a linear regression model using TensorFlow and Keras.
 3. Compare how changes to epochs and learning rate affect training loss and model accuracy.
-4. Export the trained model and serve it through an API that returns predictions for new inputs.
+4. Export the trained model. 
+
+## Vocabulary
+
+| Vocabulary| Description |
+| ----------- | ----------- |
+| linear regression | a model that predicts a number by multiplying each feature by a weight and adding them up |
+| feature engineering | creating or changing features so the model can use them, like turning `"one"` stop into `1` |
+| one-hot encoding | turning a category into several 0/1 columns, one per value (`class_Economy`, `class_Business`) |
+| scaling | putting features on the same range so no single feature controls training |
+| loss | how wrong the model's predictions are; training tries to make it smaller |
+| mean absolute error (MAE) | the average distance between the predicted and real prices |
+| epoch | one full pass through the training data |
+| learning rate | how big a step the model takes each time it updates its weights |
+
+## The Dataset
+
+<a href="assets/ticket_price.csv" download>Download `ticket_price.csv`</a> (about 25 MB). It has **300,153 flights** between India's 6 biggest cities, scraped from the travel site EaseMyTrip from February 11 to March 31, 2022. Prices are in Indian rupees (₹). Original source: [Kaggle Flight Price Prediction](https://www.kaggle.com/datasets/shubhambathwal/flight-price-prediction).
+
+| Column | Description |
+| --- | --- |
+| `airline` | airline name (6 airlines) |
+| `flight` | flight code, like `SG-8709` |
+| `source_city` / `destination_city` | where the flight leaves from and lands (6 cities) |
+| `departure_time` / `arrival_time` | time of day, like `Morning` or `Late_Night` |
+| `stops` | `zero`, `one`, or `two_or_more` |
+| `class` | `Economy` or `Business` |
+| `duration` | flight length in hours |
+| `days_left` | days between booking and the flight |
+| `price` | ticket price in rupees. **This is what you predict.** |
+
+## Your Task
+
+> **Start here:** Download the <a href="assets/Linear-Regression-Ticket-Price-Calculator-Lab-Template.ipynb" download>Ticket Price Calculator notebook template</a> and the <a href="assets/ticket_price.csv" download>ticket price dataset</a>. Save them in the same folder. The template walks you through each step below.
+
+1. **Load and explore.** Load `ticket_price.csv` into a dataframe. Drop the unnamed index column. Make at least 3 graphs that show how `price` changes with different features (try `class`, `days_left`, `stops`, and `airline`). In a markdown cell, explain which features seem to matter most.
+
+2. **Engineer features.**
+    - Drop columns that won't help. In a markdown cell, explain why. *(Hint: think about `flight`.)*
+    - Turn `stops` into a number (0, 1, 2).
+    - One-hot encode the other categorical columns.
+    - Scale your numeric features.
+
+3. **Split the data.** Make `y` the `price` column and `x` your features. Use 80% for training and 20% for testing with `random_state=42`.
+
+4. **Build and train.** In Keras, a linear regression model is a `Sequential` model with **one** `Dense` layer that has **one** unit. Compile it with the `Adam` optimizer, `mean_squared_error` loss, and `mean_absolute_error` as a metric. Train it, then plot the loss for each epoch.
+
+5. **Test it.** Find the MAE on your testing data. In a markdown cell, explain what that number means in rupees.
+
+6. **Experiment.** Train new models with different epochs and learning rates. Record your results in a markdown table like this:
+
+    | Epochs | Learning rate | Final training loss | Test MAE |
+    | --- | --- | --- | --- |
+    | 10 | 0.01 | | |
+    | 10 | 0.1 | | |
+    | 50 | 0.01 | | |
+
+    Try at least 6 combinations. Plot the loss curves for a few of them on the same graph.
+
+7. **Select features.** Train your best settings with only the numeric features (`duration`, `days_left`, `stops`). Compare its test MAE to the model with all features. In a markdown cell, explain the difference.
+
+8. **Export.** Save your best model with `model.save("ticket_model.keras")`. Then load it back with `keras.models.load_model()` and use it to predict the price of at least 3 made-up flights. *Tip: encode and scale your made-up flights the same way as your training data.*
+
+9. At the end of your notebook, add a short conclusion. What is your best model's test MAE? Which features and settings helped most?
+
+## Tips, Tricks, and Resources
+
+- [Keras Sequential model guide](https://keras.io/guides/sequential_model/)
+- [TensorFlow: Basic regression tutorial](https://www.tensorflow.org/tutorials/keras/regression)
+- Useful tools: `pd.get_dummies()`, `.map()`, `StandardScaler`, `train_test_split`, `keras.optimizers.Adam(learning_rate=...)`, `model.fit(..., validation_split=0.2)`, `history.history["loss"]`, `model.evaluate()`, `keras.models.load_model()`.
+- `model.fit()` takes a while on 300,000 rows. Use `batch_size=256` or test ideas on `df.sample(20000)` first.
+- If your loss shows `nan` or jumps around, your learning rate is too high.
+- Make sure you activate your virtual environment before you `pip install pandas seaborn scikit-learn tensorflow`.
+
+## Reflection Questions
+1. Which features did you keep, drop, or change? How did that affect your model?
+2. What happened to the loss when the learning rate was too high or too low? When did more epochs stop helping?
+3. Is your model accurate enough to use for real ticket prices? Why or why not?
+4. Why do new inputs need the same encoding and scaling as your training data?
+
+## How to Submit
+
+Attach your GitHub repository to Google Classroom. Then, show your instructor your GitHub repository with your notebook, and demo a prediction from your exported model. You will also need to answer the reflection questions.
+
+## Rubric
+- **20 points** - All required items are present.
+- **0 points** - Task was not attempted to completion or student should reattempt.
