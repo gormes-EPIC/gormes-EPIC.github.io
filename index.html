@@ -317,7 +317,8 @@
         // Anyone who picked the old Goth theme moves over to Hacker, its replacement.
         if (localStorage.getItem('theme') === 'goth') localStorage.setItem('theme', 'hacker');
         applyTheme(localStorage.getItem('theme') || 'dark');
-        applySeamless(localStorage.getItem('seamless') === 'true');
+        // Seamless is the default; only a visitor who turned it off (saved as 'false') gets the boxed look.
+        applySeamless(localStorage.getItem('seamless') !== 'false');
 
         // Settings pop-up: section tabs on the left (Appearance, Labs, Pet), options on the right.
         const settingsBackdrop = document.getElementById('settings-backdrop');
@@ -1168,6 +1169,39 @@
             <path d="M26 37v6c0 2-2 3-4 3h20c-2 0-4-1-4-3v-6"/>
         </svg>`;
 
+        // Folds or unfolds a unit (or the agenda) with a smooth morph between the card and the bar.
+        // Each card's parts get a view-transition name so the browser can slide and resize them;
+        // browsers without View Transitions (or with reduced motion on) just switch instantly.
+        function morphUnits(update) {
+            if (!document.startViewTransition || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                update();
+                return;
+            }
+            const named = [];
+            document.querySelectorAll('.unit-section').forEach((section, i) => {
+                // Each part also gets a class that style.css uses to stack and animate it:
+                // the panel's text keeps its shape, and the file box grows out from under the panel.
+                const name = (el, part, kind) => {
+                    if (!el) return;
+                    el.style.viewTransitionName = `unit-${i}-${part}`;
+                    el.style.viewTransitionClass = kind;
+                    named.push(el);
+                };
+                name(section, 'card', 'unit-card');
+                name(section.querySelector('.unit-panel'), 'panel', 'unit-panel');
+                name(section.querySelector('.unit-icon'), 'icon', 'unit-text');
+                name(section.querySelector('.unit-number'), 'number', 'unit-text');
+                name(section.querySelector('.unit-name'), 'name', 'unit-text');
+                name(section.querySelector('.unit-panel .unit-fold-arrow'), 'arrow', 'unit-text');
+                name(section.querySelector('.unit-box'), 'box', 'unit-box');
+            });
+            const transition = document.startViewTransition(update);
+            transition.finished.finally(() => named.forEach(el => {
+                el.style.viewTransitionName = '';
+                el.style.viewTransitionClass = '';
+            }));
+        }
+
         // --- Helper Function to Render Files Grouped by Unit, With Collapsible Headers ---
         // Each unit's heading always shows (with a VS Code-style fold arrow); only its
         // file list collapses when a visitor hides it, so units never fully disappear.
@@ -1254,7 +1288,7 @@
 
         // --- Agendas (from agendas.js) ---
         const AGENDA_FOLDER = 'Agendas';
-        // A calendar, for the agenda card's panel and its "Past Agendas" row.
+        // A calendar, for the agenda card's panel.
         const AGENDA_ICON_SVG = `<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
             <rect x="5" y="9" width="38" height="34" rx="4"/>
             <path d="M5 19h38M15 4v9M33 4v9"/>
@@ -1274,17 +1308,14 @@
         function generateAgendaArchiveHTML(className, pastAgendas) {
             if (pastAgendas.length === 0) return '';
 
+            // A plain link that opens a bulleted list of dates.
             let html = `<details class="agenda-archive">
-                <summary><span class="type-dot">${AGENDA_ICON_SVG}</span>Past Agendas (${pastAgendas.length})</summary>`;
+                <summary>Past Agendas (${pastAgendas.length})</summary>
+                <ul class="agenda-archive-list">`;
             pastAgendas.forEach(date => {
-                html += `
-                    <a href="#${className}/${AGENDA_FOLDER}/${date}" class="list-item">
-                        <span class="type-dot">${AGENDA_ICON_SVG}</span>
-                        <span class="list-item-text">${formatWarmupDate(date)}</span>
-                    </a>
-                `;
+                html += `<li><a href="#${className}/${AGENDA_FOLDER}/${date}">${formatWarmupDate(date)}</a></li>`;
             });
-            html += `</details>`;
+            html += `</ul></details>`;
             return html;
         }
 
@@ -1343,10 +1374,12 @@
 
             function toggleAgenda() {
                 const nowCollapsed = !headerEl.classList.contains('collapsed');
-                headerEl.classList.toggle('collapsed', nowCollapsed);
-                boxEl.classList.toggle('collapsed', nowCollapsed);
-                headerEl.setAttribute('aria-expanded', String(!nowCollapsed));
-                todayEl.hidden = nowCollapsed;
+                morphUnits(() => {
+                    headerEl.classList.toggle('collapsed', nowCollapsed);
+                    boxEl.classList.toggle('collapsed', nowCollapsed);
+                    headerEl.setAttribute('aria-expanded', String(!nowCollapsed));
+                    todayEl.hidden = nowCollapsed;
+                });
                 if (nowCollapsed) localStorage.setItem(hiddenKey, today);
                 else localStorage.removeItem(hiddenKey);
             }
@@ -1439,7 +1472,7 @@
 
             // The home page banner has no search box, so the title can use the whole width.
             const banner = title.parentElement;
-            const search = banner.querySelector('.class-banner-search');
+            const search = banner.querySelector('.class-banner-search, .class-banner-actions');
             const bannerBox = banner.getBoundingClientRect();
             const rightEdge = search ? search.getBoundingClientRect().left : bannerBox.right;
             const room = rightEdge - bannerBox.left - title.offsetLeft - (search ? 24 : 56);
@@ -1515,10 +1548,12 @@
                 const filesEl = section.querySelector('.unit-files');
                 const collapsed = !heading.classList.contains('collapsed');
 
-                heading.classList.toggle('collapsed', collapsed);
-                section.classList.toggle('collapsed', collapsed);
-                heading.setAttribute('aria-expanded', String(!collapsed));
-                filesEl.hidden = collapsed;
+                morphUnits(() => {
+                    heading.classList.toggle('collapsed', collapsed);
+                    section.classList.toggle('collapsed', collapsed);
+                    heading.setAttribute('aria-expanded', String(!collapsed));
+                    filesEl.hidden = collapsed;
+                });
 
                 const hidden = getHiddenUnits(className);
                 if (collapsed) hidden.add(unit); else hidden.delete(unit);
@@ -2788,7 +2823,8 @@
         async function renderAssignment(className, assignmentName) {
             const startedAt = renderCount;
             if (curriculum[className]) renderSidebar(className, assignmentName);
-            appDiv.innerHTML = `<p>Loading...</p>`;
+            body.classList.add('class-view');
+            appDiv.innerHTML = `<div class="class-content"><p>Loading...</p></div>`;
             window.scrollTo(0, 0); // Start each newly opened page at the top.
             try {
                 // Look for a matching checklist at the same time as the page itself.
@@ -2837,15 +2873,32 @@
                 // Open in the visitor's default view (Style menu). No checklist? Always the full lab.
                 const startInChecklist = hasChecklist && getDefaultLabView() === 'checklist';
 
+                // The page's first heading moves up into the banner (it stays in the page for printing).
+                const titleHolder = document.createElement('div');
+                titleHolder.innerHTML = htmlContent;
+                const firstHeading = titleHolder.firstElementChild?.tagName === 'H1' ? titleHolder.firstElementChild : null;
+                const pageTitle = firstHeading ? firstHeading.textContent.trim() : assignmentName.split('/').pop().replace(/-/g, ' ');
+
+                // Same banner as the class page: its photo, a back link, the title, and the page's buttons.
+                const image = typeof classImages !== 'undefined' ? classImages[className] : null;
+                const bannerStyle = image ? ` style="background-image: url(&quot;${image}&quot;)"` : '';
+                const hasActions = hasChecklist || hasQuiz || isSyllabus;
+
                 appDiv.innerHTML = `
-                    <div class="nav-buttons">
-                        <a href="#${className}" class="btn">← Back to Class</a>
-                        <div class="nav-right">
+                    <header class="class-banner file-banner${image ? ' has-image' : ''}"${bannerStyle}>
+                        <div class="class-banner-top">
+                            <a href="#${className}" class="class-banner-back">&lt; Back to ${className.replace(/-/g, ' ')}</a>
+                        </div>
+                        <h1 class="class-banner-title">${pageTitle}</h1>
+                        ${hasActions ? `<div class="class-banner-actions">
                             ${hasChecklist ? `<button type="button" id="checklist-toggle-btn" class="btn" aria-pressed="${startInChecklist}"></button>` : ''}
                             ${hasQuiz ? '<button type="button" id="quiz-toggle-btn" class="btn" aria-pressed="false">Quiz Mode</button>' : ''}
                             ${isSyllabus ? '<button type="button" id="export-pdf-btn" class="btn">Export to PDF</button>' : ''}
-                        </div>
-                    </div>
+                        </div>` : ''}
+                    </header>
+
+                    <div class="class-content">
+                    <div class="file-card">
                     <div id="full-view" class="markdown-body${isWarmup ? ' warmup-content' : ''}"${startInChecklist ? ' hidden' : ''}>
                         ${htmlContent}
                     </div>
@@ -2865,7 +2918,12 @@
                             ${marked.parse(checklistText)}
                         </div>
                     </div>` : ''}
+                    </div>
+                    </div>
                 `;
+                if (firstHeading) document.querySelector('#full-view > h1:first-child')?.classList.add('banner-moved-title');
+                fitBannerTitle();
+                document.fonts?.ready.then(fitBannerTitle);
                 await enhanceMarkdown(assignmentName.split('/').pop().replace(/-/g, ' '));
 
                 if (hasQuiz) setUpQuiz();
@@ -2907,10 +2965,12 @@
                 const backHref = curriculum[className] ? `#${className}` : '#';
                 showClientError(error, backHref, curriculum[className] ? '← Back to Class' : '← Back to Hub', startedAt);
                 appDiv.innerHTML = `
+                    <div class="class-content">
                     <div class="nav-buttons"><a href="#${className}" class="btn">← Back to Class</a></div>
                     <div class="error">
                         <strong>Error:</strong> Could not load <code>markdown/${className}/${assignmentName}.md</code>. <br>
                         Make sure the file exists and that you are running a local web server.
+                    </div>
                     </div>
                 `;
             }

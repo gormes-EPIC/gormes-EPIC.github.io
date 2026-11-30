@@ -16,41 +16,42 @@ const classImages = {
 // Operating Systems" instead of just "Unit 0". A unit left out of this
 // list just displays as "Unit <number>".
 //
-// Add `icon: "assets/..."` to show a picture above the unit's name on the
-// class page (white icons look best). A unit without one shows a computer screen.
+// Add `icon: "assets/unit-icons/<class>/unitN.png"` to show a picture above the
+// unit's name on the class page (white icons look best). Each class has its own
+// folder: pis, data, swe, fai. A unit without one shows a computer screen.
 //
 // Set `visible: false` on a unit to hide it (and every file in it) from
 // the whole site until it's ready. This is separate from the show/hide
 // checkboxes visitors see on the site, which only affect their own browser.
 const unitInfo = {
     "Pi's-and-Python": {
-        0: { name: "Linux and Operating Systems", icon: "assets/pis-icons/unit0.png" },
-        1: { name: "Variables and Functions", icon: "assets/pis-icons/unit1.png" },
-        2: { name: "If Statements", icon: "assets/pis-icons/unit2.png" },
-        3: { name: "Loops and Data Collections", icon: "assets/pis-icons/unit3.png" },
-        4: { name: "Objects", icon: "assets/pis-icons/unit4.png" },
-        5: { name: "Recursion", icon: "assets/pis-icons/unit5.png" },
-        6: { name: "Final Project", icon: "assets/pis-icons/unit6.png" }
+        0: { name: "Linux and Operating Systems", icon: "assets/unit-icons/pis/unit0.png" },
+        1: { name: "Variables and Functions", icon: "assets/unit-icons/pis/unit1.png" },
+        2: { name: "If Statements", icon: "assets/unit-icons/pis/unit2.png" },
+        3: { name: "Loops and Data Collections", icon: "assets/unit-icons/pis/unit3.png" },
+        4: { name: "Objects", icon: "assets/unit-icons/pis/unit4.png" },
+        5: { name: "Recursion", icon: "assets/unit-icons/pis/unit5.png" },
+        6: { name: "Final Project", icon: "assets/unit-icons/pis/unit6.png" }
     },
     "Data-Structures-and-Algorithms": {
-        0: { name: "Programming in Java" },
-        1: { name: "Searching and Sorting"},
-        2: { name: "Stacks and Queues"},
-        3: { name: "Lists" },
-        4: { name: "Trees and Heaps"},
-        5: { name: "Graphs"},
+        0: { name: "Programming in Java", icon: "assets/unit-icons/data/unit0.png" },
+        1: { name: "Searching and Sorting", icon: "assets/unit-icons/data/unit1.png" },
+        2: { name: "Stacks and Queues", icon: "assets/unit-icons/data/unit2.png" },
+        3: { name: "Lists", icon: "assets/unit-icons/data/unit3.png" },
+        4: { name: "Trees and Heaps", icon: "assets/unit-icons/data/unit4.png" },
+        5: { name: "Graphs", icon: "assets/unit-icons/data/unit5.png" },
         6: { name: "Final Project", visible: false},
         7: { name: "Optional"}
     },
     "Software-Engineering": {
-        0: { name: "CI/CD and Version Control" },
-        1: { name: "Databases with SQLite"},
-        2: { name: "How Computers Talk and APIs"},
-        3: { name: "Adversarial Simon"}
+        0: { name: "CI/CD and Version Control", icon: "assets/unit-icons/swe/unit0.png" },
+        1: { name: "Databases with SQLite", icon: "assets/unit-icons/swe/unit1.png" },
+        2: { name: "How Computers Talk and APIs", icon: "assets/unit-icons/swe/unit2.png" },
+        3: { name: "Adversarial Simon", icon: "assets/unit-icons/swe/unit3.png" }
     },
     "Foundations-of-AI": {
-        0: { name: "The Foundations of Data"},
-        1: { name: "Unsupervised and Supervised Machine Learning"},
+        0: { name: "The Foundations of Data", icon: "assets/unit-icons/fai/unit0.png" },
+        1: { name: "Unsupervised and Supervised Machine Learning", icon: "assets/unit-icons/fai/unit1.png"},
         2: { name: "Deep Learning, Computer Vision, and Sequence Modeling"},
         3: { name: "Generative AI and Large Language Models"},
         4: { name: "Vector Semantics, RAG, and Autonomous Agents"},
