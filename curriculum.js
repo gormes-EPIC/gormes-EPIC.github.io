@@ -4,10 +4,10 @@
 // class name and the image's path. A class left out of this list just
 // shows its name, like before. Wide photos look best (they're cropped to 16:9).
 const classImages = {
-    "Pi's-and-Python": "assets/pis-header.png",
-    // "Data-Structures-and-Algorithms": "assets/dsa-header.jpg",
-    // "Software-Engineering": "assets/software-engineering-header.jpg",
-    // "Foundations-of-AI": "assets/foundations-of-ai-header.jpg",
+    "Pi's-and-Python": "assets/pisheader.jpg",
+    "Data-Structures-and-Algorithms": "assets/dataheader.jpg",
+    "Software-Engineering": "assets/sweheader.jpg",
+    "Foundations-of-AI": "assets/faiheader.jpg",
 };
 
 // --- Unit Names & Visibility ---
@@ -16,18 +16,21 @@ const classImages = {
 // Operating Systems" instead of just "Unit 0". A unit left out of this
 // list just displays as "Unit <number>".
 //
+// Add `icon: "assets/..."` to show a picture above the unit's name on the
+// class page (white icons look best). A unit without one shows a computer screen.
+//
 // Set `visible: false` on a unit to hide it (and every file in it) from
 // the whole site until it's ready. This is separate from the show/hide
 // checkboxes visitors see on the site, which only affect their own browser.
 const unitInfo = {
     "Pi's-and-Python": {
-        0: { name: "Linux and Operating Systems" },
-        1: { name: "Variables and Functions" },
-        2: { name: "If Statements" },
-        3: { name: "Loops and Data Collections" },
-        4: { name: "Objects" },
-        5: { name: "Recursion" },
-        6: { name: "Final Project" }
+        0: { name: "Linux and Operating Systems", icon: "assets/pis-icons/unit0.png" },
+        1: { name: "Variables and Functions", icon: "assets/pis-icons/unit1.png" },
+        2: { name: "If Statements", icon: "assets/pis-icons/unit2.png" },
+        3: { name: "Loops and Data Collections", icon: "assets/pis-icons/unit3.png" },
+        4: { name: "Objects", icon: "assets/pis-icons/unit4.png" },
+        5: { name: "Recursion", icon: "assets/pis-icons/unit5.png" },
+        6: { name: "Final Project", icon: "assets/pis-icons/unit6.png" }
     },
     "Data-Structures-and-Algorithms": {
         0: { name: "Programming in Java" },
