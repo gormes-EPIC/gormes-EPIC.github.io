@@ -128,6 +128,24 @@ The console program should allow the following options:
 7. Clear the tree
 8. Exit Program
 
+## Timing
+
+A BST is only fast when it's bushy. In a `TreeTimer` class, build two trees for n = 1,000, 10,000, and 100,000:
+- a tree made by adding n **random** numbers
+- a tree made by adding the numbers `1` to `n` **in order**
+
+For each tree, time how long it takes to build, then record its height with `getHeight()`. Then time calling `contains` on every number from `1` to `n`:
+
+| n | Random: build | Random: height | Random: `contains` all | Sorted: build | Sorted: height | Sorted: `contains` all |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1,000 | | | | | | |
+| 10,000 | | | | | | |
+| 100,000 | | | | | | |
+
+Compare each tree's height to $\log_2 n$ (about 10 for 1,000, 13 for 10,000, and 17 for 100,000). What do you notice about each tree?
+
+*Note: the sorted tree of 100,000 may take too long, or crash with a `StackOverflowError` if your methods are recursive. If it does, write that in your table. Figuring out why is part of the lab.*
+
 ## Testing
 You may assume the file to be read will contain only integers. (You may ask the user which it is before you build the tree.) The file will have all the data listed one at a time, each on a new line. If the user enters an invalid entry for the menu, the program will prompt the user for a valid menu entry.
 
@@ -151,7 +169,7 @@ Add Javadoc comments and generate a Javadoc HTML reference for your program.
 
 ## Deliverables Checklist
 - [ ] Demonstrate a working program to your instructor in class
-- [ ] A repository with your program and tester attached to Google Classroom
+- [ ] A repository with your program, tester, and timing table attached to Google Classroom
 - [ ] Answers to the reflection questions, either written or in person
 
 ## Rubric

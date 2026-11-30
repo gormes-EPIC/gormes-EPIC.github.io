@@ -152,6 +152,30 @@ public class PriorityQueue<E extends Comparable<E>> {
 ```
 Your class will be tested with the instructor’s main. Be sure to test yours thoroughly and be sure to NOT change the names of the methods and files in the skeleton. If you would like to add your own helper methods, you are welcome to do so.
 
+## Timing
+
+A heap makes `add` and `poll` $O(\log n)$. To see why that matters, compare it to the simple way: an `ArrayList` kept in sorted order, where each new item is inserted into its sorted spot with `add(i, element)`.
+
+In a `QueueTimer` class, time each of these for n = 1,000, 10,000, 100,000, and 1,000,000:
+
+| Test | What to do |
+| --- | --- |
+| Heap | `add` n random numbers to your `PriorityQueue`, then `poll` until it's empty. |
+| Sorted list | Insert n random numbers into a sorted `ArrayList`, then remove from the front until it's empty. |
+
+| n | Heap | Sorted list |
+| --- | --- | --- |
+| 1,000 | | |
+| 10,000 | | |
+| 100,000 | | |
+| 1,000,000 | | |
+
+- The heap does $n$ adds and $n$ polls, each $O(\log n)$, for $O(n \log n)$ in all. How much did its time grow each row?
+- How much did the sorted list's time grow each row? What's its Big O?
+- Check that your polls came out smallest first. You just wrote a sort! It's called **heap sort**.
+
+*Note: the sorted list may take too long at 1,000,000. If a test takes more than a few minutes, stop it and write "too long."*
+
 ## Testing
 Please create JUnit tests with 85% coverage for your program.
 
@@ -172,7 +196,7 @@ Fill in the Javadoc comments and generate a Javadoc HTML reference for your prog
 
 ## Deliverables Checklist
 - [ ] Demonstrate a working program to your instructor in class
-- [ ] A repository with your program attached to Google Classroom
+- [ ] A repository with your program and timing table attached to Google Classroom
 - [ ] Answers to the reflection questions, either written or in person
 
 ## Rubric

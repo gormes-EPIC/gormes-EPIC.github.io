@@ -1,0 +1,1966 @@
+/* All styles for index.html (the course site). */
+/* Default Dark Mode Variables */
+:root {
+    --primary: #b349f6;
+    --bg: #231f25;
+    --surface: #332d39;
+    --text: #f8fafc;
+    --border: #4b4255;
+    
+    --badge-note-bg: rgba(37, 99, 235, 0.2);
+    --badge-note-text: #60a5fa;
+    --badge-assign-bg: rgba(220, 38, 214, 0.2);
+    --badge-assign-text: #f871e8;
+    /* New Exercise Colors (Emerald Green) */
+    --badge-exercise-bg: rgba(16, 185, 129, 0.2); 
+    --badge-exercise-text: #34d399;
+    /* Optional Colors (Grey) */
+    --badge-optional-bg: rgba(148, 163, 184, 0.2);
+    --badge-optional-text: #94a3b8;
+    /* New Document Colors (Orange) */
+    --badge-document-bg: rgba(249, 115, 22, 0.2);
+    --badge-document-text: #fb923c;
+    /* WFR Colors (Yellow) */
+    --badge-wfr-bg: rgba(234, 179, 8, 0.2);
+    --badge-wfr-text: #facc15;
+}
+
+/* Automatically scale up the UI on screens wider than 1200px */
+@media (min-width: 1000px) {
+    html {
+        font-size: 20px;
+    }
+}
+
+/* Light Mode Variables */
+body.light-mode {
+    --primary: #2563eb;
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --text: #0f172a;
+    --border: #e2e8f0;
+
+    --badge-note-bg: #dbeafe;
+    --badge-note-text: #1d4ed8;
+    --badge-assign-bg: #fee2fd;
+    --badge-assign-text: #b91c92;
+    --badge-exercise-bg: #d1fae5;
+    --badge-exercise-text: #059669;
+    --badge-optional-bg: #e2e8f0;
+    --badge-optional-text: #475569;
+    --badge-document-bg: #ffedd5;
+    --badge-document-text: #c2410c;
+    --badge-wfr-bg: #fef9c3;
+    --badge-wfr-text: #a16207;
+}
+
+/* Ocean Theme */
+body.ocean-mode {
+    --primary: #06b6d4;
+    --bg: #060f1e;
+    --surface: #0d1f38;
+    --text: #e0f2fe;
+    --border: #1e3a5f;
+
+    --badge-note-bg: rgba(6, 182, 212, 0.2);
+    --badge-note-text: #67e8f9;
+    --badge-assign-bg: rgba(129, 140, 248, 0.2);
+    --badge-assign-text: #a5b4fc;
+    --badge-exercise-bg: rgba(16, 185, 129, 0.2);
+    --badge-exercise-text: #34d399;
+    --badge-optional-bg: rgba(148, 163, 184, 0.2);
+    --badge-optional-text: #cbd5e1;
+    --badge-document-bg: rgba(249, 115, 22, 0.2);
+    --badge-document-text: #fdba74;
+    --badge-wfr-bg: rgba(234, 179, 8, 0.2);
+    --badge-wfr-text: #fde047;
+}
+
+/* Forest Theme */
+body.forest-mode {
+    --primary: #22c55e;
+    --bg: #071007;
+    --surface: #0f1f0f;
+    --text: #f0fdf4;
+    --border: #1a3a1a;
+
+    --badge-note-bg: rgba(34, 197, 94, 0.2);
+    --badge-note-text: #86efac;
+    --badge-assign-bg: rgba(234, 179, 8, 0.2);
+    --badge-assign-text: #fde047;
+    --badge-exercise-bg: rgba(6, 182, 212, 0.15);
+    --badge-exercise-text: #67e8f9;
+    --badge-optional-bg: rgba(148, 163, 184, 0.2);
+    --badge-optional-text: #cbd5e1;
+    --badge-document-bg: rgba(249, 115, 22, 0.2);
+    --badge-document-text: #fdba74;
+    --badge-wfr-bg: rgba(250, 204, 21, 0.2);
+    --badge-wfr-text: #fef08a;
+}
+
+/* Sunset Theme */
+body.sunset-mode {
+    --primary: #f97316;
+    --bg: #140800;
+    --surface: #261500;
+    --text: #fff7ed;
+    --border: #3d2000;
+
+    --badge-note-bg: rgba(249, 115, 22, 0.2);
+    --badge-note-text: #fdba74;
+    --badge-assign-bg: rgba(239, 68, 68, 0.2);
+    --badge-assign-text: #fca5a5;
+    --badge-exercise-bg: rgba(234, 179, 8, 0.2);
+    --badge-exercise-text: #fde047;
+    --badge-optional-bg: rgba(120, 113, 108, 0.3);
+    --badge-optional-text: #e7e5e4;
+    --badge-document-bg: rgba(194, 65, 12, 0.35);
+    --badge-document-text: #ffedd5;
+    --badge-wfr-bg: rgba(202, 138, 4, 0.3);
+    --badge-wfr-text: #fef9c3;
+}
+
+/* Pink Theme: a light, Barbie-pink theme */
+body.pink-mode {
+    --primary: #e0218a;
+    --bg: #ffe4f1;
+    --surface: #fff5fa;
+    --text: #4a0d2e;
+    --border: #f9b8d9;
+
+    --badge-note-bg: #fbcfe8;
+    --badge-note-text: #be185d;
+    --badge-assign-bg: #f3e8ff;
+    --badge-assign-text: #9333ea;
+    --badge-exercise-bg: #d1fae5;
+    --badge-exercise-text: #047857;
+    --badge-optional-bg: #f5e1ec;
+    --badge-optional-text: #8a4a6b;
+    --badge-document-bg: #ffe4e6;
+    --badge-document-text: #be123c;
+    --badge-wfr-bg: #fef9c3;
+    --badge-wfr-text: #a16207;
+}
+body.pink-mode .markdown-body a { color: #c2187a; }
+body.pink-mode .markdown-body pre {
+    background: #5c1238; /* Dark pink code blocks */
+    border-color: #8a1f55;
+    color: #fde7f2;
+}
+/* Barbie-style display font for titles and headings in Pink mode */
+@font-face {
+    font-family: "Youth Shandey";
+    src: url("assets/font/Youth%20Shandey.ttf") format("truetype");
+    font-display: swap;
+}
+body.pink-mode h1,
+body.pink-mode h2,
+body.pink-mode h3,
+body.pink-mode .card-title {
+    font-family: "Youth Shandey", cursive;
+    font-weight: normal;
+    letter-spacing: 0.02em;
+}
+
+/* Old School Theme: looks like a 1990s web page with no CSS at all.
+   White page, black Times New Roman text, blue underlined links, plain gray buttons. */
+body.oldschool-mode {
+    --primary: #0000ee;
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --text: #000000;
+    --border: #808080;
+
+    --badge-note-bg: transparent;
+    --badge-note-text: #000000;
+    --badge-assign-bg: transparent;
+    --badge-assign-text: #000000;
+    --badge-exercise-bg: transparent;
+    --badge-exercise-text: #000000;
+    --badge-optional-bg: transparent;
+    --badge-optional-text: #000000;
+    --badge-document-bg: transparent;
+    --badge-document-text: #000000;
+    --badge-wfr-bg: transparent;
+    --badge-wfr-text: #000000;
+
+    font-family: "Times New Roman", Times, serif;
+}
+/* No rounded corners, shadows, or animations anywhere */
+body.oldschool-mode * {
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    transition: none !important;
+}
+body.oldschool-mode input,
+body.oldschool-mode select,
+body.oldschool-mode textarea { font-family: inherit; }
+body.oldschool-mode pre,
+body.oldschool-mode code,
+body.oldschool-mode kbd { font-family: "Courier New", Courier, monospace; }
+
+/* The page is just the page: no box behind it, full width */
+body.oldschool-mode #app {
+    max-width: none;
+    margin: 0;
+    padding: 8px 8px 3rem;
+    background: transparent;
+}
+body.oldschool-mode h1,
+body.oldschool-mode h2,
+body.oldschool-mode h3,
+body.oldschool-mode .unit-heading { color: #000000; }
+
+/* Classic blue, underlined links that turn purple once visited */
+body.oldschool-mode a,
+body.oldschool-mode .markdown-body a {
+    color: #0000ee;
+    text-decoration: underline;
+    font-weight: normal;
+}
+body.oldschool-mode a:visited,
+body.oldschool-mode .markdown-body a:visited { color: #551a8b; }
+body.oldschool-mode a:active { color: #ff0000; }
+
+/* Plain gray buttons, like a browser's built-in ones */
+body.oldschool-mode .btn,
+body.oldschool-mode .email-btn,
+body.oldschool-mode .copy-btn,
+body.oldschool-mode .sidebar-icon-btn,
+body.oldschool-mode a.btn,
+body.oldschool-mode a.btn:visited {
+    background: #dddddd;
+    color: #000000;
+    border: 2px outset #f0f0f0;
+    padding: 2px 8px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 0.8rem;
+    font-weight: normal;
+    text-decoration: none;
+    opacity: 1;
+}
+body.oldschool-mode .btn:hover,
+body.oldschool-mode .email-btn:hover,
+body.oldschool-mode .copy-btn:hover,
+body.oldschool-mode .sidebar-icon-btn:hover {
+    background: #dddddd;
+    color: #000000;
+    border-color: #f0f0f0;
+}
+body.oldschool-mode .btn:active,
+body.oldschool-mode .email-btn:active,
+body.oldschool-mode .copy-btn:active,
+body.oldschool-mode .sidebar-icon-btn:active { border-style: inset; }
+
+/* Plain text boxes and drop-downs */
+body.oldschool-mode .search-bar,
+body.oldschool-mode .type-filter-select {
+    background: #ffffff;
+    color: #000000;
+    border: 2px inset #c0c0c0;
+    padding: 2px 4px;
+}
+
+/* Style menu looks like an old pop-up menu */
+body.oldschool-mode #style-menu-panel,
+body.oldschool-mode #resources-panel {
+    background: #ffffff;
+    border: 1px solid #000000;
+    font-family: Arial, Helvetica, sans-serif;
+}
+body.oldschool-mode .style-option:hover { background: #000080; color: #ffffff; }
+
+/* Class cards become a plain bulleted list of links */
+body.oldschool-mode .grid { display: block; margin-top: 0.5rem; }
+body.oldschool-mode .card,
+body.oldschool-mode .card-with-image {
+    display: list-item;
+    list-style: disc;
+    margin: 0.4rem 0 0.4rem 2.5rem;
+    padding: 0;
+    background: none;
+    border: none;
+    text-align: left;
+    overflow: visible;
+}
+body.oldschool-mode .card:hover { color: #0000ee; transform: none; }
+body.oldschool-mode .card-image {
+    display: block;
+    width: 160px;
+    aspect-ratio: auto;
+    border: 2px solid #0000ee; /* Old browsers drew a blue border around linked images */
+}
+body.oldschool-mode .card-title { padding: 0; }
+
+/* Type tags turn into plain bracketed text, like [NOTES] */
+body.oldschool-mode .badge {
+    padding: 0;
+    font-weight: normal;
+    letter-spacing: 0;
+    font-size: 0.8em;
+}
+body.oldschool-mode .badge::before { content: "["; }
+body.oldschool-mode .badge::after { content: "]"; }
+body.oldschool-mode .sidebar-dot { background: #000000; }
+
+/* Markdown elements go back to browser defaults */
+body.oldschool-mode .markdown-body pre {
+    background: none;
+    color: #000000;
+    border: none;
+    padding: 0;
+}
+body.oldschool-mode .markdown-body :not(pre) > code { background: none; padding: 0; }
+body.oldschool-mode .markdown-body blockquote {
+    background: none;
+    border: none;
+    padding: 0;
+    margin: 1em 40px;
+    opacity: 1;
+}
+body.oldschool-mode .markdown-body details {
+    background: none;
+    border: none;
+    padding: 0;
+    margin: 1em 0;
+}
+body.oldschool-mode .markdown-body summary { color: #000000; font-weight: normal; }
+body.oldschool-mode .markdown-body details[open] summary { border-bottom: none; padding-bottom: 0; margin-bottom: 0.5em; }
+body.oldschool-mode .markdown-body table,
+body.oldschool-mode .markdown-body td,
+body.oldschool-mode .markdown-body th { border: 1px solid #808080; }
+body.oldschool-mode .markdown-body th { background: none; font-weight: bold; }
+body.oldschool-mode .agenda-box {
+    background: none;
+    border: 1px solid #000000;
+}
+
+/* Course outline: plain white column of links */
+body.oldschool-mode #course-sidebar {
+    background: #ffffff;
+    border-right: 1px solid #000000;
+    font-family: inherit;
+}
+body.oldschool-mode .sidebar-link { border-left: none; }
+body.oldschool-mode .sidebar-link:hover { background: none; }
+body.oldschool-mode .sidebar-link.active { background: none; color: #000000; font-weight: bold; text-decoration: none; }
+body.oldschool-mode .sidebar-unit > summary,
+body.oldschool-mode .sidebar-sub > summary,
+body.oldschool-mode .sidebar-class-link { color: #000000; }
+body.oldschool-mode .sidebar-unit > summary:hover,
+body.oldschool-mode .sidebar-sub > summary:hover { background: none; }
+
+/* Checklists: a chunky old-fashioned progress bar */
+body.oldschool-mode .checklist-progress { background: #ffffff; border-bottom: 1px solid #000000; }
+body.oldschool-mode .checklist-bar { background: #ffffff; border: 2px inset #c0c0c0; }
+body.oldschool-mode .checklist-bar span { background: #000080; }
+body.oldschool-mode .checklist-body li.task-item:hover { background: none; }
+body.oldschool-mode .checklist-body li.task-item input[type="checkbox"] { accent-color: auto; }
+
+/* Star Wars Theme: a starfield, crawl-yellow titles in the Star Jedi font
+   (assets/font/Starjedi.ttf, a free fan font by Boba Fonts), and glowing blue "lightsaber" accents.
+   Body text stays in Liberation Sans so it's easy to read. */
+@font-face {
+    font-family: "Star Jedi";
+    src: url("assets/font/Starjedi.ttf") format("truetype");
+    font-display: swap;
+}
+body.starwars-mode {
+    --primary: #ffe81f;
+    --bg: #05060d;
+    --surface: rgba(12, 15, 30, 0.92);
+    --text: #e8e6d9;
+    --border: #2a3050;
+
+    --badge-note-bg: rgba(79, 195, 247, 0.18);
+    --badge-note-text: #7fd6ff;
+    --badge-assign-bg: rgba(255, 232, 31, 0.15);
+    --badge-assign-text: #ffe81f;
+    --badge-exercise-bg: rgba(74, 222, 128, 0.15);
+    --badge-exercise-text: #86efac;
+    --badge-optional-bg: rgba(148, 163, 184, 0.2);
+    --badge-optional-text: #cbd5e1;
+    --badge-document-bg: rgba(248, 113, 113, 0.18);
+    --badge-document-text: #fca5a5;
+    --badge-wfr-bg: rgba(192, 132, 252, 0.18);
+    --badge-wfr-text: #d8b4fe;
+
+    /* Stars: a few layers of tiny dots, repeated at different sizes so the pattern doesn't look tiled */
+    background-color: #05060d;
+    background-image:
+        radial-gradient(1px 1px at 25px 35px, #ffffff, transparent),
+        radial-gradient(1px 1px at 120px 80px, #c7d2fe, transparent),
+        radial-gradient(1.5px 1.5px at 190px 150px, #ffffff, transparent),
+        radial-gradient(1px 1px at 60px 190px, #fde68a, transparent),
+        radial-gradient(1px 1px at 300px 40px, #ffffff, transparent),
+        radial-gradient(2px 2px at 260px 260px, #e0e7ff, transparent),
+        radial-gradient(1px 1px at 350px 330px, #ffffff, transparent);
+    background-size: 220px 220px, 260px 260px, 330px 330px, 280px 280px, 410px 410px, 470px 470px, 390px 390px;
+    background-attachment: fixed;
+}
+body.starwars-mode h1,
+body.starwars-mode h2,
+body.starwars-mode h3,
+body.starwars-mode .card-title {
+    font-family: "Star Jedi", "Liberation Sans", sans-serif;
+    /* Star Jedi's capital letters are decorative swash shapes (a capital U looks like a K),
+       while its lowercase letters are the normal all-caps ones. So titles are shown in lowercase. */
+    text-transform: lowercase;
+    font-weight: normal;
+    letter-spacing: 0.04em;
+    color: #ffe81f;
+}
+body.starwars-mode #app h1 { text-align: center; text-shadow: 0 0 12px rgba(255, 232, 31, 0.35); }
+body.starwars-mode #app { border: 1px solid #2a3050; box-shadow: 0 0 30px rgba(79, 195, 247, 0.08); }
+/* Links and focus glow like a blue lightsaber */
+body.starwars-mode .markdown-body a { color: #7fd6ff; }
+body.starwars-mode .btn:hover,
+body.starwars-mode .card:hover {
+    border-color: #4fc3f7;
+    box-shadow: 0 0 8px rgba(79, 195, 247, 0.7), 0 0 2px #ffffff inset;
+}
+body.starwars-mode .checklist-bar span {
+    background: #e0f7ff;
+    box-shadow: 0 0 6px #4fc3f7, 0 0 12px #4fc3f7;
+}
+body.starwars-mode .checklist-body li.task-item input[type="checkbox"] { accent-color: #4fc3f7; }
+body.starwars-mode .markdown-body blockquote { border-left-color: #ffe81f; }
+body.seamless.starwars-mode #app { border: none; }
+/* Ships dogfighting behind the page (drawn by the space battle code). It sits under all the content. */
+#space-battle { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+
+/* Hot Dog Stand Theme: based on the loud red-and-yellow color scheme from Windows 3.1.
+   Red desktop, yellow windows with thick black frames, red title bars with white
+   centered titles, square beveled buttons, and white text boxes. Text is always black
+   on red or yellow (white only on the bold title bars), so it stays readable. */
+body.hotdog-mode {
+    --primary: #000000;
+    --bg: #ff0000;
+    --surface: #ffff00;
+    --text: #000000;
+    --border: #000000;
+
+    --badge-note-bg: #ffffff;
+    --badge-note-text: #000000;
+    --badge-assign-bg: #000000;
+    --badge-assign-text: #ffff00;
+    --badge-exercise-bg: #ff0000;
+    --badge-exercise-text: #000000;
+    --badge-optional-bg: transparent;
+    --badge-optional-text: #000000;
+    --badge-document-bg: #ffffff;
+    --badge-document-text: #b00000;
+    --badge-wfr-bg: #000000;
+    --badge-wfr-text: #ffffff;
+}
+/* Square corners and no soft shadows, like 1992 */
+body.hotdog-mode * { border-radius: 0 !important; }
+body.hotdog-mode ::selection { background: #000000; color: #ffffff; }
+
+/* The content box is a window: yellow, with a thick black frame */
+body.hotdog-mode #app {
+    border: 3px solid #000000;
+    box-shadow: none;
+}
+body.hotdog-mode h1, body.hotdog-mode h2, body.hotdog-mode h3 { color: #000000; }
+/* Page titles are red title bars with white, centered text */
+body.hotdog-mode #app h1 {
+    background: #ff0000;
+    color: #ffffff;
+    text-align: center;
+    border: 2px solid #000000;
+    padding: 0.2rem 0.75rem;
+    font-size: 1.6rem;
+}
+body.hotdog-mode .markdown-body h2 { border-bottom: 2px solid #000000; }
+body.hotdog-mode .markdown-body a { color: #b00000; text-decoration: underline; }
+
+/* Beveled, push-in buttons */
+body.hotdog-mode .btn,
+body.hotdog-mode .email-btn,
+body.hotdog-mode .copy-btn,
+body.hotdog-mode .sidebar-icon-btn,
+body.hotdog-mode a.btn {
+    background: #ffff00;
+    color: #000000;
+    border: 2px solid #000000;
+    box-shadow: inset 2px 2px 0 #ffffff, inset -2px -2px 0 #a3a300;
+    text-decoration: none;
+    opacity: 1;
+}
+body.hotdog-mode .btn:hover,
+body.hotdog-mode .email-btn:hover,
+body.hotdog-mode .copy-btn:hover,
+body.hotdog-mode .sidebar-icon-btn:hover { background: #ffff66; border-color: #000000; }
+body.hotdog-mode .btn:active,
+body.hotdog-mode .email-btn:active,
+body.hotdog-mode .copy-btn:active,
+body.hotdog-mode .sidebar-icon-btn:active { box-shadow: inset 2px 2px 0 #a3a300, inset -2px -2px 0 #ffffff; }
+
+/* White text boxes with black borders */
+body.hotdog-mode .search-bar,
+body.hotdog-mode .type-filter-select,
+body.hotdog-mode input[type="text"],
+body.hotdog-mode input[type="search"],
+body.hotdog-mode select {
+    background: #ffffff;
+    color: #000000;
+    border: 2px solid #000000;
+}
+
+/* Cards and menus */
+body.hotdog-mode .card { border: 2px solid #000000; color: #000000; }
+body.hotdog-mode .card:hover { background: #000000; color: #ffff00; }
+body.hotdog-mode #style-menu-panel,
+body.hotdog-mode #scratchpad-panel,
+body.hotdog-mode #resources-panel { border: 2px solid #000000; box-shadow: 4px 4px 0 #000000; }
+body.hotdog-mode .style-option:hover { background: #000000; color: #ffffff; }
+body.hotdog-mode .sidebar-link.active { color: #000000; border-left-color: #000000; background: #ff0000; }
+
+/* Code blocks: black with yellow text */
+body.hotdog-mode .markdown-body pre {
+    background: #000000;
+    border: 2px solid #000000;
+    color: #ffff00;
+}
+body.hotdog-mode .markdown-body :not(pre) > code { background: #ffffff; color: #000000; }
+body.hotdog-mode .markdown-body blockquote { border-left-color: #ff0000; }
+body.hotdog-mode .markdown-body th { color: #000000; }
+body.hotdog-mode .markdown-body table,
+body.hotdog-mode .markdown-body td,
+body.hotdog-mode .markdown-body th { border-color: #000000; }
+body.hotdog-mode .checklist-bar { background: #ffffff; border: 2px solid #000000; }
+body.hotdog-mode .checklist-bar span { background: #ff0000; }
+body.hotdog-mode .checklist-body li.task-item input[type="checkbox"] { accent-color: #ff0000; }
+body.hotdog-mode .tab-btn[aria-selected="true"] { background: #ff0000; color: #000000; border-color: #000000; opacity: 1; }
+body.seamless.hotdog-mode #app { border: none; }
+
+/* Hacker Theme: black, grey, and white with terminal-green accents */
+body.hacker-mode {
+    --primary: #22e55f;
+    --bg: #0a0a0a;
+    --surface: #171717;
+    --text: #f5f5f5;
+    --border: #333333;
+
+    --badge-note-bg: rgba(245, 245, 245, 0.12);
+    --badge-note-text: #e5e5e5;
+    --badge-assign-bg: rgba(34, 197, 94, 0.25);
+    --badge-assign-text: #4ade80;
+    --badge-exercise-bg: rgba(132, 204, 22, 0.22);
+    --badge-exercise-text: #a3e635;
+    --badge-optional-bg: rgba(82, 82, 91, 0.35);
+    --badge-optional-text: #a1a1aa;
+    --badge-document-bg: rgba(20, 83, 45, 0.6);
+    --badge-document-text: #bbf7d0;
+    --badge-wfr-bg: #e5e5e5;
+    --badge-wfr-text: #0a0a0a;
+}
+body.hacker-mode .markdown-body a { color: var(--primary); }
+/* Terminal-style monospace font across the whole page, including form controls */
+body.hacker-mode {
+    font-family: "JetBrains Mono", "Fira Code", "Cascadia Code", "Source Code Pro", Menlo, Consolas, "DejaVu Sans Mono", "Liberation Mono", monospace;
+}
+body.hacker-mode input,
+body.hacker-mode select,
+body.hacker-mode button {
+    font-family: inherit;
+}
+
+/* Liberation Sans: the site's default font (assets/font/liberation-sans, GPL v2 with the font exception; see License.txt).
+   It comes in regular and bold, so semi-bold text (600) uses the bold file.
+   Themes and elements that set their own font, like Hacker, Old School, Pink titles, and code, still use theirs. */
+@font-face {
+    font-family: "Liberation Sans";
+    src: url("assets/font/liberation-sans/LiberationSans-Regular.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: "Liberation Sans";
+    src: url("assets/font/liberation-sans/LiberationSans-Italic.ttf") format("truetype");
+    font-weight: 400;
+    font-style: italic;
+    font-display: swap;
+}
+@font-face {
+    font-family: "Liberation Sans";
+    src: url("assets/font/liberation-sans/LiberationSans-Bold.ttf") format("truetype");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: "Liberation Sans";
+    src: url("assets/font/liberation-sans/LiberationSans-BoldItalic.ttf") format("truetype");
+    font-weight: 700;
+    font-style: italic;
+    font-display: swap;
+}
+
+body {
+    font-family: "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    margin: 0;
+    padding: 2rem;
+    transition: background-color 0.3s ease, color 0.3s ease, padding-left 0.25s ease;
+}
+/* Buttons, text boxes, and drop-downs use the page's font instead of the browser's default */
+button, input, select, textarea { font-family: inherit; }
+
+/* --- Settings (themes, layout, labs, pet): button top right opens a pop-up --- */
+#style-menu {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    z-index: 260;
+}
+body.settings-open #style-menu { z-index: 1000; } /* Above the outline, corner buttons, and pet */
+#settings-backdrop, #resources-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+}
+#settings-backdrop[hidden], #resources-backdrop[hidden] { display: none; }
+#style-menu-panel, #resources-panel {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    width: min(40rem, 92vw);
+    height: min(32rem, 85vh);
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+    font-size: 0.9rem;
+    overflow: hidden;
+}
+#style-menu-panel[hidden], #resources-panel[hidden] { display: none; }
+.settings-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.9rem 1rem;
+    border-bottom: 1px solid var(--border);
+}
+.settings-title { font-size: 1.15rem; font-weight: 700; color: var(--primary); }
+.settings-body { display: flex; flex: 1; min-height: 0; }
+.settings-tabs {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    flex-shrink: 0;
+    width: 10rem;
+    padding: 0.75rem 0.5rem;
+    border-right: 1px solid var(--border);
+}
+.settings-tab {
+    padding: 0.5rem 0.75rem;
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+    color: var(--text);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+.settings-tab:hover { background: var(--bg); }
+.settings-tab[aria-selected="true"] { background: var(--bg); color: var(--primary); font-weight: 700; }
+.settings-content { flex: 1; min-width: 0; overflow-y: auto; padding: 0.75rem 1rem 1rem; }
+.settings-section[hidden] { display: none; }
+.settings-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+    gap: 0.25rem;
+}
+.settings-hint { margin: 0.25rem 0.5rem 0.75rem; font-size: 0.8rem; opacity: 0.7; }
+/* Narrow screens: section tabs go across the top */
+@media (max-width: 599px) {
+    .settings-body { flex-direction: column; }
+    .settings-tabs {
+        flex-direction: row;
+        width: auto;
+        padding: 0.5rem;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        overflow-x: auto;
+    }
+    .settings-tab { white-space: nowrap; }
+}
+.style-menu-label {
+    padding: 0.5rem 0.5rem 0.25rem;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    opacity: 0.6;
+}
+.style-option {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    width: 100%;
+    padding: 0.4rem 0.5rem;
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+    color: var(--text);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+.style-option:hover { background: var(--bg); }
+.style-option[aria-checked="true"] { color: var(--primary); font-weight: 700; }
+.style-option[aria-checked="true"]::after { content: "✓"; margin-left: auto; }
+.style-swatch {
+    flex-shrink: 0;
+    width: 0.9rem;
+    height: 0.9rem;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+}
+.style-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    font-size: 0.8rem;
+    line-height: 1;
+}
+
+/* Seamless mode: no separate box behind the page content.
+   Small elements that stood out against the box swap colors so they still stand out. */
+body.seamless #app { background: transparent; box-shadow: none; }
+body.seamless .search-bar,
+body.seamless .type-filter-select,
+body.seamless .card,
+body.seamless .unit-heading:hover,
+body.seamless .agenda-box,
+body.seamless .markdown-body :not(pre) > code,
+body.seamless .markdown-body blockquote,
+body.seamless .checklist-body li.task-item:hover,
+body.seamless .checklist-bar { background: var(--surface); }
+body.seamless .markdown-body th { background-color: var(--surface); }
+body.seamless .agenda-box .markdown-body th,
+body.seamless .checklist-progress { background-color: var(--bg); }
+
+#app {
+    max-width: 75%;
+    margin: 2rem auto 0;
+    background: var(--surface);
+    padding: 2rem 3rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5);
+    transition: background-color 0.3s ease;
+}
+
+h1, h2, h3 { color: var(--primary); }
+
+
+/* Search Bar Styles */
+.search-container {
+    display: flex;
+    gap: 0.75rem;
+    margin-bottom: 2rem;
+}
+.search-bar {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 1rem;
+    box-sizing: border-box;
+    transition: border-color 0.2s;
+}
+.search-bar:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+/* Type Filter Dropdown (sits next to the search bar) */
+.type-filter-select {
+    flex-shrink: 0;
+    padding: 0.75rem 2.25rem 0.75rem 1rem;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background-color: var(--bg);
+    color: var(--text);
+    font-size: 1rem;
+    box-sizing: border-box;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%239ca3af' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.9rem center;
+    transition: border-color 0.2s;
+}
+.type-filter-select:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+@media (max-width: 600px) {
+    .search-container {
+        flex-direction: column;
+    }
+}
+
+/* Badges for Classification */
+.badge {
+    font-size: 0.7rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+}
+.badge-notes {
+    background-color: var(--badge-note-bg);
+    color: var(--badge-note-text);
+}
+.badge-assignment {
+    background-color: var(--badge-assign-bg);
+    color: var(--badge-assign-text);
+}
+/* New Exercise Badge Class */
+.badge-exercise {
+    background-color: var(--badge-exercise-bg);
+    color: var(--badge-exercise-text);
+}
+/* New Exercise Badge Class */
+.badge-exercise {
+    background-color: var(--badge-exercise-bg);
+    color: var(--badge-exercise-text);
+}
+
+/* New Optional Badge Class */
+.badge-optional {
+    background-color: var(--badge-optional-bg);
+    color: var(--badge-optional-text);
+}
+
+/* New Document Badge Class */
+.badge-document {
+    background-color: var(--badge-document-bg);
+    color: var(--badge-document-text);
+}
+
+/* New WFR Badge Class */
+.badge-wfr {
+    background-color: var(--badge-wfr-bg);
+    color: var(--badge-wfr-text);
+}
+
+/* About Me button, centered under the class cards */
+.about-link {
+    text-align: center;
+    margin-top: 2rem;
+}
+
+/* 2-Column Grid */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+@media (max-width: 600px) {
+    .grid { grid-template-columns: 1fr; }
+    #app { padding: 1.5rem; }
+}
+
+.card {
+    display: block;
+    padding: 1.5rem;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    text-decoration: none;
+    color: var(--text);
+    font-weight: 600;
+    text-align: center;
+    transition: all 0.2s ease;
+}
+.card:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+    transform: translateY(-2px);
+}
+/* Cards with a header photo (set in classImages in curriculum.js) */
+.card-with-image {
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    overflow: hidden;
+}
+.card-image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-bottom: 1px solid var(--border);
+}
+.card-title {
+    padding: 1rem 1.5rem;
+}
+
+.list-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between; 
+    padding: 1rem;
+    border-bottom: 1px solid var(--border);
+    text-decoration: none;
+    color: var(--text);
+    transition: background-color 0.2s;
+}
+.list-item:hover { background: var(--surface); color: var(--primary); }
+.list-item-text {
+    padding-right: 1rem;
+}
+
+/* Unit Grouping & Collapse Controls */
+.unit-section {
+    margin-bottom: 1rem;
+}
+.unit-heading {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.1rem;
+    color: var(--primary);
+    margin: 0 0 0.5rem;
+    padding: 0.3rem 0.25rem 0.4rem;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    user-select: none;
+    border-radius: 4px;
+}
+.unit-heading:hover {
+    background: var(--bg);
+}
+.unit-fold-arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1em;
+    flex-shrink: 0;
+    transition: transform 0.15s ease;
+    transform: rotate(90deg);
+    color: var(--text);
+    opacity: 0.6;
+    font-size: 0.75em;
+}
+.unit-heading.collapsed .unit-fold-arrow {
+    transform: rotate(0deg);
+}
+.unit-files {
+    overflow: hidden;
+}
+.unit-files[hidden] {
+    display: none;
+}
+
+/* Today's Agenda (box at the top of each class page) */
+.agenda-box {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--primary);
+    border-radius: 8px;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 2rem;
+}
+.agenda-box[hidden] {
+    display: none;
+}
+.agenda-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    cursor: pointer;
+    user-select: none;
+}
+.agenda-header .unit-fold-arrow {
+    margin-right: 0.5rem;
+}
+.agenda-header.collapsed .unit-fold-arrow {
+    transform: rotate(0deg);
+}
+.agenda-today[hidden] {
+    display: none;
+}
+.agenda-today > .markdown-body {
+    margin-top: 0.5rem;
+}
+.day-label {
+    color: var(--primary);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+.day-date {
+    font-size: 0.85rem;
+    opacity: 0.7;
+    white-space: nowrap;
+}
+.agenda-empty {
+    margin: 0.75rem 0 0;
+    opacity: 0.7;
+}
+.day-meta {
+    margin-top: -0.5rem;
+    opacity: 0.85;
+}
+/* Warm-up and agenda tables shrink to fit their columns instead of
+   stretching, and scroll sideways if they are still too wide. */
+.markdown-body.warmup-content table,
+.agenda-box .markdown-body table {
+    display: block;
+    width: max-content;
+    max-width: 100%;
+    overflow-x: auto;
+}
+.markdown-body.warmup-content th,
+.markdown-body.warmup-content td,
+.agenda-box .markdown-body th,
+.agenda-box .markdown-body td {
+    padding: 0.4rem 0.75rem;
+}
+.agenda-box .markdown-body th {
+    background-color: var(--surface);
+}
+.agenda-archive {
+    margin-top: 1rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--border);
+}
+.agenda-archive summary,
+.unit-warmups summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--primary);
+}
+
+/* Each unit's warm-ups, folded into one row above the unit's files */
+.unit-warmups {
+    margin: 0 0 0.5rem;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+}
+.unit-warmups[open] summary {
+    margin-bottom: 0.5rem;
+}
+
+.nav-buttons { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2rem; }
+.nav-right { display: flex; gap: 0.5rem; margin-left: auto; }
+
+/* --- Drag-and-drop sorting questions (<drag-sort> in markdown) --- */
+.drag-sort { margin: 1rem 0; }
+.drag-sort-help { font-size: 0.85rem; opacity: 0.75; margin: 0 0 0.5rem; }
+.drag-sort-zone {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    gap: 0.5rem;
+    min-height: 3rem;
+    padding: 0.5rem;
+    border: 2px dashed var(--border);
+    border-radius: 8px;
+}
+.drag-sort-zone.drag-over { border-color: var(--primary); background: var(--bg); }
+.drag-sort-buckets {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+}
+.drag-sort-bucket .drag-sort-zone { min-height: 8rem; flex-direction: column; flex-wrap: nowrap; }
+.drag-sort-title { font-weight: 700; color: var(--primary); margin-bottom: 0.35rem; }
+.drag-sort-card {
+    padding: 0.4rem 0.6rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    cursor: grab;
+    user-select: none;
+    font-size: 0.9rem;
+}
+.drag-sort-card:hover, .drag-sort-card:focus-visible { border-color: var(--primary); }
+.drag-sort-card.selected { outline: 2px solid var(--primary); outline-offset: 1px; }
+.drag-sort-card.correct { border-color: #22c55e; box-shadow: inset 4px 0 0 #22c55e; }
+.drag-sort-card.incorrect { border-color: #ef4444; box-shadow: inset 4px 0 0 #ef4444; }
+/* --- Put-the-lines-in-order questions (<drag-order> in markdown) --- */
+.drag-order { margin: 1rem 0; }
+.drag-order-list { display: flex; flex-direction: column; gap: 0.35rem; }
+.drag-order-list.drag-over { outline: 2px dashed var(--primary); outline-offset: 4px; border-radius: 6px; }
+.drag-order-line {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.85rem;
+    white-space: pre;
+    overflow-x: auto;
+}
+.drag-order-line.dragging { opacity: 0.4; }
+.drag-sort-actions, .quiz-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 0.75rem; }
+
+/* --- Quiz mode (pages with <quiz-mode></quiz-mode>): one exercise at a time --- */
+.quiz-nav, .quiz-panel, .quiz-summary { display: none; }
+#full-view.quiz-active .quiz-nav { display: flex; }
+#full-view.quiz-active .quiz-panel { display: block; }
+#full-view.quiz-active .quiz-summary:not([hidden]) { display: block; }
+#full-view.quiz-active .quiz-section:not(.quiz-current) { display: none; }
+#full-view.quiz-active > :not(.quiz-section):not(.quiz-nav):not(.quiz-summary):not(h1) { display: none; }
+/* In quiz mode the answer isn't a dropdown: Show Answer (or a right answer) opens it, with an "Answer" label instead of the summary */
+#full-view.quiz-active .quiz-answer > summary { display: none; }
+#full-view.quiz-active .quiz-answer:hover { border-color: var(--border); }
+.quiz-answer-label { display: none; }
+#full-view.quiz-active .quiz-answer-label {
+    display: block;
+    margin: 0 0 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border);
+    font-weight: 700;
+    color: var(--primary);
+}
+#full-view.quiz-active .quiz-section:not(.quiz-revealed) .quiz-answer,
+#full-view.quiz-active .quiz-choices-source { display: none; }
+.quiz-nav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.75rem 0;
+    margin-bottom: 0.5rem;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+}
+.quiz-panel {
+    margin-top: 1rem;
+    padding: 1rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+.quiz-panel textarea {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 6rem;
+    padding: 0.5rem;
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-family: monospace;
+    font-size: 0.9rem;
+}
+.quiz-choices { display: flex; flex-direction: column; gap: 0.5rem; }
+.quiz-choice { text-align: left; }
+.quiz-choice.correct { border-color: #22c55e; box-shadow: inset 4px 0 0 #22c55e; }
+.quiz-choice.incorrect { border-color: #ef4444; box-shadow: inset 4px 0 0 #ef4444; }
+.quiz-feedback { font-weight: 700; margin: 0.75rem 0 0; }
+.quiz-feedback:empty { display: none; }
+.quiz-feedback.correct, .drag-sort-result.correct { color: #22c55e; }
+.quiz-feedback.incorrect, .drag-sort-result.incorrect { color: #ef4444; }
+.quiz-hint { font-size: 0.85rem; opacity: 0.75; margin: 0 0 0.5rem; }
+quiz-answer { display: none; }
+.quiz-short-input {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 24rem;
+    padding: 0.5rem;
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-family: monospace;
+    font-size: 1rem;
+}
+.quiz-summary { text-align: center; padding: 2rem 1rem; }
+.quiz-score { font-size: 1.5rem; font-weight: 700; color: var(--primary); }
+
+/* --- Checklist Mode --- */
+#checklist-view[hidden], #full-view[hidden] { display: none; }
+.checklist-progress {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.75rem 0;
+    margin-bottom: 0.5rem;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+}
+.checklist-bar {
+    flex: 1;
+    height: 0.6rem;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    overflow: hidden;
+}
+.checklist-bar span {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: var(--primary);
+    transition: width 0.25s ease;
+}
+.checklist-count { font-size: 0.85rem; white-space: nowrap; opacity: 0.8; }
+.checklist-body ul { padding-left: 0.5rem; }
+.checklist-body ul ul { padding-left: 1.75rem; }
+.checklist-body li.task-item {
+    list-style: none;
+    padding: 0.5rem 0.6rem; /* Rows touch, so there's no gap between steps that ignores clicks */
+    margin: 0;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.15s, opacity 0.15s;
+}
+.checklist-body li.task-item:hover { background: var(--bg); }
+.checklist-body li.task-item > p { margin: 0.2rem 0; }
+.checklist-body li.task-item input[type="checkbox"] {
+    width: 1.1rem;
+    height: 1.1rem;
+    margin: 0 0.6rem 0 0;
+    vertical-align: -0.15rem;
+    cursor: pointer;
+    accent-color: var(--primary);
+}
+.checklist-body li.task-item.done { opacity: 0.55; }
+.checklist-section[hidden], .checklist-stepper[hidden], .checklist-stepper .btn[hidden] { display: none; }
+/* One step at a time mode: Back / step name / Next bar under the progress bar */
+.checklist-stepper {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 0.25rem 0 0.75rem;
+}
+.checklist-step-label { flex: 1; text-align: center; font-weight: 600; }
+.checklist-stepper .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.checklist-body li.task-item pre,
+.checklist-body li.task-item details { cursor: auto; }
+
+.btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    cursor: pointer;
+    text-decoration: none;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.9rem;
+    transition: background-color 0.2s;
+}
+.btn:hover { background: var(--bg); border-color: var(--primary); }
+
+/* Email Button (embedded in markdown via <email-button>) */
+.email-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--primary);
+    border: none;
+    padding: 0.6rem 1.1rem;
+    border-radius: 6px;
+    cursor: pointer;
+    color: #fff;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin: 0.5rem 0;
+    transition: opacity 0.2s;
+}
+.email-btn:hover { opacity: 0.85; }
+
+/* PDF Viewer (embedded in markdown via <pdf-viewer src="...">) */
+.pdf-viewer {
+    margin: 1rem 0;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg);
+    overflow: hidden;
+}
+.pdf-viewer:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.pdf-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    font-size: 0.9rem;
+}
+.pdf-toolbar .btn { padding: 0.35rem 0.75rem; font-size: 0.85rem; }
+.pdf-toolbar .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.markdown-body .pdf-toolbar a.btn { color: var(--text); font-weight: normal; text-decoration: none; }
+.pdf-spacer { flex: 1; }
+.pdf-page-input {
+    width: 3.5rem;
+    padding: 0.2rem 0.3rem;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: var(--bg);
+    color: var(--text);
+    text-align: center;
+    font-size: 0.85rem;
+}
+.pdf-stage {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 0.75rem;
+    min-height: 12rem;
+}
+.pdf-stage canvas {
+    display: block;
+    background: #ffffff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    cursor: pointer; /* Click the right side of a page for the next page, the left side to go back */
+}
+.pdf-status { position: absolute; top: 40%; left: 0; right: 0; text-align: center; opacity: 0.8; margin: 0; }
+.pdf-status[hidden] { display: none; }
+/* Full screen: the page fills the screen, and long pages scroll */
+.pdf-viewer:fullscreen { display: flex; flex-direction: column; border: none; border-radius: 0; }
+.pdf-viewer:fullscreen .pdf-stage { flex: 1; overflow: auto; }
+
+/* Markdown Styles including Links */
+.markdown-body a { color: var(--primary); text-decoration: none; font-weight: 500; }
+.markdown-body a:hover { text-decoration: underline; }
+.markdown-body img { max-width: 100%; border-radius: 6px; }
+/* Mermaid Diagram Styles */
+.markdown-body .mermaid-diagram {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1rem;
+    margin: 1rem 0;
+    overflow-x: auto;
+    text-align: center;
+}
+.markdown-body .mermaid-diagram svg {
+    max-width: 100%;
+    height: auto;
+}
+/* Code Block & Copy Button Styles */
+/* 1. Wrapper: Match the VS Code/Atom Dark colors exactly */
+.markdown-body pre { 
+    background: #1e1921; /* The official Atom One Dark background */
+    color: #e5e7eb; /* Light text on every theme, since this background is always dark (light mode's dark text was unreadable here) */
+    padding: 1rem;
+    border-radius: 6px; 
+    overflow-x: auto; 
+    position: relative; 
+    border: 1px solid #3e4451; /* A subtle border that matches the dark theme */
+}
+
+/* Syntax highlighting (highlight.js, only for fences with a language like ```python).
+   Atom One Dark colors, to match the always-dark code block background. */
+.markdown-body pre code.hljs { color: inherit; }
+.hljs-comment, .hljs-quote { color: #7f848e; font-style: italic; }
+.hljs-keyword, .hljs-doctag, .hljs-formula { color: #c678dd; }
+.hljs-section, .hljs-name, .hljs-selector-tag, .hljs-deletion, .hljs-subst { color: #e06c75; }
+.hljs-literal { color: #56b6c2; }
+.hljs-string, .hljs-regexp, .hljs-addition, .hljs-attribute, .hljs-meta .hljs-string { color: #98c379; }
+.hljs-attr, .hljs-variable, .hljs-template-variable, .hljs-type, .hljs-selector-class,
+.hljs-selector-attr, .hljs-selector-pseudo, .hljs-number { color: #d19a66; }
+.hljs-symbol, .hljs-bullet, .hljs-link, .hljs-meta, .hljs-selector-id, .hljs-title { color: #61aeee; }
+.hljs-built_in, .hljs-title.class_, .hljs-class .hljs-title { color: #e6c07b; }
+.hljs-emphasis { font-style: italic; }
+.hljs-strong { font-weight: bold; }
+/* Old School code blocks sit on a white page, so keep them plain black. */
+body.oldschool-mode .markdown-body pre [class*="hljs-"] { color: inherit; font-style: inherit; }
+
+/* Side-by-side columns in markdown: <div class="side-by-side"><div>…</div><div>…</div></div>
+   (blank lines inside each inner div so its contents render as markdown). Stacks on narrow screens. */
+.markdown-body .side-by-side {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    align-items: start;
+}
+.markdown-body .side-by-side > div { min-width: 0; } /* Lets wide code scroll instead of stretching the column. */
+@media (max-width: 700px) {
+    .markdown-body .side-by-side { grid-template-columns: 1fr; }
+}
+
+.copy-btn {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    cursor: pointer;
+    opacity: 0; /* Hidden by default... */
+    transition: opacity 0.2s, background-color 0.2s, color 0.2s;
+}
+
+/* ...Revealed when you hover over the code block */
+.markdown-body pre:hover .copy-btn {
+    opacity: 1;
+}
+
+.copy-btn:hover {
+    background: var(--bg);
+    border-color: var(--primary);
+    color: var(--primary);
+}
+/* Only style inline code; code blocks are styled by ".markdown-body pre" */
+.markdown-body :not(pre) > code { 
+    background: var(--bg); 
+    padding: 0.2rem 0.4rem; 
+    border-radius: 4px; 
+    /*color: var(--primary); /* Optional: makes inline code pop! */
+}
+.markdown-body a { color: #495cd8; }
+.error { color: #fca5a5; padding: 1rem; background: #7f1d1d; border-radius: 6px; }
+
+/* Markdown Table Styles */
+.markdown-body table {
+    width: 100%;
+    border-collapse: collapse; /* This ensures borders combine into a single line */
+    margin: 1.5rem 0;
+}
+
+.markdown-body th, 
+.markdown-body td {
+    border: 1px solid var(--border); /* Uses your auto-switching border color */
+    padding: 0.75rem 1rem; /* Adds the breathing room (top/bottom, left/right) */
+    text-align: left;
+}
+
+.markdown-body th {
+    background-color: var(--bg); /* Gives the header row a subtle contrasting background */
+    font-weight: 600;
+}
+
+/* Tabs (<tabs> / <tab title="..."> in markdown) */
+.tabs-container { margin: 1.5rem 0; }
+.tab-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    border-bottom: 2px solid var(--border);
+}
+.tab-btn {
+    background: transparent;
+    border: none;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    padding: 0.6rem 1rem;
+    color: var(--text);
+    font: inherit;
+    font-weight: 600;
+    opacity: 0.7;
+    cursor: pointer;
+    border-radius: 6px 6px 0 0;
+}
+.tab-btn:hover { opacity: 1; background: var(--bg); }
+.tab-btn[aria-selected="true"] {
+    opacity: 1;
+    color: var(--primary);
+    border-bottom-color: var(--primary);
+}
+.tab-btn:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.tab-panel { padding-top: 0.5rem; }
+.tab-panel[hidden] { display: none; }
+body.oldschool-mode .tab-btn { color: #0000ee; text-decoration: underline; opacity: 1; }
+body.oldschool-mode .tab-btn[aria-selected="true"] { color: #000000; text-decoration: none; border-bottom-color: #000000; }
+
+/* Expandable Details/Summary Sections */
+.markdown-body details {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    margin: 1.5rem 0;
+    transition: all 0.2s ease;
+}
+
+.markdown-body summary {
+    font-weight: 600;
+    cursor: pointer;
+    color: var(--primary);
+    outline: none;
+    list-style-position: inside; /* Keeps the little arrow aligned nicely */
+}
+
+/* Adds a nice dividing line when the section is expanded */
+.markdown-body details[open] summary {
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.markdown-body details:hover {
+    border-color: var(--primary);
+}
+
+/* Blockquote Styling */
+.markdown-body blockquote {
+    background: var(--bg); /* Uses your darker background color */
+    border-left: 4px solid var(--primary); /* The classic colored indent line */
+    padding: 1rem 1.5rem; /* Breathing room inside the box */
+    margin: 1.5rem 0; /* Space above and below the quote */
+    border-radius: 0 8px 8px 0; /* Rounds the right side, keeps the left side flat */
+    opacity: 0.9; /* Makes the text slightly muted to differentiate it */
+}
+
+/* Removes the extra gap caused by paragraphs inside the quote */
+.markdown-body blockquote p {
+    margin: 0;
+}
+/* Responsive Video Embeds */
+.markdown-body video,
+.markdown-body iframe {
+    max-width: 100%;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    margin: 1.5rem 0;
+    box-sizing: border-box;
+}
+
+/* Forces YouTube embeds to keep a perfect 16:9 widescreen shape */
+.markdown-body iframe {
+    aspect-ratio: 16 / 9;
+    height: auto;
+    width: 100%;
+}
+
+/* --- Course Outline Sidebar (shown on file pages) --- */
+:root { --sidebar-width: 16rem; }
+
+
+#course-sidebar {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: var(--sidebar-width);
+    max-width: 85vw;
+    box-sizing: border-box;
+    padding: 0 0.75rem 2rem; /* no top padding: the header supplies it, so nothing gaps above it */
+    overflow-y: auto;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    font-size: 0.85rem;
+    line-height: 1.4;
+    z-index: 300;
+    transform: translateX(-100%);
+    transition: transform 0.25s ease, background-color 0.3s ease;
+}
+body.has-sidebar #course-sidebar { display: block; }
+body.has-sidebar.sidebar-open #course-sidebar { transform: none; }
+
+/* Stays at the top while you scroll the outline, so the hide button is always reachable */
+.sidebar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    padding: 1rem 0.25rem 0.75rem;
+    margin-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border);
+    background: inherit; /* matches the outline's background in every theme */
+}
+.sidebar-class-link {
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 1rem;
+    text-decoration: none;
+}
+.sidebar-class-link:hover { text-decoration: underline; }
+.sidebar-icon-btn {
+    flex-shrink: 0;
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 6px;
+    padding: 0.15rem 0.5rem;
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+.sidebar-icon-btn:hover { border-color: var(--primary); color: var(--primary); }
+
+.sidebar-unit { margin: 0.25rem 0; }
+.sidebar-unit > summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--primary);
+    padding: 0.35rem 0.25rem;
+    border-radius: 4px;
+    user-select: none;
+}
+.sidebar-unit > summary:hover { background: var(--bg); }
+.sidebar-sub { margin: 0.1rem 0 0.1rem 0.75rem; }
+.sidebar-sub > summary {
+    cursor: pointer;
+    font-weight: 600;
+    opacity: 0.85;
+    padding: 0.25rem 0.25rem;
+    border-radius: 4px;
+    user-select: none;
+}
+.sidebar-sub > summary:hover { background: var(--bg); }
+
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.3rem 0.5rem 0.3rem 0.75rem;
+    margin-left: 0.5rem;
+    border-left: 2px solid var(--border);
+    color: var(--text);
+    text-decoration: none;
+}
+.sidebar-link:hover { color: var(--primary); background: var(--bg); }
+.sidebar-link.active {
+    color: var(--primary);
+    font-weight: 700;
+    border-left-color: var(--primary);
+    background: var(--bg);
+}
+.sidebar-dot {
+    flex-shrink: 0;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--border);
+}
+.sidebar-dot.badge-notes { background: var(--badge-note-text); }
+.sidebar-dot.badge-assignment { background: var(--badge-assign-text); }
+.sidebar-dot.badge-exercise { background: var(--badge-exercise-text); }
+.sidebar-dot.badge-optional { background: var(--badge-optional-text); }
+.sidebar-dot.badge-document { background: var(--badge-document-text); }
+.sidebar-dot.badge-wfr { background: var(--badge-wfr-text); }
+
+/* Button that brings the outline back once it's hidden */
+#sidebar-open-btn {
+    display: none;
+    position: fixed;
+    top: 1rem;
+    left: 1rem;
+    z-index: 250;
+}
+body.has-sidebar:not(.sidebar-open) #sidebar-open-btn { display: inline-block; }
+
+/* Dims the page behind the outline on small screens */
+#sidebar-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 280;
+}
+
+/* Wide screens: the outline sits beside the page and pushes it over */
+@media (min-width: 900px) {
+    body.has-sidebar.sidebar-open { padding-left: calc(var(--sidebar-width) + 2rem); }
+    body.has-sidebar.sidebar-open #app { max-width: 90%; }
+}
+/* Narrow screens: the outline slides over the page instead */
+@media (max-width: 899px) {
+    body.has-sidebar.sidebar-open #sidebar-backdrop { display: block; }
+}
+
+/* --- Corner buttons: Scratchpad and Resources (bottom right of every page) --- */
+#corner-tools {
+    position: fixed;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 400; /* Above the pet, so it can walk behind the buttons */
+    display: flex;
+    flex-direction: column; /* Scratchpad button on top, Resources below */
+    align-items: flex-end;
+    gap: 0.5rem;
+}
+#resources-menu, #scratchpad-menu {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.5rem;
+}
+#resources-menu[hidden] { display: none; }
+body.resources-open #corner-tools { z-index: 1000; } /* Above the outline, Settings button, and pet */
+#resources-btn, #scratchpad-btn { box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35); }
+
+/* Scratchpad: a small notes window that slides out from the right edge, above the corner buttons,
+   and stays open while you change pages */
+#scratchpad-panel {
+    position: fixed;
+    right: 0;
+    bottom: 6.5rem;
+    z-index: 400;
+    width: 18rem;
+    max-width: calc(100vw - 1rem);
+    box-sizing: border-box;
+    padding: 0.6rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-right: none;
+    border-radius: 10px 0 0 10px;
+    box-shadow: -6px 8px 24px rgba(0, 0, 0, 0.4);
+    transform: translateX(110%);
+    visibility: hidden; /* Also hides it from screen readers and the Tab key while closed */
+    transition: transform 0.25s ease, visibility 0s linear 0.25s;
+}
+#scratchpad-panel.open {
+    transform: translateX(0);
+    visibility: visible;
+    transition: transform 0.25s ease, visibility 0s;
+}
+@media (prefers-reduced-motion: reduce) {
+    #scratchpad-panel, #scratchpad-panel.open { transition: none; }
+}
+.scratchpad-header { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.4rem; }
+.scratchpad-header .resources-title { flex: 1; border: none; margin: 0; padding: 0 0.25rem; }
+.scratchpad-close {
+    background: none;
+    border: none;
+    color: var(--text);
+    font-size: 1.3rem;
+    line-height: 1;
+    padding: 0.1rem 0.4rem;
+    cursor: pointer;
+    border-radius: 4px;
+}
+.scratchpad-close:hover { background: var(--bg); }
+#scratchpad-text {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    height: 12rem;
+    min-height: 5rem;
+    max-height: 60vh;
+    resize: vertical;
+    padding: 0.5rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--bg);
+    color: var(--text);
+    font: inherit;
+    font-size: 0.9rem;
+}
+.scratchpad-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 0.4rem; font-size: 0.75rem; opacity: 0.75; }
+.scratchpad-footer .btn { padding: 0.2rem 0.6rem; font-size: 0.8rem; }
+.resources-title {
+    font-weight: 700;
+    color: var(--primary);
+    padding: 0 0.25rem 0.5rem;
+    margin-bottom: 0.25rem;
+    border-bottom: 1px solid var(--border);
+}
+.resources-list { list-style: none; margin: 0; padding: 0; }
+.resources-list li { display: flex; align-items: flex-start; gap: 0.75rem; padding: 0.6rem 0.25rem; }
+.resource-text { flex: 1; min-width: 0; }
+.resources-list .badge { flex-shrink: 0; margin-top: 0.15rem; font-size: 0.6rem; padding: 0.15rem 0.4rem; } /* Tag on the right */
+.resources-list li + li { border-top: 1px solid var(--border); }
+.resources-list a { color: var(--primary); font-weight: 600; text-decoration: none; }
+.resources-list a:hover { text-decoration: underline; }
+.resource-description { display: block; font-size: 0.85rem; opacity: 0.75; margin-top: 0.15rem; }
+body.oldschool-mode .resources-list a { color: #0000ee; text-decoration: underline; font-weight: normal; }
+
+/* --- 8-Bit Pet (picked in the Style menu) --- */
+#pet {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 48px;
+    height: 36px;
+    z-index: 350;
+    cursor: grab;
+    touch-action: none; /* Lets a finger swipe back and forth to pet it on phones */
+}
+#pet[hidden] { display: none; }
+/* Picked up with the mouse: shows the grabbing hand everywhere and stops text from being selected */
+#pet.held, body.pet-dragging, body.pet-dragging * { cursor: grabbing !important; }
+body.pet-dragging { user-select: none; -webkit-user-select: none; }
+
+/* Heart in a speech bubble, shown when you pet the pet */
+.pet-heart {
+    position: absolute;
+    bottom: calc(100% + 2px);
+    left: 50%;
+    width: 39px;
+    height: 36px;
+    margin-left: -6px;
+    background-size: 100% 100%;
+    image-rendering: pixelated;
+    pointer-events: none;
+    opacity: 0;
+    transform: scale(0.4) translateY(10px);
+    transform-origin: bottom left;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+#pet.loved .pet-heart {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+}
+.pet-hop, .pet-sprite { width: 100%; height: 100%; }
+.pet-sprite {
+    /* Frames narrower than the pet (like the rat standing still) stay their own shape, centered */
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center bottom;
+    image-rendering: pixelated;
+    transform-origin: bottom center;
+}
+#pet.facing-right .pet-sprite { transform: scaleX(-1); }
+#pet.no-flip .pet-sprite { transform: none; } /* Pets that face the front (Mr. Ryan) don't flip */
+/* Single-frame pets (the slime) squish as they move */
+#pet.squish .pet-sprite { transform: scale(1.08, 0.88); }
+#pet.facing-right.squish .pet-sprite { transform: scale(-1.08, 0.88); }
+#pet.hopping .pet-hop { animation: pet-hop 0.45s ease-out; }
+@keyframes pet-hop {
+    0%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-22px); }
+}
+.pet-swatch {
+    border: none;
+    border-radius: 0;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    image-rendering: pixelated;
+}
+
+/* PRINT MODE */
+@media print {
+    /* Printed pages show every tab, one after another, each under its title */
+    .tab-list { display: none !important; }
+    .tab-panel[hidden] { display: block !important; }
+    .tab-panel::before {
+        content: attr(data-title);
+        display: block;
+        font-weight: 700;
+        font-size: 1.2em;
+        margin: 1em 0 0.5em;
+        border-bottom: 1px solid #999;
+    }
+    #course-sidebar,
+    #sidebar-open-btn,
+    #sidebar-backdrop {
+        display: none !important;
+    }
+    body.has-sidebar.sidebar-open { padding-left: 0 !important; }
+
+    /* 0. Leave a margin above and below every printed page
+       (the side margins are padding on #app, so they appear even if the print dialog overrides @page) */
+    @page {
+        margin: 0.75in 0;
+    }
+
+    /* 1. Hide everything that isn't the document itself */
+    #style-menu,
+    #space-battle,
+    #corner-tools,
+    #pet,
+    .nav-buttons,
+    .search-container,
+    .copy-btn,
+    .pdf-toolbar,
+    .toc-sidebar,
+    .quiz-nav,
+    .quiz-panel,
+    .quiz-summary,
+    .drag-sort-actions,
+    .drag-order-help {
+        display: none !important;
+    }
+    #full-view.quiz-active .quiz-section { display: block !important; }
+
+    /* 2. Force a white background and black text */
+    body, 
+    #app, 
+    .markdown-body {
+        background: white !important;
+        color: black !important;
+        box-shadow: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    /* 3. Expand the main container to fill the page */
+    #app {
+        max-width: 100% !important;
+        border: none !important;
+        padding: 0 0.75in !important;
+    }
+
+    /* 3b. Print everything in black and white: no colored text, tinted boxes, or faded text */
+    .markdown-body * {
+        color: black !important;
+        background: transparent !important;
+        border-color: black !important;
+        opacity: 1 !important;
+        text-shadow: none !important;
+    }
+    .markdown-body img,
+    .markdown-body svg {
+        filter: grayscale(100%) !important;
+    }
+
+    /* 4. Format links for paper (black and underlined) */
+    .markdown-body a {
+        color: black !important;
+        text-decoration: underline !important;
+    }
+
+    /* 5. Make code blocks printer-friendly */
+    .markdown-body pre {
+        background: #D3D3D3 !important; /* Light gray backlight */
+        color: black !important;
+        /* Force browsers to actually print the background color */
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+    .markdown-body pre {
+        border: 1px solid #ccc !important;
+        white-space: pre-wrap !important; /* Forces long code lines to wrap instead of running off the page */
+    }
+    .markdown-body pre [class*="hljs-"] { color: inherit !important; } /* Highlight colors are made for a dark background. */
+
+    /* 5b. Give inline code the same light gray backlight */
+    .markdown-body :not(pre) > code {
+        background: #D3D3D3 !important; /* Light gray backlight */
+        color: black !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    /* 6. Prevent awkward page breaks right in the middle of elements */
+    .markdown-body pre, 
+    .markdown-body blockquote, 
+    .markdown-body img,
+    .markdown-body table {
+        page-break-inside: avoid;
+    }
+}

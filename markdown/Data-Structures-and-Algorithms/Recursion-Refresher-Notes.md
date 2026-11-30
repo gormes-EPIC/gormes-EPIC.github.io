@@ -1,5 +1,8 @@
 # Recursion Refresher Notes
 
+<tabs>
+<tab title="Grade Level">
+
 Merge sort and quick sort are both **recursive**. Use these notes to brush up on recursion before you write them.
 
 ## Vocabulary
@@ -164,3 +167,110 @@ What does that remind you of? Recursion! Merge sort and quick sort both work thi
 - It always needs a **base case**, or it causes a stack overflow.
 - Anything you can do with a loop, you can do with recursion, and the other way around.
 - Merge sort and quick sort are **divide and conquer** algorithms: divide, conquer recursively, combine.
+
+</tab>
+<tab title="Explain It Like I'm 10">
+
+## Words to Know
+
+- **Recursion:** when a method calls itself to solve a smaller piece of the same problem.
+- **Base case:** the tiny problem where you already know the answer, so you stop.
+- **Recursive case:** the part where the method calls itself on a smaller problem.
+- **Divide and conquer:** split a big job into small jobs, do them, then put the answers together.
+
+## Nesting Dolls
+
+Think of a set of nesting dolls. To find the tiniest doll, you open a doll, and there's a smaller doll inside. You open that one, and there's an even smaller one. You keep going until you reach a doll that doesn't open. That's the **base case**.
+
+A recursive method works the same way. It keeps calling itself on a smaller problem until the problem is so small the answer is easy.
+
+## A Countdown
+
+```java
+public static void countdown(int n) {
+    if (n == 0) {
+        System.out.println("Liftoff!");  // base case: stop here
+    } else {
+        System.out.println(n);
+        countdown(n - 1);                // recursive case: a smaller countdown
+    }
+}
+```
+
+`countdown(3)` prints `3`, `2`, `1`, then `Liftoff!`.
+
+## Factorial
+
+$5!$ means $5 \cdot 4 \cdot 3 \cdot 2 \cdot 1 = 120$. Notice that $5!$ is just $5 \cdot 4!$. And $4!$ is $4 \cdot 3!$. Each one asks a smaller one for help, until $0! = 1$, which we just know.
+
+Then the answers come back up the chain: $1 \to 1 \to 2 \to 6 \to 24 \to 120$.
+
+## Forgetting the Base Case
+
+Without a base case, it's like two mirrors facing each other: the reflections go on forever. The computer keeps track of every call that's waiting for an answer. If the calls never stop, it runs out of room and crashes with a `StackOverflowError`.
+
+## Fibonacci
+
+In the Fibonacci numbers, each number is the two before it added together: 0, 1, 1, 2, 3, 5, 8, 13, …
+
+To find one, the method asks for the **two** numbers before it, and each of those asks for two more. The calls branch out like a tree, and lots of them do the same work over and over.
+
+## Divide and Conquer
+
+Say your class has to put 100 test papers in order. Instead of one person doing it all:
+1. **Divide:** split the pile in half, and in half again, until everyone has a tiny pile.
+2. **Conquer:** everyone sorts their tiny pile.
+3. **Combine:** put the sorted piles back together, in order.
+
+**Merge sort** does exactly this. **Quick sort** is similar, but it splits the pile around one paper, the **pivot**: smaller papers go on one side, bigger papers on the other. Once each side is sorted, you're already done!
+
+</tab>
+<tab title="Just the Highlights">
+
+## Key Ideas
+
+- A recursive method calls itself on a **smaller** version of the problem.
+- Every recursive method needs a **base case** (stop) and a **recursive case** (call itself, closer to the base case).
+- Each call waits on the **call stack** until the call it made returns.
+- No base case, or one it never reaches, means a `StackOverflowError`.
+- Anything recursive can be written with a loop, and the other way around.
+
+## The Pattern
+
+```java
+public static int solve(int n) {
+    if (n == 0) {              // base case
+        return 1;
+    }
+    return n * solve(n - 1);   // recursive case: smaller problem
+}
+```
+
+## Examples
+
+| Problem | Base case | Recursive case |
+| --- | --- | --- |
+| $b^n$ | $b^0 = 1$ | $b^n = b \cdot b^{n-1}$ |
+| $n!$ | $0! = 1$ | $n! = n \cdot (n-1)!$ |
+| Fibonacci | $f(0) = 0$, $f(1) = 1$ | $f(n) = f(n-1) + f(n-2)$ |
+
+- Fibonacci makes **two** calls each time, so it branches and repeats a lot of work.
+
+## Divide and Conquer
+
+**Divide** the problem, **conquer** each piece recursively, **combine** the answers.
+
+| | Divide | Conquer | Combine |
+| --- | --- | --- | --- |
+| **Merge sort** | Split in half | Merge sort both halves | Merge the sorted halves |
+| **Quick sort** | Split around a pivot | Quick sort both sides | Nothing: the pivot is already in place |
+
+## Watch Out For
+
+- **Missing base case:** the method never stops.
+- **Not getting smaller:** calling `factorial(n)` inside `factorial(n)` never reaches the base case.
+- **Forgetting `return`:** in a method that returns a value, return the recursive call's result.
+- **Negative input:** `factorial(-1)` skips right past `n == 0`.
+
+</tab>
+</tabs>

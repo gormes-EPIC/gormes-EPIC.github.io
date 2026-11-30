@@ -22,6 +22,7 @@ Following the steps below, you will create the following:
 2. A [`Queue` class](#queue)
 3. [Javadoc comments](#javadoc) and the generated `Stack.html` and `Queue.html` pages
 4. A [`Main` class](#test) that tests both classes
+5. A [timing table](#timing) that checks the runtime of your methods
 
 Work in teams of two: one person writes `Stack`, and the other writes `Queue`. Then swap and review each other's code.
 
@@ -122,6 +123,28 @@ In a `Main` class, test both classes. For example:
 
 Make sure your classes still work after you add more elements than the array started with.
 
+### <a id="timing"></a>Step 5: Time Your Classes
+
+Every method in this lab should be $O(1)$ (on average, for `push` and `add`). Check it! In a `Timer` class, time each of these for n = 1,000, 10,000, 100,000, and 1,000,000:
+
+| Test | What to do |
+| --- | --- |
+| Push, then pop | `push` n numbers onto an empty stack, then `pop` until it's empty. |
+| Add, then remove | `add` n numbers to an empty queue, then `remove` until it's empty. |
+
+Use `System.currentTimeMillis()` right before and right after each test, and record your results:
+
+| n | Stack: push, then pop | Queue: add, then remove |
+| --- | --- | --- |
+| 1,000 | | |
+| 10,000 | | |
+| 100,000 | | |
+| 1,000,000 | | |
+
+If each method is $O(1)$, doing it n times is $O(n)$, so the time should grow about **10 times** when n grows 10 times. If a column grows about **100 times** instead, one of those methods is $O(n)$. Find out which one, and why.
+
+*Note: small times like 0 or 1 ms aren't very accurate. The bigger rows tell you more.*
+
 ## Tips, Tricks, and Resources
 - To copy arrays easily, you can use the built in Java method: `System.arraycopy();`
 - [Stacks and Queues](https://www.andrew.cmu.edu/course/15-121/lectures/Stacks%20and%20Queues/Stacks%20and%20Queues.html)
@@ -137,7 +160,7 @@ Make sure your classes still work after you add more elements than the array sta
 
 ## How to Submit
 
-Attach your GitHub repository, with your Javadoc comments and your `Stack.html` and `Queue.html` pages, to Google Classroom. Then, show your instructor your GitHub repository and demonstrate your working program in class. You will also need to answer the reflection questions, either written or in person.
+Attach your GitHub repository, with your Javadoc comments, your `Stack.html` and `Queue.html` pages, and your timing table, to Google Classroom. Then, show your instructor your GitHub repository and demonstrate your working program in class. You will also need to answer the reflection questions, either written or in person.
 
 ## Rubric
 - **20 points** - All required items are present.

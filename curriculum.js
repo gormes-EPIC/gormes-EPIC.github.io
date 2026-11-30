@@ -118,21 +118,27 @@ const curriculum = {
                 { file: "Object-Review-Lab", type: "assignment", unit: 0 },
                 { file: "Object-Oriented-Programming-Principles-Notes", type: "notes", unit: 0 },
                 { file: "Object-Oriented-Programming-Principles-Lab", type: "assignment", unit: 0 },
+                { file: "Card-Game-Engine-Lab", type: "optional", unit: 0 },
                 
                 { file: "Big-O-Notation-and-Sorting-Algorithms-Notes", type: "notes", unit: 1 },
                 { file: "Recursion-Refresher-Notes", type: "notes", unit: 1 },
                 { file: "Big-O-Notation-and-Sorting-Algorithms-Exercises", type: "exercise", unit: 1 },
                 { file: "Quad-Sorts-Lab", type: "assignment", unit: 1 },
+                { file: "Quick-Sort-Lab", type: "optional", unit: 1 },
+                { file: "Radix-Sort-Lab", type: "optional", unit: 1 },
                 
                 { file: "Stack-and-Queue-Notes", type: "notes", unit: 2 },
                 { file: "Stack-and-Queue-Exercises", type: "exercise", unit: 2 },
                 { file: "Stack-and-Queue-Lab", type: "assignment", unit: 2 },
                 { file: "Reverse-Polish-Notation-Lab", type: "assignment", unit: 2 },
+                { file: "Bracket-Checker-Lab", type: "optional", unit: 2 },
+                { file: "Theme-Park-Line-Simulator-Lab", type: "optional", unit: 2 },
 
                 { file: "ArrayList,-LinkedList,-and-List-Interface-Notes", type: "notes", unit: 3 },
                 { file: "List-Exercises", type: "exercise", unit: 3 },
                 { file: "ArrayList-Lab", type: "assignment", unit: 3 },
                 { file: "Doubly-Linked-List-Lab", type: "assignment", unit: 3 },
+                { file: "Build-Your-Own-ArrayList-Lab", type: "optional", unit: 3 },
 
                 { file: "Tree-Notes", type: "notes", unit: 4 },
                 { file: "BST-and-AVL-Tree-Exercises", type: "exercise", unit: 4 },
@@ -146,11 +152,10 @@ const curriculum = {
                 { file: "Graph-Exercises", type: "exercise", unit: 5 },
                 { file: "Graphs-Lab", type: "assignment", unit: 5 },
 
-                { file: "Data-Utility-Lab", type: "assignment", unit: 6 },
+                // { file: "Data-Utility-Lab", type: "assignment", unit: 6 },
 
-                { file: "Radix-Sort-Lab", type: "optional", unit: 7 },
-                { file: "Evil-Hangman-Lab", type: "optional", unit: 7 },
-                { file: "Maze-Solver-Lab", type: "optional", unit: 7 }
+                // { file: "Evil-Hangman-Lab", type: "optional", unit: 7 },
+                // { file: "Maze-Solver-Lab", type: "optional", unit: 7 }
 
                 // { file: "Data-Utility-Lab", type: "assignment", unit: 0 }
                 // { file: "Music-With-JFugue", type: "notes", unit: 0 },

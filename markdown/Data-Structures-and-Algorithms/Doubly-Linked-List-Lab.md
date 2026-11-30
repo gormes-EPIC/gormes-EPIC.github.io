@@ -29,6 +29,7 @@ Following the steps below, you will create the following:
 3. A [`DoublyLinkedList<E>` class](#list) that implements `List`
 4. A [`DoublyLinkedListTest` class](#junit) of JUnit tests
 5. [Javadoc comments](#javadoc) for `Node` and `DoublyLinkedList`
+6. A [timing table](#timing) that checks the runtime of your methods
 
 Test each method as soon as you write it.
 
@@ -189,6 +190,31 @@ Add Javadoc comments to your `Node` and `DoublyLinkedList` classes and each of t
 
 Your test class doesn't need Javadoc, but it should still have inline comments and follow style conventions, so someone else can tell what each test checks.
 
+### <a id="timing"></a>Step 6: Time Your List
+
+In a `ListTimer` class, time each of these for n = 1,000, 10,000, and 100,000:
+
+| Test | What to do |
+| --- | --- |
+| Add to the end | Start with an empty list, and call `add(i)` n times. |
+| Add to the front | Start with an empty list, and call `add(0, i)` n times. |
+| Get every item | On a list of n items, call `get(i)` for every `i` from `0` to `n - 1`. |
+
+Use `System.currentTimeMillis()` right before and right after each test, and record your results:
+
+| n | Add to the end | Add to the front | Get every item |
+| --- | --- | --- | --- |
+| 1,000 | | | |
+| 10,000 | | | |
+| 100,000 | | | |
+
+If a method is $O(1)$, calling it n times is $O(n)$, so the time should grow about **10 times** when n grows 10 times. If it's $O(n)$, calling it n times is $O(n^2)$, and the time grows about **100 times**.
+
+- Which column grew the fastest? Why?
+- If "add to the end" grew about 100 times, your `add` walks the whole list to find the end. How could you keep track of the end instead?
+
+*Note: "get every item" can take a long time at 100,000. If a test takes more than a few minutes, stop it and write "too long."*
+
 ## Tips, Tricks, and Resources
 - [Getting Started with JUnit 5](https://www.jetbrains.com/help/idea/junit.html)
 - [Creating Tests](https://www.jetbrains.com/help/idea/create-tests.html)
@@ -205,7 +231,7 @@ Your test class doesn't need Javadoc, but it should still have inline comments a
 
 ## How to Submit
 
-Attach your GitHub repository, with your test class, to Google Classroom. Then, show your instructor your GitHub repository and demonstrate your working program and your tests' code coverage in class. You will also need to answer the reflection questions, either written or in person.
+Attach your GitHub repository, with your test class and your timing table, to Google Classroom. Then, show your instructor your GitHub repository and demonstrate your working program and your tests' code coverage in class. You will also need to answer the reflection questions, either written or in person.
 
 ## Rubric
 - **20 points** - All required items are present.

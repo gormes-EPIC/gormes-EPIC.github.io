@@ -47,6 +47,27 @@ A graph object carries a set of vertices. To your project, you will need to add 
 	- `String toString()`
 		- Returns information about each of the vertices contained in the Graph (the values() method in HashMap will be useful to you) 
 
+## Timing
+
+Depth-first and breadth-first traversals visit every vertex and check every edge once, so they're $O(V + E)$: V is the number of vertices, and E is the number of edges.
+
+In a `GraphTimer` class, build graphs in code (no file needed) for n = 1,000, 10,000, and 100,000:
+- **A line:** connect `"0"` to `"1"`, `"1"` to `"2"`, and so on, up to `n - 1`. That's n vertices and about n edges.
+- **A random graph:** n vertices, plus 5n edges between random pairs of vertices.
+
+Time `breadthFirstTraversal("0")` and `depthFirstTraversal("0")` on each graph:
+
+| n | Line: BFS | Line: DFS | Random: BFS | Random: DFS |
+| --- | --- | --- | --- | --- |
+| 1,000 | | | | |
+| 10,000 | | | | |
+| 100,000 | | | | |
+
+- Did the times grow about 10 times when n grew 10 times? Why does that match $O(V + E)$?
+- Remember to reset every vertex's "visited" flag before each traversal.
+
+*Note: if your depth-first traversal is recursive, the line of 100,000 might crash with a `StackOverflowError`. If it does, write that in your table, and think about reflection question 3.*
+
 ## Testing and Javadoc
 
 Make sure your code has a Javadoc file and a tester with 85% coverage. 
@@ -68,7 +89,7 @@ Make sure your code has a Javadoc file and a tester with 85% coverage.
 
 ## Deliverables Checklist
 - [ ] Demonstrate a working program to your instructor in class
-- [ ] A repository with your program and tester attached to Google Classroom
+- [ ] A repository with your program, tester, and timing table attached to Google Classroom
 - [ ] Answers to the reflection questions, either written or in person
 
 ## Rubric

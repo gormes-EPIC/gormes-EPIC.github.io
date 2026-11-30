@@ -1,5 +1,8 @@
 # Big O Notation and Sorting Algorithms Notes
 
+<tabs>
+<tab title="Grade Level">
+
 ## Vocabulary
 
 | Vocabulary | Description |
@@ -200,3 +203,119 @@ Quick sort is also **recursive**:
 ## Your Reference Chart
 
 Now that you know about each of the algorithms, complete <a href="assets/big-o-ref.pdf" download>this chart</a> for your reference.
+
+</tab>
+<tab title="Explain It Like I'm 10">
+
+## Words to Know
+
+- **Run-time:** how long a program takes to finish.
+- **n:** how many items the program has to work with, like how many names are in a list.
+- **Big O:** a way to say how much slower a program gets when $n$ gets bigger.
+- **Sorting:** putting things in order, like smallest to biggest.
+
+## Why Not Just Use a Stopwatch?
+
+A fast computer finishes sooner than a slow one, even running the exact same program. So instead of counting seconds, we count **steps**, and we ask: *what happens when there's a lot more stuff?*
+
+Imagine finding your friend's name on a list. With 10 names, it's quick. With 10,000 names, it depends a lot on **how** you look.
+
+## Big O Is About Growth
+
+Big O only cares about how the work **grows**. Here's about how many steps each kind takes:
+
+| | 10 items | 100 items | 1,000 items |
+| --- | --- | --- | --- |
+| $O(1)$: grab the first item | 1 | 1 | 1 |
+| $O(\log n)$: cut the list in half over and over | about 3 | about 7 | about 10 |
+| $O(n)$: look at every item once | 10 | 100 | 1,000 |
+| $O(n^2)$: compare every item to every other item | 100 | 10,000 | 1,000,000 |
+
+See how $O(n^2)$ explodes? That's why we care.
+
+## Cutting in Half
+
+Play "guess my number" from 1 to 100. If you always guess the middle and I say "higher" or "lower," you throw away half the numbers every time. You'll always win in **7 guesses or fewer**.
+
+That's $O(\log n)$. A **logarithm** counts how many times you can cut something in half before only 1 is left.
+
+## Best Case and Worst Case
+
+You're looking for your pencil in your backpack, one thing at a time.
+- **Best case:** it's the first thing you grab.
+- **Worst case:** it's the very last thing.
+
+Big O usually means the **worst case**, so you know it can't get any slower than that.
+
+## Counting Loops
+
+- **One loop** over $n$ items: about $n$ steps. That's $O(n)$.
+- **A loop inside a loop:** for *each* of the $n$ items, go through all $n$ items again. That's $n \times n$ steps, or $O(n^2)$.
+
+Big O ignores small stuff. $n^2 + 2n + 3$ is just $O(n^2)$, because when $n$ is huge, the $n^2$ part is way bigger than everything else.
+
+## Sorting a Hand of Cards
+
+- **Bubble sort:** walk down the row and swap any two neighbors that are in the wrong order. Do it again and again until nothing needs swapping. Slow: $O(n^2)$.
+- **Selection sort:** find the smallest card and put it first. Then find the next smallest and put it second. Slow: $O(n^2)$.
+- **Insertion sort:** pick up cards one at a time and slide each one into the right spot in your hand. Slow, $O(n^2)$, but really fast if the cards are almost in order already.
+- **Merge sort:** split the pile in half, and keep splitting until every pile has one card. Then merge the piles back together in order. Fast: $O(n \log n)$.
+- **Quick sort:** pick one card, the **pivot**. Put smaller cards on its left and bigger cards on its right, then do the same thing to each side. Usually fast, $O(n \log n)$, but slow if you keep picking the smallest or biggest card.
+
+</tab>
+<tab title="Just the Highlights">
+
+## Key Ideas
+
+- Big O describes how run-time (or memory) **grows** as the input size $n$ grows, not the exact number of seconds.
+- Keep the **largest term**, and drop constants: $3n^2 + 2n + 5 \Rightarrow O(n^2)$.
+- $\log n$ means $\log_2 n$: how many times $n$ can be cut in half.
+
+## Common Runtimes
+
+Fastest to slowest:
+
+| Big O | Name | Example |
+| --- | --- | --- |
+| $O(1)$ | constant | `arr[5]` |
+| $O(\log n)$ | logarithmic | binary search |
+| $O(n)$ | linear | one loop |
+| $O(n \log n)$ | linearithmic | merge sort |
+| $O(n^2)$ | quadratic | nested loops |
+| $O(2^n)$ | exponential | every subset |
+
+## O, Ω, and Θ
+
+- **Big $O$:** upper bound (worst case).
+- **Big $\Omega$:** lower bound (best case).
+- **Big $\Theta$:** tight bound, when the upper and lower bounds match.
+
+## Finding the Complexity of Code
+
+- Give each line a cost and count how many times it runs, then add them up.
+- Steps in a row **add**: two separate loops are $O(n + n) = O(n)$.
+- Nested loops **multiply**: a loop of $n$ inside a loop of $n$ is $O(n^2)$.
+- Memory works the same way: an array of $n$ items is $O(n)$ memory.
+
+## Sorting Algorithms
+
+| Sort | Best | Average | Worst | How it works |
+| --- | --- | --- | --- | --- |
+| Bubble | $O(n)$ | $O(n^2)$ | $O(n^2)$ | Swap out-of-order neighbors until a pass has no swaps |
+| Selection | $O(n^2)$ | $O(n^2)$ | $O(n^2)$ | Swap the smallest remaining item to the front |
+| Insertion | $O(n)$ | $O(n^2)$ | $O(n^2)$ | Slide each item left into a sorted section |
+| Merge | $O(n \log n)$ | $O(n \log n)$ | $O(n \log n)$ | Split in half, sort each half, merge |
+| Quick | $O(n \log n)$ | $O(n \log n)$ | $O(n^2)$ | Split around a pivot, sort each side |
+
+- Merge sort needs $O(n)$ extra memory for the halves.
+- Bubble and insertion sort hit their $O(n)$ best case when the array is already sorted.
+
+## Watch Out For
+
+- **Big O isn't seconds:** an $O(n^2)$ sort can beat an $O(n \log n)$ sort on a tiny array.
+- **Not every nested loop is $O(n^2)$:** if the inner loop always runs 10 times, it's $O(10n) = O(n)$.
+- **Quick sort's worst case:** using the last item as the pivot on an already-sorted array gives $O(n^2)$.
+- **Selection sort never speeds up:** it's $O(n^2)$ even on a sorted array.
+
+</tab>
+</tabs>
