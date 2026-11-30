@@ -1172,35 +1172,95 @@
         // Folds or unfolds a unit (or the agenda) with a smooth morph between the card and the bar.
         // Each card's parts get a view-transition name so the browser can slide and resize them;
         // browsers without View Transitions (or with reduced motion on) just switch instantly.
-        function morphUnits(update) {
+        // `folding` says which way it's going, so style.css can run it in two steps:
+        // folding slides the files out to the right, then stretches the panel into the bar;
+        // unfolding turns the bar back into the panel, then slides the files in.
+        function morphUnits(update, folding, target) {
             if (!document.startViewTransition || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
                 update();
                 return;
             }
+            const root = document.documentElement;
+            root.classList.add(folding ? 'unit-folding' : 'unit-unfolding');
+
+            // Name every card's parts so the browser can move and resize them, and write the styles
+            // that stack and animate them by those exact names (this works in every browser with
+            // View Transitions, including ones without view-transition classes).
             const named = [];
+            const css = [];
             document.querySelectorAll('.unit-section').forEach((section, i) => {
-                // Each part also gets a class that style.css uses to stack and animate it:
-                // the panel's text keeps its shape, and the file box grows out from under the panel.
-                const name = (el, part, kind) => {
+                const name = (el, part) => {
                     if (!el) return;
                     el.style.viewTransitionName = `unit-${i}-${part}`;
-                    el.style.viewTransitionClass = kind;
                     named.push(el);
                 };
-                name(section, 'card', 'unit-card');
-                name(section.querySelector('.unit-panel'), 'panel', 'unit-panel');
-                name(section.querySelector('.unit-icon'), 'icon', 'unit-text');
-                name(section.querySelector('.unit-number'), 'number', 'unit-text');
-                name(section.querySelector('.unit-name'), 'name', 'unit-text');
-                name(section.querySelector('.unit-panel .unit-fold-arrow'), 'arrow', 'unit-text');
-                name(section.querySelector('.unit-box'), 'box', 'unit-box');
+                name(section, 'card');
+                name(section.querySelector('.unit-panel'), 'panel');
+                name(section.querySelector('.unit-icon'), 'icon');
+                name(section.querySelector('.unit-number'), 'number');
+                name(section.querySelector('.unit-name'), 'name');
+                name(section.querySelector('.unit-panel .unit-fold-arrow'), 'arrow');
+                name(section.querySelector('.unit-box'), 'box');
+
+                // File box at the back, then the panel, then the panel's text and icon on top.
+                // The text keeps its shape while it moves instead of stretching.
+                const textParts = ['icon', 'number', 'name', 'arrow'].map(part => `unit-${i}-${part}`);
+                css.push(`::view-transition-group(unit-${i}-box) { z-index: 1; }`);
+                css.push(`::view-transition-group(unit-${i}-panel) { z-index: 2; }`);
+                textParts.forEach(n => css.push(
+                    `::view-transition-group(${n}) { z-index: 3; }`,
+                    `::view-transition-old(${n}), ::view-transition-new(${n}) { height: 100%; object-fit: none; object-position: left center; }`
+                ));
+
+                // The unit being folded: its file box slides left and tucks under the panel
+                // (or, unfolding, slides back out from under it once the panel is in place).
+                if (section === target) {
+                    // (Scoped to html.unit-folding so it outranks the 0.3s wait style.css gives everything else.)
+                    css.push(folding
+                        ? `html.unit-folding::view-transition-old(unit-${i}-box) { animation: unit-box-tuck 0.3s cubic-bezier(0.4, 0, 1, 1) 0s both; }`
+                        : `html.unit-unfolding::view-transition-new(unit-${i}-box) { animation: unit-box-tuck 0.3s cubic-bezier(0, 0, 0.2, 1) 0.2s both reverse; }`);
+                }
             });
+            const styleEl = document.createElement('style');
+            styleEl.textContent = css.join('\n');
+            document.head.appendChild(styleEl);
+
             const transition = document.startViewTransition(update);
-            transition.finished.finally(() => named.forEach(el => {
-                el.style.viewTransitionName = '';
-                el.style.viewTransitionClass = '';
-            }));
+            transition.finished.finally(() => {
+                named.forEach(el => { el.style.viewTransitionName = ''; });
+                styleEl.remove();
+                root.classList.remove('unit-folding', 'unit-unfolding');
+            });
         }
+
+        // The Warm-Ups row and "Past Agendas" slide open downward (and back up) instead of
+        // appearing all at once. Skipped for visitors who turn on reduced motion.
+        document.addEventListener('click', (event) => {
+            const summary = event.target.closest('details.unit-warmups > summary, details.agenda-archive > summary');
+            if (!summary || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            const details = summary.parentElement;
+            event.preventDefault();
+            if (details.dataset.sliding) return; // Let the current slide finish first
+
+            const style = getComputedStyle(details);
+            const closedHeight = summary.offsetHeight + parseFloat(style.borderTopWidth) + parseFloat(style.borderBottomWidth);
+            const opening = !details.open;
+            const startHeight = details.offsetHeight;
+            if (opening) details.open = true;
+            const endHeight = opening ? details.offsetHeight : closedHeight;
+
+            details.dataset.sliding = 'true';
+            details.style.overflow = 'hidden';
+            const slide = details.animate(
+                { height: [`${startHeight}px`, `${endHeight}px`] },
+                { duration: 300, easing: 'cubic-bezier(0.4, 0, 0.2, 1)' }
+            );
+            slide.onfinish = slide.oncancel = () => {
+                if (!opening) details.open = false;
+                details.style.overflow = '';
+                delete details.dataset.sliding;
+            };
+        });
 
         // --- Helper Function to Render Files Grouped by Unit, With Collapsible Headers ---
         // Each unit's heading always shows (with a VS Code-style fold arrow); only its
@@ -1379,7 +1439,7 @@
                     boxEl.classList.toggle('collapsed', nowCollapsed);
                     headerEl.setAttribute('aria-expanded', String(!nowCollapsed));
                     todayEl.hidden = nowCollapsed;
-                });
+                }, nowCollapsed, boxEl);
                 if (nowCollapsed) localStorage.setItem(hiddenKey, today);
                 else localStorage.removeItem(hiddenKey);
             }
@@ -1553,7 +1613,7 @@
                     section.classList.toggle('collapsed', collapsed);
                     heading.setAttribute('aria-expanded', String(!collapsed));
                     filesEl.hidden = collapsed;
-                });
+                }, collapsed, section);
 
                 const hidden = getHiddenUnits(className);
                 if (collapsed) hidden.add(unit); else hidden.delete(unit);
