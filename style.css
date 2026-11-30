@@ -701,6 +701,7 @@ body.settings-open #corner-tools { z-index: 1000; } /* Above the outline and pet
     text-transform: uppercase;
     opacity: 0.6;
 }
+.style-option[hidden] { display: none; } /* Themes left out of VISIBLE_THEMES in index.html */
 .style-option {
     display: flex;
     align-items: center;
