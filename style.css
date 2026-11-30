@@ -2445,7 +2445,7 @@ body.class-view #app {
     gap: 1.25rem;
 }
 .class-banner-top .class-banner-back { position: static; }
-/* "☰ Outline" (shown while the outline is closed) starts just under the back button and rides up
+/* The ☰ outline button (shown while the outline is closed) starts just under the back button and rides up
    as you scroll until it's pinned in the top-left corner (placeOutlineButton() in index.html sets
    --outline-btn-top). It's shaped like the other banner buttons (end of this file), with a darker
    backing so it stays readable once it floats over the page. */
@@ -2665,3 +2665,11 @@ body:not([class*="-mode"]) .unit-section .unit-heading.unit-panel:hover {
     background: color-mix(in srgb, var(--text) 38%, var(--bg));
     color: #ffffff;
 }
+/* The outline button shows just a three-line icon (drawn as an SVG so it sits exactly in the
+   middle), so it's a small square squoval */
+.class-banner .class-banner-outline {
+    justify-content: center;
+    width: 36px;
+    padding: 0;
+}
+.class-banner-outline svg { display: block; }
