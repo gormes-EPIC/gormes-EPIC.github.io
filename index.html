@@ -36,7 +36,7 @@
                         <section class="settings-section" role="tabpanel" data-section="appearance">
                             <div class="style-menu-label">Theme</div>
                             <div class="settings-grid" role="radiogroup" aria-label="Theme">
-                            <button type="button" class="style-option" role="radio" data-theme="dark"><span class="style-swatch" style="background: linear-gradient(135deg, #1f1f1f 50%, #b349f6 50%)"></span>Dark</button>
+                            <button type="button" class="style-option" role="radio" data-theme="dark"><span class="style-swatch" style="background: linear-gradient(135deg, #1f1f1f 50%, #b4b4b4 50%)"></span>Dark</button>
                             <button type="button" class="style-option" role="radio" data-theme="light"><span class="style-swatch" style="background: linear-gradient(135deg, #f8fafc 50%, #2563eb 50%)"></span>Light</button>
                             <button type="button" class="style-option" role="radio" data-theme="ocean"><span class="style-swatch" style="background: linear-gradient(135deg, #060f1e 50%, #06b6d4 50%)"></span>Ocean</button>
                             <button type="button" class="style-option" role="radio" data-theme="forest"><span class="style-swatch" style="background: linear-gradient(135deg, #071007 50%, #22c55e 50%)"></span>Forest</button>
@@ -1532,7 +1532,7 @@
 
             // The home page banner has no search box, so the title can use the whole width.
             const banner = title.parentElement;
-            const search = banner.querySelector('.class-banner-search, .class-banner-actions');
+            const search = banner.querySelector('.class-banner-search');
             const bannerBox = banner.getBoundingClientRect();
             const rightEdge = search ? search.getBoundingClientRect().left : bannerBox.right;
             const room = rightEdge - bannerBox.left - title.offsetLeft - (search ? 24 : 56);
@@ -1543,6 +1543,15 @@
             }
         }
         window.addEventListener('resize', fitBannerTitle);
+
+        // The file page's "☰ Outline" button starts just under the back button, then rides up as you
+        // scroll until it's pinned in the top-left corner (and slides back down when you scroll up).
+        // It sits 58px from the top, minus how far you've scrolled, but never closer than 14px.
+        function placeOutlineButton() {
+            document.documentElement.style.setProperty('--outline-btn-top', `${Math.max(14, 58 - window.scrollY)}px`);
+        }
+        window.addEventListener('scroll', placeOutlineButton, { passive: true });
+        placeOutlineButton();
 
         // --- 5. CLASS PAGE WITH SEARCH ---
         function renderClassPage(className) {
@@ -1560,7 +1569,7 @@
 
             let html = `
                 <header class="class-banner${image ? ' has-image' : ''}"${bannerStyle}>
-                    <a href="#" class="class-banner-back">&lt; Back to Classes</a>
+                    <a href="#" class="class-banner-back">Back to Classes</a>
                     <h1 class="class-banner-title">${displayName}</h1>
                     <div class="class-banner-search">
                         <input type="search" id="class-search-input" class="class-banner-input" placeholder="Search" aria-label="Search within ${displayName}">
@@ -2939,7 +2948,8 @@
                 const firstHeading = titleHolder.firstElementChild?.tagName === 'H1' ? titleHolder.firstElementChild : null;
                 const pageTitle = firstHeading ? firstHeading.textContent.trim() : assignmentName.split('/').pop().replace(/-/g, ' ');
 
-                // Same banner as the class page: its photo, a back link, the title, and the page's buttons.
+                // Same banner as the class page: its photo, a back link, and the title. The page's buttons
+                // (Checklist, Quiz, Export) float just under the banner on the right, over the page.
                 const image = typeof classImages !== 'undefined' ? classImages[className] : null;
                 const bannerStyle = image ? ` style="background-image: url(&quot;${image}&quot;)"` : '';
                 const hasActions = hasChecklist || hasQuiz || isSyllabus;
@@ -2947,15 +2957,19 @@
                 appDiv.innerHTML = `
                     <header class="class-banner file-banner${image ? ' has-image' : ''}"${bannerStyle}>
                         <div class="class-banner-top">
-                            <a href="#${className}" class="class-banner-back">&lt; Back to ${className.replace(/-/g, ' ')}</a>
+                            <button type="button" class="class-banner-outline" aria-label="Show course outline">☰ Outline</button>
+                            <a href="#${className}" class="class-banner-back">Back to ${className.replace(/-/g, ' ')}</a>
                         </div>
                         <h1 class="class-banner-title">${pageTitle}</h1>
-                        ${hasActions ? `<div class="class-banner-actions">
+                    </header>
+
+                    ${hasActions ? `<div class="file-actions">
+                        <div class="file-actions-buttons">
                             ${hasChecklist ? `<button type="button" id="checklist-toggle-btn" class="btn" aria-pressed="${startInChecklist}"></button>` : ''}
                             ${hasQuiz ? '<button type="button" id="quiz-toggle-btn" class="btn" aria-pressed="false">Quiz Mode</button>' : ''}
                             ${isSyllabus ? '<button type="button" id="export-pdf-btn" class="btn">Export to PDF</button>' : ''}
-                        </div>` : ''}
-                    </header>
+                        </div>
+                    </div>` : ''}
 
                     <div class="class-content">
                     <div class="file-card">
@@ -2982,6 +2996,7 @@
                     </div>
                 `;
                 if (firstHeading) document.querySelector('#full-view > h1:first-child')?.classList.add('banner-moved-title');
+                document.querySelector('.class-banner-outline').addEventListener('click', () => setSidebarOpen(true));
                 fitBannerTitle();
                 document.fonts?.ready.then(fitBannerTitle);
                 await enhanceMarkdown(assignmentName.split('/').pop().replace(/-/g, ' '));

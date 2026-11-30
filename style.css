@@ -1,7 +1,7 @@
 /* All styles for index.html (the course site). */
 /* Default Dark Mode Variables */
 :root {
-    --primary: #b349f6;
+    --primary: #b4b4b4; /* Neutral gray accent (it was purple) */
     --bg: #1f1f1f;
     --surface: #2d2d2d;
     --text: #f8fafc;
@@ -761,7 +761,7 @@ body.seamless .checklist-progress { background-color: var(--bg); }
 }
 
 h1, h2, h3 { color: var(--primary); }
-/* The default Dark theme (the only one with no "-mode" class) keeps headings neutral instead of purple */
+/* The default Dark theme (the only one with no "-mode" class) keeps headings in the text color */
 body:not([class*="-mode"]) h1,
 body:not([class*="-mode"]) h2,
 body:not([class*="-mode"]) h3 { color: var(--text); }
@@ -1293,6 +1293,8 @@ quiz-answer { display: none; }
     transition: opacity 0.2s;
 }
 .email-btn:hover { opacity: 0.85; }
+/* The Dark theme's accent is light gray, so its email button uses dark text */
+body:not([class*="-mode"]) .email-btn { color: #1f1f1f; }
 
 /* PDF Viewer (embedded in markdown via <pdf-viewer src="...">) */
 .pdf-viewer {
@@ -1440,6 +1442,8 @@ body.oldschool-mode .markdown-body pre [class*="hljs-"] { color: inherit; font-s
     /*color: var(--primary); /* Optional: makes inline code pop! */
 }
 .markdown-body a { color: #495cd8; }
+/* Default Dark theme: softer, lighter links that are easy to read on the dark gray */
+body:not([class*="-mode"]) .markdown-body a { color: #9db0e3; }
 .error { color: #fca5a5; padding: 1rem; background: #7f1d1d; border-radius: 6px; }
 
 /* Markdown Table Styles */
@@ -2440,44 +2444,45 @@ body.class-view #app {
     gap: 1.25rem;
 }
 .class-banner-top .class-banner-back { position: static; }
-/* "☰ Outline" (shown while the outline is closed) is plain text fixed in the bottom-left
-   corner, so the outline is always one click away as you scroll. */
-body.class-view #sidebar-open-btn {
-    top: auto;
-    bottom: 1rem;
-    left: 1rem;
-    padding: 0.25rem 0.4rem;
-    border: none;
-    background: none;
-    box-shadow: none;
-    color: var(--text);
-    font-size: 0.9rem;
+/* "☰ Outline" (shown while the outline is closed) starts just under the back button and rides up
+   as you scroll until it's pinned in the top-left corner (placeOutlineButton() in index.html sets
+   --outline-btn-top). It's shaped like the other banner buttons (end of this file), with a darker
+   backing so it stays readable once it floats over the page. */
+.class-banner-top { gap: 10px; }
+.class-banner-outline {
+    position: fixed;
+    top: var(--outline-btn-top, 58px);
+    left: 18px;
+    z-index: 250;
+    font: inherit;
+    cursor: pointer;
 }
-body.class-view #sidebar-open-btn:hover,
-body.class-view #sidebar-open-btn:focus-visible {
-    background: none;
-    color: var(--primary);
-    text-decoration: underline;
-}
+body.sidebar-open .class-banner-outline,
+body:not(.has-sidebar) .class-banner-outline { display: none; }
+body.class-view.has-sidebar:not(.sidebar-open) #sidebar-open-btn { display: none; }
 
-/* Checklist, Quiz Mode, and Export buttons sit where the search box is on class pages */
-.class-banner-actions {
+/* Checklist, Quiz Mode, and Export buttons float just under the banner on the right, over the
+   top of the page. The row takes no space, so the page starts right where it would without them. */
+.file-actions {
+    position: relative;
+    height: 0;
+    z-index: 5;
+}
+.file-actions-buttons {
     position: absolute;
+    top: 12px;
     right: 28px;
-    bottom: 12px;
     display: flex;
     gap: 10px;
 }
-.class-banner .btn {
+.file-actions .btn {
     height: 36px;
     padding: 0 0.9rem;
-    border: 1px solid #ffffff;
-    border-radius: 5px;
-    background: rgba(0, 0, 0, 0.25);
-    color: #ffffff;
+    border-radius: 14px;
+    corner-shape: squircle;
     font-size: 0.85rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
 }
-.class-banner .btn:hover { background: rgba(255, 255, 255, 0.15); border-color: #ffffff; }
 
 .file-card {
     padding: 2rem 3rem;
@@ -2519,10 +2524,7 @@ body.seamless .file-card {
         position: static;
         font-size: 30px;
     }
-    .file-banner .class-banner-actions {
-        position: static;
-        flex-wrap: wrap;
-    }
+    .file-actions-buttons { right: 16px; }
     .file-card { padding: 1.25rem; }
 }
 
@@ -2569,3 +2571,96 @@ html.unit-folding::view-transition-group(*) { animation-timing-function: cubic-b
 
 /* No extra space above the content when its first heading has moved into the banner */
 .file-card .banner-moved-title + * { margin-top: 0; }
+
+/* --- Banner controls: white-outlined squovals (rounded rectangles; true squircles where the
+   browser supports corner-shape) for the back link, the search box and its button, and the
+   Checklist/Quiz/Export buttons --- */
+.class-banner-back,
+.class-banner-outline,
+.class-banner-search-label,
+.class-banner-input,
+.class-banner .btn {
+    border: 1px solid #ffffff;
+    border-radius: 14px;
+    corner-shape: squircle;
+}
+.class-banner-back,
+.class-banner-outline,
+.class-banner-search-label {
+    display: inline-flex;
+    align-items: center;
+    height: 36px;
+    padding: 0 0.9rem;
+    box-sizing: border-box;
+    background: rgba(0, 0, 0, 0.25);
+    font-size: 0.85rem;
+    color: #ffffff;
+    text-decoration: none;
+    transition: background-color 0.2s;
+}
+.class-banner-back { top: 14px; left: 18px; }
+.class-banner-search-label { cursor: pointer; }
+.class-banner-back:hover,
+.class-banner-back:focus-visible,
+.class-banner-outline:hover,
+.class-banner-outline:focus-visible,
+.class-banner-search-label:hover {
+    background: rgba(255, 255, 255, 0.15);
+    text-decoration: none;
+}
+.class-banner-top { top: 14px; left: 18px; }
+@media (max-width: 700px) {
+    .file-banner .class-banner-top { left: 16px; }
+}
+/* The floating Outline button keeps a darker backing than the other banner buttons */
+.class-banner .class-banner-outline {
+    background: rgba(0, 0, 0, 0.6);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+}
+.class-banner .class-banner-outline:hover,
+.class-banner .class-banner-outline:focus-visible { background: rgba(0, 0, 0, 0.8); }
+@media (max-width: 700px) {
+    .class-banner-outline { left: 16px; }
+    /* Room under the back button for the Outline button */
+    body.has-sidebar:not(.sidebar-open) .file-banner { padding-top: 100px; }
+}
+
+/* --- Corner menu buttons (Settings, Scratchpad, Resources): the same white-outlined squoval with a
+   dark, blurred backing as the floating Outline button, so they read on any page or photo --- */
+#corner-tools #style-menu-btn,
+#corner-tools #scratchpad-btn,
+#corner-tools #resources-btn {
+    display: inline-flex;
+    align-items: center;
+    height: 36px;
+    padding: 0 0.9rem;
+    box-sizing: border-box;
+    border: 1px solid #ffffff;
+    border-radius: 14px;
+    corner-shape: squircle;
+    background: rgba(0, 0, 0, 0.6);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    color: #ffffff;
+    font-size: 0.85rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    transition: background-color 0.2s;
+}
+#corner-tools #style-menu-btn:hover,
+#corner-tools #scratchpad-btn:hover,
+#corner-tools #resources-btn:hover,
+#corner-tools #style-menu-btn:focus-visible,
+#corner-tools #scratchpad-btn:focus-visible,
+#corner-tools #resources-btn:focus-visible { background: rgba(0, 0, 0, 0.8); border-color: #ffffff; }
+#corner-tools.collapsed #style-menu-btn,
+#corner-tools.collapsed #scratchpad-btn,
+#corner-tools.collapsed #resources-btn { display: none; }
+
+/* Default Dark theme: unit and agenda panels get white text like their icons, on a slightly darker
+   gray so the white is easy to read */
+body:not([class*="-mode"]) .unit-section .unit-heading.unit-panel,
+body:not([class*="-mode"]) .unit-section .unit-heading.unit-panel:hover {
+    background: color-mix(in srgb, var(--text) 38%, var(--bg));
+    color: #ffffff;
+}
