@@ -1,11 +1,11 @@
 /* All styles for index.html (the course site). */
 /* Default Dark Mode Variables */
 :root {
-    --primary: #b349f6;
-    --bg: #231f25;
-    --surface: #332d39;
+    --primary: #b4b4b4; /* Neutral gray accent (it was purple) */
+    --bg: #1f1f1f;
+    --surface: #2d2d2d;
     --text: #f8fafc;
-    --border: #4b4255;
+    --border: #474747;
     
     --badge-note-bg: rgba(37, 99, 235, 0.2);
     --badge-note-text: #60a5fa;
@@ -611,14 +611,13 @@ body {
 /* Buttons, text boxes, and drop-downs use the page's font instead of the browser's default */
 button, input, select, textarea { font-family: inherit; }
 
-/* --- Settings (themes, layout, labs, pet): button top right opens a pop-up --- */
+/* --- Settings (themes, layout, labs, pet): a button in the bottom-right corner menu opens a pop-up --- */
 #style-menu {
-    position: absolute;
-    top: 1rem;
-    right: 1rem;
-    z-index: 260;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
 }
-body.settings-open #style-menu { z-index: 1000; } /* Above the outline, corner buttons, and pet */
+body.settings-open #corner-tools { z-index: 1000; } /* Above the outline and pet */
 #settings-backdrop, #resources-backdrop {
     position: fixed;
     inset: 0;
@@ -702,6 +701,7 @@ body.settings-open #style-menu { z-index: 1000; } /* Above the outline, corner b
     text-transform: uppercase;
     opacity: 0.6;
 }
+.style-option[hidden] { display: none; } /* Themes left out of VISIBLE_THEMES in index.html */
 .style-option {
     display: flex;
     align-items: center;
@@ -762,6 +762,10 @@ body.seamless .checklist-progress { background-color: var(--bg); }
 }
 
 h1, h2, h3 { color: var(--primary); }
+/* The default Dark theme (the only one with no "-mode" class) keeps headings in the text color */
+body:not([class*="-mode"]) h1,
+body:not([class*="-mode"]) h2,
+body:not([class*="-mode"]) h3 { color: var(--text); }
 
 
 /* Search Bar Styles */
@@ -1290,6 +1294,8 @@ quiz-answer { display: none; }
     transition: opacity 0.2s;
 }
 .email-btn:hover { opacity: 0.85; }
+/* The Dark theme's accent is light gray, so its email button uses dark text */
+body:not([class*="-mode"]) .email-btn { color: #1f1f1f; }
 
 /* PDF Viewer (embedded in markdown via <pdf-viewer src="...">) */
 .pdf-viewer {
@@ -1437,6 +1443,8 @@ body.oldschool-mode .markdown-body pre [class*="hljs-"] { color: inherit; font-s
     /*color: var(--primary); /* Optional: makes inline code pop! */
 }
 .markdown-body a { color: #495cd8; }
+/* Default Dark theme: softer, lighter links that are easy to read on the dark gray */
+body:not([class*="-mode"]) .markdown-body a { color: #9db0e3; }
 .error { color: #fca5a5; padding: 1rem; background: #7f1d1d; border-radius: 6px; }
 
 /* Markdown Table Styles */
@@ -1964,3 +1972,704 @@ body.pet-dragging { user-select: none; -webkit-user-select: none; }
         page-break-inside: avoid;
     }
 }
+
+/* =====================================================================
+   Class page redesign (new_ui): a photo banner across the top, then one card per unit.
+   Colors come from the theme variables, so every theme still works.
+   ===================================================================== */
+
+/* Uni Sans Heavy (assets/font): the banner title and the unit numbers. Its letters are all capitals. */
+@font-face {
+    font-family: "Uni Sans";
+    src: url("assets/font/Uni Sans Heavy.otf") format("opentype");
+    font-weight: 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* A gray made from each theme's text and background colors (light theme: #848993) */
+body {
+    --unit-line: color-mix(in srgb, var(--text) 50%, var(--bg));
+}
+
+/* The class page fills the whole window: no page padding and no content box */
+body.class-view { padding: 0; }
+body.class-view #app {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+/* --- Banner --- */
+.class-banner {
+    position: relative;
+    overflow: hidden; /* Trims the bottom of the title if a computer draws the font a little low */
+    height: clamp(150px, 12.8vw, 230px);
+    background-color: #0c0c0e;
+    background-image: linear-gradient(115deg, #0c0c0e 30%, color-mix(in srgb, var(--primary) 15%, #2a2a2e)); /* Dark gray with a faint hint of the theme color */
+    background-size: cover;
+    background-position: center;
+    color: #ffffff;
+}
+/* Darkens the class photo so the white text stands out, most at the bottom where the title sits */
+.class-banner.has-image::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.45));
+    pointer-events: none;
+}
+.class-banner > * { z-index: 1; }
+.class-banner-back {
+    position: absolute;
+    top: 18px;
+    left: 23px;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 1rem;
+}
+.class-banner-back:hover,
+.class-banner-back:focus-visible { text-decoration: underline; }
+.class-banner-title {
+    position: absolute;
+    left: 56px;
+    bottom: -0.14em; /* Sets the bottom of the capitals on the bottom edge of the banner */
+    margin: 0;
+    font-family: "Uni Sans", "Liberation Sans", Arial, sans-serif;
+    font-weight: 900;
+    font-size: clamp(38px, 6.95vw, 120px);
+    line-height: 1;
+    text-transform: uppercase;
+    color: #ffffff;
+    white-space: nowrap;
+}
+.class-banner-search {
+    position: absolute;
+    right: 28px;
+    bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+.class-banner-input {
+    height: 36px;
+    box-sizing: border-box;
+    border: 1px solid #ffffff;
+    border-radius: 5px;
+    background: rgba(0, 0, 0, 0.25);
+    color: #ffffff;
+    font-size: 0.85rem;
+}
+.class-banner-input {
+    width: 281px;
+    padding: 0 0.6rem;
+}
+.class-banner-input:focus {
+    outline: 2px solid #ffffff;
+    outline-offset: 1px;
+}
+.class-banner-search-label {
+    font-size: 1rem;
+    color: #ffffff;
+    cursor: text;
+}
+
+/* --- Page content under the banner --- */
+.class-content {
+    max-width: 1170px;
+    margin: 0 auto;
+    padding: 65px 24px 80px;
+}
+/* Today's agenda is laid out like a unit card (see "Unit cards" below) */
+.class-content .agenda-box.unit-section {
+    margin-bottom: 29px;
+    padding: 0;
+    background: none;
+    border: none;
+    border-radius: 0;
+}
+.agenda-box .unit-icon { color: #ffffff; }
+.agenda-box .unit-panel .unit-fold-arrow { margin: 0; }
+.agenda-box .agenda-today > .markdown-body { margin-top: 0; }
+.agenda-box .agenda-empty { margin: 0; }
+.class-content .agenda-box .markdown-body th { background-color: var(--bg); }
+/* "Past Agendas": a plain link (like "< Back to Classes") that opens a bulleted list of dates */
+.unit-box .agenda-archive {
+    margin-top: 1rem;
+    padding: 0;
+    border: none;
+}
+.unit-box .agenda-archive summary {
+    display: inline-block;
+    color: var(--text);
+    font-weight: 400;
+    font-size: 1rem;
+    list-style: none;
+    cursor: pointer;
+}
+.unit-box .agenda-archive summary::-webkit-details-marker { display: none; }
+.unit-box .agenda-archive summary:hover,
+.unit-box .agenda-archive summary:focus-visible { text-decoration: underline; }
+.agenda-archive-list {
+    margin: 0.5rem 0 0;
+    padding-left: 1.5rem;
+    columns: 2 14rem;
+}
+.agenda-archive-list li { margin-bottom: 0.2rem; break-inside: avoid; }
+.agenda-archive-list a { color: var(--text); }
+.agenda-archive-list a:hover { color: var(--primary); }
+.type-dot svg { width: 20px; height: 20px; color: #ffffff; }
+
+/* --- Unit cards: a gray panel that overlaps the left edge of a box of file rows --- */
+.unit-section {
+    display: grid;
+    grid-template-columns: 116px 87px 1fr;
+    margin-bottom: 29px;
+}
+.unit-section .unit-heading.unit-panel {
+    grid-column: 1 / 3;
+    grid-row: 1;
+    z-index: 1;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center; /* Icon and name in the middle of the card, however tall it is */
+    gap: 0.4rem;
+    min-height: 200px;
+    margin: 0;
+    padding: 1.5rem 0.75rem;
+    box-sizing: border-box;
+    background: var(--unit-line);
+    color: var(--bg);
+    border: none;
+    border-radius: 10px;
+    text-align: center;
+    cursor: pointer;
+    user-select: none;
+    font-size: 1rem;
+    transition: filter 0.2s ease;
+}
+.unit-section .unit-heading.unit-panel:hover { background: var(--unit-line); filter: brightness(1.08); }
+.unit-section .unit-heading.unit-panel:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+.unit-icon {
+    display: block;
+    width: 81px;
+    height: 60px;
+    color: #f3e9b5; /* Pale yellow outline, as in the design */
+}
+.unit-icon svg,
+.unit-icon img { width: 100%; height: 100%; }
+.unit-icon img { object-fit: contain; }
+.unit-number {
+    font-family: "Uni Sans", "Liberation Sans", Arial, sans-serif;
+    font-weight: 900;
+    font-size: 40px;
+    line-height: 1.1;
+    text-transform: uppercase;
+    /* Uni Sans draws its capitals about 0.11em above the middle of the line, so nudge them down to look centered */
+    transform: translateY(0.11em);
+}
+.unit-name {
+    font-size: 0.8rem;
+    line-height: 1.2;
+}
+/* Tucks the name up a little closer under the unit number (open cards only; folded bars line it up beside the number) */
+.unit-section:not(.collapsed) .unit-name { margin-top: -0.35rem; }
+.unit-panel .unit-fold-arrow {
+    position: absolute;
+    right: 10px;
+    bottom: 8px;
+    color: inherit;
+}
+
+.unit-box {
+    grid-column: 2 / 4;
+    grid-row: 1;
+    min-width: 0;
+    padding: 25px 31px 25px 116px; /* Left padding clears the panel that overlaps the box */
+    background: var(--surface);
+    border: 1px solid var(--unit-line);
+    border-radius: 10px;
+}
+
+/* File rows: an outlined box with a circle on the left */
+.unit-box .list-item {
+    justify-content: flex-start;
+    gap: 14px;
+    min-height: 62px;
+    margin-bottom: 12px;
+    padding: 0.5rem 1rem 0.5rem 22px;
+    box-sizing: border-box;
+    border: 1px solid var(--unit-line);
+    border-radius: 10px;
+    font-size: 1rem;
+    transition: border-color 0.2s, color 0.2s;
+}
+.unit-box .list-item:last-child { margin-bottom: 0; }
+.unit-box .list-item:hover {
+    background: transparent;
+    border-color: var(--type-color, var(--primary));
+    color: var(--type-color, var(--primary));
+}
+/* Hovering a row lights it up in its type's tag color (warm-ups use the theme color) */
+.list-item.type-notes { --type-color: var(--badge-note-text); }
+.list-item.type-assignment { --type-color: var(--badge-assign-text); }
+.list-item.type-exercise { --type-color: var(--badge-exercise-text); }
+.list-item.type-optional { --type-color: var(--badge-optional-text); }
+.list-item.type-document { --type-color: var(--badge-document-text); }
+.list-item.type-wfr { --type-color: var(--badge-wfr-text); }
+/* The circle on each file row holds an icon for the file's type (assets/icons, light gray),
+   so it uses a dark gray that the icon shows up on in every theme */
+.type-dot {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    background: #5c606b;
+    transition: background-color 0.2s;
+}
+.type-dot img {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+}
+.unit-box .list-item:hover .type-dot { background: var(--type-color, var(--primary)); }
+.unit-box .unit-warmups summary:hover .type-dot { background: var(--primary); }
+.unit-box .list-item-text { flex: 1; }
+.unit-box .list-item .badge,
+.unit-box .list-item .day-date { margin-left: auto; }
+
+/* Warm-ups fold into one row that looks like the file rows */
+.unit-box .unit-warmups {
+    margin: 0 0 12px;
+    padding: 0;
+    border: 1px solid var(--unit-line);
+    border-radius: 10px;
+}
+.unit-box .unit-warmups summary {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 62px;
+    padding: 0.5rem 1rem 0.5rem 22px;
+    box-sizing: border-box;
+    color: var(--text);
+    font-weight: 400;
+    font-size: 1rem;
+}
+.unit-box .unit-warmups summary::-webkit-details-marker { display: none; }
+.unit-box .unit-warmups summary:hover { color: var(--primary); }
+.unit-box .unit-warmups[open] summary { margin-bottom: 0; }
+.unit-box .unit-warmups .list-item {
+    margin: 0 12px 12px;
+}
+
+/* A folded unit is just its panel, laid out in a row across the full width */
+.unit-section.collapsed { grid-template-columns: 1fr; }
+.unit-section.collapsed .unit-box { display: none; }
+.unit-section.collapsed .unit-heading.unit-panel {
+    grid-column: 1;
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 1.25rem;
+    min-height: 0;
+    padding: 14px 3rem 14px 1.75rem;
+    border-radius: 10px;
+    text-align: left;
+}
+.unit-section.collapsed .unit-icon { width: 54px; height: 40px; }
+.unit-section.collapsed .unit-number { font-size: 34px; min-width: 3.1em; } /* Lines up the names under each other */
+.unit-section.collapsed .unit-name { font-size: 1rem; flex-basis: auto; }
+.unit-section.collapsed .unit-fold-arrow {
+    top: 50%;
+    bottom: auto;
+    right: 1.25rem;
+    transform: translateY(-50%);
+}
+
+/* Small screens: the panel sits on top of the box instead of beside it */
+@media (max-width: 700px) {
+    .class-banner { height: 190px; }
+    .class-banner-title {
+        left: 20px;
+        bottom: auto;
+        top: 54px;
+        white-space: normal;
+        line-height: 0.95;
+        right: 20px;
+    }
+    .class-banner-search {
+        left: 20px;
+        right: 20px;
+    }
+    .class-banner-input { width: auto; flex: 1; min-width: 0; }
+    .class-banner-search-label { display: none; }
+    .class-banner-input::placeholder { color: rgba(255, 255, 255, 0.75); }
+    .class-content { padding: 32px 16px 64px; }
+    .unit-section { grid-template-columns: 1fr; }
+    .unit-section .unit-heading.unit-panel {
+        grid-column: 1;
+        grid-row: 1;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        min-height: 0;
+        padding: 0.75rem 2rem 0.75rem 1rem;
+        border-radius: 10px 10px 0 0;
+        text-align: left;
+        column-gap: 0.75rem;
+    }
+    .unit-icon { width: 40px; height: 30px; }
+    .unit-number { font-size: 28px; }
+    .unit-name { flex-basis: 100%; }
+    .unit-box {
+        grid-column: 1;
+        grid-row: 2;
+        padding: 16px;
+        border-radius: 0 0 10px 10px;
+        border-top: none;
+    }
+}
+
+/* --- Corner tools: a small "<" button folds the Scratchpad and Resources buttons away --- */
+#corner-tools-toggle {
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border: 1px solid var(--unit-line);
+    border-radius: 5px;
+    background: var(--bg);
+    color: var(--unit-line);
+    font-family: inherit;
+    font-size: 12px;
+    line-height: 1;
+    cursor: pointer;
+}
+#corner-tools-toggle:hover { border-color: var(--primary); color: var(--primary); }
+#corner-tools.collapsed #style-menu-btn,
+#corner-tools.collapsed #scratchpad-btn,
+#corner-tools.collapsed #resources-btn { display: none; }
+#style-menu-btn { box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35); }
+/* The scratchpad slides out above the corner buttons, so it sits higher while they show */
+#scratchpad-panel { bottom: 11.5rem; }
+#corner-tools.collapsed #scratchpad-panel { bottom: 3.5rem; }
+/* The word "Search" sits beside the box on wide screens, so its placeholder only shows on small ones */
+.class-banner-input::placeholder { color: transparent; }
+@media (max-width: 700px) {
+    .class-banner-input::placeholder { color: rgba(255, 255, 255, 0.75); }
+}
+
+/* Folded units on small screens use the same smaller sizes as the open panels */
+@media (max-width: 700px) {
+    .unit-section.collapsed .unit-heading.unit-panel {
+        gap: 0.75rem;
+        padding: 0.75rem 2rem 0.75rem 1rem;
+    }
+    .unit-section.collapsed .unit-icon { width: 40px; height: 30px; }
+    .unit-section.collapsed .unit-number { font-size: 28px; }
+    .unit-section.collapsed .unit-name { flex-basis: 100%; font-size: 0.8rem; }
+}
+
+/* --- Home page: the same banner, then a photo tile for each class --- */
+.hub-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 29px;
+}
+.class-tile {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    aspect-ratio: 16 / 7;
+    padding: 20px 24px;
+    box-sizing: border-box;
+    overflow: hidden;
+    border: 1px solid var(--unit-line);
+    border-radius: 10px;
+    background-color: #0c0c0e;
+    background-image: linear-gradient(115deg, #0c0c0e 30%, color-mix(in srgb, var(--primary) 15%, #2a2a2e)); /* Dark gray with a faint hint of the theme color */
+    background-size: cover;
+    background-position: center;
+    color: #ffffff;
+    text-decoration: none;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+/* Darkens the photo so the name stands out, like the banner */
+.class-tile.has-image::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.3));
+    transition: background-color 0.2s ease;
+}
+.class-tile-title {
+    position: relative;
+    font-family: "Uni Sans", "Liberation Sans", Arial, sans-serif;
+    font-weight: 900;
+    font-size: clamp(24px, 2.6vw, 40px);
+    line-height: 1.05;
+    text-transform: uppercase;
+}
+.class-tile:hover,
+.class-tile:focus-visible {
+    transform: translateY(-3px);
+    border-color: var(--primary);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    outline: none;
+}
+.class-content .about-link { margin-top: 29px; }
+
+@media (max-width: 700px) {
+    .hub-grid { grid-template-columns: 1fr; gap: 16px; }
+    .class-tile-title { font-size: 28px; }
+    /* No back link or search on the home banner, so the title can sit at the bottom */
+    .hub-banner { height: 150px; }
+    .hub-banner .class-banner-title { top: auto; bottom: 18px; }
+}
+
+/* --- File pages (labs, notes, warm-ups, agendas): the class banner, then the page in a card --- */
+.class-banner-top {
+    position: absolute;
+    top: 18px;
+    left: 23px;
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+}
+.class-banner-top .class-banner-back { position: static; }
+/* The ☰ outline button (shown while the outline is closed) starts just under the back button and rides up
+   as you scroll until it's pinned in the top-left corner (placeOutlineButton() in index.html sets
+   --outline-btn-top). It's shaped like the other banner buttons (end of this file), with a darker
+   backing so it stays readable once it floats over the page. */
+.class-banner-top { gap: 10px; }
+.class-banner-outline {
+    position: fixed;
+    top: var(--outline-btn-top, 58px);
+    left: 18px;
+    z-index: 250;
+    font: inherit;
+    cursor: pointer;
+}
+body.sidebar-open .class-banner-outline,
+body:not(.has-sidebar) .class-banner-outline { display: none; }
+body.class-view.has-sidebar:not(.sidebar-open) #sidebar-open-btn { display: none; }
+
+/* Checklist, Quiz Mode, and Export buttons float just under the banner on the right, over the
+   top of the page. The row takes no space, so the page starts right where it would without them. */
+.file-actions {
+    position: relative;
+    height: 0;
+    z-index: 5;
+}
+.file-actions-buttons {
+    position: absolute;
+    top: 12px;
+    right: 28px;
+    display: flex;
+    gap: 10px;
+}
+.file-actions .btn {
+    height: 36px;
+    padding: 0 0.9rem;
+    border-radius: 14px;
+    corner-shape: squircle;
+    font-size: 0.85rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+.file-card {
+    padding: 2rem 3rem;
+    background: var(--surface);
+    border: 1px solid var(--unit-line);
+    border-radius: 10px;
+}
+/* Seamless mode (the default): no card around the page, so it sits right on the background */
+body.seamless .file-card {
+    padding: 0;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+}
+
+/* The page's first heading is shown in the banner instead (it comes back when printing) */
+.banner-moved-title { display: none; }
+
+/* With the outline open on a wide screen, the banner starts right at its edge */
+@media (min-width: 900px) {
+    body.class-view.has-sidebar.sidebar-open { padding-left: var(--sidebar-width); }
+    body.class-view.has-sidebar.sidebar-open #app { max-width: none; }
+}
+
+@media (max-width: 700px) {
+    /* Long page titles wrap, so the banner grows to fit them */
+    .file-banner {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        gap: 12px;
+        height: auto;
+        min-height: 170px;
+        padding: 56px 20px 16px;
+        box-sizing: border-box;
+    }
+    .file-banner .class-banner-top { left: 20px; }
+    .file-banner .class-banner-title {
+        position: static;
+        font-size: 30px;
+    }
+    .file-actions-buttons { right: 16px; }
+    .file-card { padding: 1.25rem; }
+}
+
+@media print {
+    .class-banner { display: none !important; }
+    .banner-moved-title { display: block !important; }
+    .class-content,
+    .file-card {
+        max-width: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: none !important;
+        background: white !important;
+    }
+}
+
+/* Folding a unit morphs it smoothly between the card and the bar (see morphUnits() in index.html) */
+::view-transition-group(*) {
+    animation-duration: 0.35s;
+    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+/* Folding runs in two overlapping steps: the file box slides left and tucks under the panel
+   (0.3s), and partway through, the panel starts stretching into the full-width bar and
+   shortening (0.35s), with the cards below moving up. Unfolding is the same in reverse. morphUnits() in index.html
+   names each part and adds the per-unit styles (stacking, and which box runs unit-box-tuck). */
+html.unit-folding::view-transition-group(*),
+html.unit-folding::view-transition-old(*),
+html.unit-folding::view-transition-new(*) {
+    animation-delay: 0.18s; /* Starts before the box is fully tucked away, so it all reads as one motion */
+}
+html.unit-folding::view-transition-group(*) { animation-timing-function: cubic-bezier(0.25, 0, 0.2, 1); }
+/* Each part's snapshot stretches to the part's size as it changes. (By default a snapshot keeps
+   its shape and only matches the width, so the tall panel briefly became huge as it widened
+   into the bar.) The panel's text and icons are set back to their own shape in morphUnits(). */
+::view-transition-old(*),
+::view-transition-new(*) {
+    height: 100%;
+}
+@keyframes unit-box-tuck {
+    from { transform: translateX(0); clip-path: inset(0 0 0 0 round 10px); }
+    to { transform: translateX(-60px); clip-path: inset(0 100% 0 0 round 10px); }
+}
+
+
+/* No extra space above the content when its first heading has moved into the banner */
+.file-card .banner-moved-title + * { margin-top: 0; }
+
+/* --- Banner controls: white-outlined squovals (rounded rectangles; true squircles where the
+   browser supports corner-shape) for the back link, the search box and its button, and the
+   Checklist/Quiz/Export buttons --- */
+.class-banner-back,
+.class-banner-outline,
+.class-banner-search-label,
+.class-banner-input,
+.class-banner .btn {
+    border: 1px solid #ffffff;
+    border-radius: 14px;
+    corner-shape: squircle;
+}
+.class-banner-back,
+.class-banner-outline,
+.class-banner-search-label {
+    display: inline-flex;
+    align-items: center;
+    height: 36px;
+    padding: 0 0.9rem;
+    box-sizing: border-box;
+    background: rgba(0, 0, 0, 0.25);
+    font-size: 0.85rem;
+    color: #ffffff;
+    text-decoration: none;
+    transition: background-color 0.2s;
+}
+.class-banner-back { top: 14px; left: 18px; }
+.class-banner-search-label { cursor: pointer; }
+.class-banner-back:hover,
+.class-banner-back:focus-visible,
+.class-banner-outline:hover,
+.class-banner-outline:focus-visible,
+.class-banner-search-label:hover {
+    background: rgba(255, 255, 255, 0.15);
+    text-decoration: none;
+}
+.class-banner-top { top: 14px; left: 18px; }
+@media (max-width: 700px) {
+    .file-banner .class-banner-top { left: 16px; }
+}
+/* The floating Outline button keeps a darker backing than the other banner buttons */
+.class-banner .class-banner-outline {
+    background: rgba(0, 0, 0, 0.6);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+}
+.class-banner .class-banner-outline:hover,
+.class-banner .class-banner-outline:focus-visible { background: rgba(0, 0, 0, 0.8); }
+@media (max-width: 700px) {
+    .class-banner-outline { left: 16px; }
+    /* Room under the back button for the Outline button */
+    body.has-sidebar:not(.sidebar-open) .file-banner { padding-top: 100px; }
+}
+
+/* --- Corner menu buttons (Settings, Scratchpad, Resources): the same white-outlined squoval with a
+   dark, blurred backing as the floating Outline button, so they read on any page or photo --- */
+#corner-tools #style-menu-btn,
+#corner-tools #scratchpad-btn,
+#corner-tools #resources-btn {
+    display: inline-flex;
+    align-items: center;
+    height: 36px;
+    padding: 0 0.9rem;
+    box-sizing: border-box;
+    border: 1px solid #ffffff;
+    border-radius: 14px;
+    corner-shape: squircle;
+    background: rgba(0, 0, 0, 0.6);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    color: #ffffff;
+    font-size: 0.85rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    transition: background-color 0.2s;
+}
+#corner-tools #style-menu-btn:hover,
+#corner-tools #scratchpad-btn:hover,
+#corner-tools #resources-btn:hover,
+#corner-tools #style-menu-btn:focus-visible,
+#corner-tools #scratchpad-btn:focus-visible,
+#corner-tools #resources-btn:focus-visible { background: rgba(0, 0, 0, 0.8); border-color: #ffffff; }
+#corner-tools.collapsed #style-menu-btn,
+#corner-tools.collapsed #scratchpad-btn,
+#corner-tools.collapsed #resources-btn { display: none; }
+
+/* Default Dark theme: unit and agenda panels get white text like their icons, on a slightly darker
+   gray so the white is easy to read */
+body:not([class*="-mode"]) .unit-section .unit-heading.unit-panel,
+body:not([class*="-mode"]) .unit-section .unit-heading.unit-panel:hover {
+    background: color-mix(in srgb, var(--text) 38%, var(--bg));
+    color: #ffffff;
+}
+/* The outline button shows just a three-line icon (drawn as an SVG so it sits exactly in the
+   middle), so it's a small square squoval */
+.class-banner .class-banner-outline {
+    justify-content: center;
+    width: 36px;
+    padding: 0;
+}
+.class-banner-outline svg { display: block; }
