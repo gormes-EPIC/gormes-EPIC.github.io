@@ -4,7 +4,7 @@
 // class name and the image's path. A class left out of this list just
 // shows its name, like before. Wide photos look best (they're cropped to 16:9).
 const classImages = {
-    // "Pi's-and-Python": "assets/pis-header.png",
+    "Pi's-and-Python": "assets/pis-header.png",
     // "Data-Structures-and-Algorithms": "assets/dsa-header.jpg",
     // "Software-Engineering": "assets/software-engineering-header.jpg",
     // "Foundations-of-AI": "assets/foundations-of-ai-header.jpg",
