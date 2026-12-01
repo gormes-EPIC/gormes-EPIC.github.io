@@ -8,9 +8,44 @@
 - [ ] Create a new Java project in IntelliJ and share it on GitHub.
 - [ ] Make a test file, like `some_file.txt`, with one word per line. Use the words from the example below.
 
-| `some_file.txt` | `some_file_key.txt` (what your program writes) |
-| --- | --- |
-| enthusiasm<br>milder<br>STENCILED<br>LIBELEES<br>ReFurbISHMENT<br>ComMANDEERs<br>spectroscopy<br>DiSeMbOdyING<br>pAnDErING<br>EXPLORATIONS | ComMANDEERs<br>DiSeMbOdyING<br>enthusiasm<br>EXPLORATIONS<br>LIBELEES<br>milder<br>pAnDErING<br>ReFurbISHMENT<br>spectroscopy<br>STENCILED |
+<div class="side-by-side">
+<div>
+
+**`some_file.txt`** (the input)
+
+```
+enthusiasm
+milder
+STENCILED
+LIBELEES
+ReFurbISHMENT
+ComMANDEERs
+spectroscopy
+DiSeMbOdyING
+pAnDErING
+EXPLORATIONS
+```
+
+</div>
+<div>
+
+**`some_file_key.txt`** (what your program writes)
+
+```
+ComMANDEERs
+DiSeMbOdyING
+enthusiasm
+EXPLORATIONS
+LIBELEES
+milder
+pAnDErING
+ReFurbISHMENT
+spectroscopy
+STENCILED
+```
+
+</div>
+</div>
 
 Notice the words are in **alphabetical** order, ignoring capital letters, and each word keeps its original capitals in the output.
 
@@ -59,8 +94,10 @@ Notice the words are in **alphabetical** order, ignoring capital letters, and ea
 
 - [ ] Attach your repository, with your program and tests, to Google Classroom.
 - [ ] Show your instructor your working program.
-- [ ] Answer the reflection question, written or in person:
-    - [ ] What is the runtime of radix sort?
+- [ ] Answer the reflection questions, written or in person:
+    - [ ] What is the runtime of radix sort? What do the letters in your answer stand for?
+    - [ ] Why does radix sort start with the **last** letter instead of the first?
+    - [ ] Radix sort never compares two words to each other. How is that different from the other sorts you've learned, like merge sort and quick sort?
 
 ## Extensions (Optional)
 

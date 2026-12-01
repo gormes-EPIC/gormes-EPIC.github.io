@@ -2,50 +2,130 @@
 
 ## Objective
 
-1. Implement a radix sort that sorts words in order
+1. Implement a radix sort that puts words in alphabetical order.
+2. Read input from a file and write the results to a new file.
+3. Document your code with Javadoc and test it with JUnit.
 
 ## Vocabulary
 | Vocabulary| Description |
 | ----------- | ----------- |
-| radix sort | A sorting algorithm that works by sorting elements by their last digit, then the second to last digit, etc. |
+| radix sort | A sorting algorithm that sorts by one position at a time, starting with the last one. For words, that means sorting by the last letter, then the second to last, and so on. |
+| bucket | A list that holds every item with the same value at the current position, like every word whose third letter is `e` |
+| stable sort | A sort that keeps items with the same value in the order they started in. Radix sort only works if each pass is stable. |
+| padding | Adding characters, like spaces, to the end of shorter words so every word is the same length |
+| code coverage | The percent of your code that your tests run |
 
 ## Your Task
 
-You are to implement a program to take in a list of words from a file, sort them using radix sort, and output them in alphabetical order. You will need at least one class to implement the following program: write a short console program that will take in the name of a file containing the words to be sorted (i.e. file_name.txt). You can assume the file will contain several words, one word per line, mixed letter case, and with no additional spaces before or after the words. Your program will then write these words sorted in alphabetical order (not lexicographical order) into a file named the file name followed by “\_key” (i.e. file_name_key.txt) after sorting them using radix sort.
+Write a console program that reads a list of words from a file, sorts them with **radix sort**, and writes them in alphabetical order to a new file.
 
+If you need a review, watch [Radix Sort on the Playground](https://www.youtube.com/watch?v=ibtN8rY7V5k) again.
 
-Example:
+Following the steps below, you will create the following:
 
-| //contents of some_file.txt  | //contents of some_file_key.txt |
-|---|---|
-|enthusiasm<br><br>milder<br><br>STENCILED<br><br>LIBELEES<br><br>ReFurbISHMENT<br><br>ComMANDEERs<br><br>spectroscopy<br><br>DiSeMbOdyING<br><br>pAnDErING<br><br>EXPLORATIONS|ComMANDEERs<br><br>DiSeMbOdyING<br><br>enthusiasm<br><br>EXPLORATIONS<br><br>LIBELEES<br><br>milder<br><br>pAnDErING<br><br>ReFurbISHMENT<br><br>spectroscopy<br><br>STENCILED|
+1. A program that [reads the words](#read) from a file
+2. A [radix sort](#sort) for words
+3. An [output file](#write) with the sorted words
+4. [Javadoc](#javadoc) for your main class
+5. [JUnit tests](#test) with at least 85% code coverage
 
-  
-**Hints:** It will help if you use the lower case version of all the Strings in the file while you radix sort. Each bucket can then be associated with the numeric value of each letter. It will help to pad shorter words with spaces before processing the list.
+You will need at least one class. Test each piece as soon as you write it.
 
-## Javadoc
-For your main class, create Javadoc comments and generate a Javadoc HTML reference. 
-## Testing
-Create JUnit tests with **85% code coverage.** Though there is not a specific requirement, you will need to write multiple sets of wordlist files and a way to compare the validate the outputted lists. I recommend you create a testing directory in your project to hold all of these files. You can mark a directory as your testing suite inside the project settings.
+### <a id="read"></a>Step 1: Read the Words
+
+Ask the user for the name of a file, like `some_file.txt`, and read its words into a list. You can assume the file has one word per line, in mixed capital and lowercase letters, with no extra spaces.
+
+### <a id="sort"></a>Step 2: Radix Sort the Words
+
+Sort the words with radix sort, in **alphabetical** order: ignore capital letters while sorting, but keep each word's original capitals.
+
+<div class="side-by-side">
+<div>
+
+**`some_file.txt`** (the input)
+
+```
+enthusiasm
+milder
+STENCILED
+LIBELEES
+ReFurbISHMENT
+ComMANDEERs
+spectroscopy
+DiSeMbOdyING
+pAnDErING
+EXPLORATIONS
+```
+
+</div>
+<div>
+
+**`some_file_key.txt`** (what your program writes)
+
+```
+ComMANDEERs
+DiSeMbOdyING
+enthusiasm
+EXPLORATIONS
+LIBELEES
+milder
+pAnDErING
+ReFurbISHMENT
+spectroscopy
+STENCILED
+```
+
+</div>
+</div>
+
+> **Alphabetical, not lexicographical.** Java's `compareTo()` puts every capital letter before every lowercase letter, so `"Zebra"` comes before `"apple"`. In alphabetical order, `"apple"` comes first.
+
+<details>
+<summary>Need a hint?</summary>
+
+- Sort using the lowercase version of each word.
+- Give each letter its own bucket, numbered by its place in the alphabet.
+- Pad shorter words with spaces, so every word is the same length. Then `mild` sorts before `milder`.
+
+</details>
+
+### <a id="write"></a>Step 3: Write the Output File
+
+Write the sorted words, one per line, to a file named after the input file plus `_key`. For example, `some_file.txt` becomes `some_file_key.txt`.
+
+### <a id="javadoc"></a>Step 4: Javadoc
+
+Add Javadoc comments to your main class and its methods, then generate the Javadoc HTML reference.
+
+### <a id="test"></a>Step 5: Test Your Program
+
+Write JUnit tests with at least **85% code coverage**. Make several word list files to test with, and a way to check that each output file is sorted correctly. For example:
+
+- a short list
+- a list with repeated words
+- words of very different lengths, like `a`, `mild`, and `milder`
+- words that are the same except for capital letters
+
+Keep your test files in a testing directory in your project, and mark it as your testing folder in the project settings.
 
 ## Tips, Tricks, and Resources
 - [Radix Sort on the Playground](https://www.youtube.com/watch?v=ibtN8rY7V5k)
+- [Big O Notation and Sorting Algorithms Notes](#Data-Structures-and-Algorithms/Big-O-Notation-and-Sorting-Algorithms-Notes)
+- In IntelliJ, run your tests with **Run with Coverage** to see your code coverage.
 
 ## Extensions
-1. Expand your program to include punctuation and special characters. You will need to create a custom mapping function to convert these characters to numbers rather than relying on ASCII. 
-2. For a serious challenge, implement case-insensitive sorting for UTF-8 strings. This requires handling multibyte characters and understanding complex case-folding rules (for example, mapping the German 'ß' to 'ss', or handling accented characters like 'é' and 'E'). 
+1. Sort words with punctuation and special characters. You'll need your own mapping from characters to numbers instead of relying on ASCII.
+2. For a serious challenge, sort UTF-8 words without case sensitivity. This means handling characters that take more than one byte and tricky case rules, like treating the German `ß` as `ss`, or sorting accented letters like `é` next to `e`.
 
 ## Reflection Questions
-1. What is the runtime of radix sort?
+1. What is the runtime of radix sort? What do the letters in your answer stand for?
+2. Why does radix sort start with the **last** letter instead of the first?
+3. Radix sort never compares two words to each other. How is that different from the other sorts you've learned, like merge sort and quick sort?
 
+## How to Submit
 
-## Deliverables Checklist
-- [ ] Demonstrate a working program to your instructor in class
-- [ ] A repository with your program and tester attached to Google Classroom
-- [ ] Answers to the reflection questions, either written or in person
+Attach your GitHub repository, with your program and your tests, to Google Classroom. Then, show your instructor your GitHub repository and demonstrate your working program in class. You will also need to answer the reflection questions, either written or in person.
 
 ## Rubric
-- **6 points** - All required items are present.
-- **5 points** - Task was completed, but supplementary materials are weak or missing.
-- **4 points** - Task was attempted, but is missing major components.
-- **3 points** - Did not attempt or student should reattempt.
+- **20 points** - All required items are present.
+- **0 points** - Task was not attempted to completion or student should reattempt.
