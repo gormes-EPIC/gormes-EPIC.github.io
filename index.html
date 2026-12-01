@@ -46,6 +46,7 @@
                             <button type="button" class="style-option" role="radio" data-theme="oldschool"><span class="style-swatch" style="background: linear-gradient(135deg, #ffffff 50%, #0000ee 50%)"></span>Old School</button>
                             <button type="button" class="style-option" role="radio" data-theme="hotdog"><span class="style-swatch" style="background: linear-gradient(135deg, #ffff00 50%, #ff0000 50%)"></span>Hot Dog Stand</button>
                             <button type="button" class="style-option" role="radio" data-theme="starwars"><span class="style-swatch" style="background: linear-gradient(135deg, #05060d 50%, #ffe81f 50%)"></span>Star Wars</button>
+                            <button type="button" class="style-option" role="radio" data-theme="snowy"><span class="style-swatch" style="background: radial-gradient(circle at 30% 35%, #ffffff 0 2px, transparent 3px), radial-gradient(circle at 70% 60%, #ffffff 0 1.5px, transparent 2.5px), linear-gradient(180deg, #aeb6c2, #e9ecf0)"></span>Snowy Day</button>
                             </div>
                             <div class="style-menu-label">Layout</div>
                             <button type="button" class="style-option" role="checkbox" id="seamless-option"><span class="style-swatch" style="background: transparent; border-style: dashed"></span>Seamless mode</button>
@@ -135,7 +136,7 @@
 
         // --- 0. STYLE MENU (THEMES + SEAMLESS MODE) ---
         const body = document.body;
-        const themeClasses = ['light-mode', 'ocean-mode', 'forest-mode', 'sunset-mode', 'hacker-mode', 'pink-mode', 'oldschool-mode', 'hotdog-mode', 'starwars-mode'];
+        const themeClasses = ['light-mode', 'ocean-mode', 'forest-mode', 'sunset-mode', 'hacker-mode', 'pink-mode', 'oldschool-mode', 'hotdog-mode', 'starwars-mode', 'snowy-mode'];
         const styleMenuBtn = document.getElementById('style-menu-btn');
         const styleMenuPanel = document.getElementById('style-menu-panel');
         const themeOptions = [...styleMenuPanel.querySelectorAll('[data-theme]')];
@@ -303,8 +304,93 @@
             return { start, stop };
         })();
 
+        // --- Snowy Day theme: snow falling behind the page (a canvas under all the content) ---
+        // Flakes of different sizes drift down and sway; bigger ones fall a little faster. With reduced
+        // motion on, the snow is drawn once and holds still.
+        const snowfall = (() => {
+            let canvas = null, ctx = null, rafId = null, lastTime = 0, flakes = [];
+            const W = () => window.innerWidth, H = () => window.innerHeight;
+            const reduceMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+            function makeFlake(anywhere) {
+                const r = 0.8 + Math.random() ** 2 * 2.8; // Mostly small flakes, a few big ones
+                return {
+                    x: Math.random() * W(),
+                    y: anywhere ? Math.random() * H() : -5 - Math.random() * 40,
+                    r,
+                    speed: 18 + r * 14 + Math.random() * 12, // Pixels per second
+                    sway: 6 + Math.random() * 14,
+                    phase: Math.random() * Math.PI * 2,
+                    alpha: 0.55 + Math.random() * 0.4,
+                };
+            }
+
+            function resize() {
+                if (!canvas) return;
+                const ratio = window.devicePixelRatio || 1;
+                canvas.width = W() * ratio;
+                canvas.height = H() * ratio;
+                ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+                const target = Math.round(W() * H() / 9000); // About one flake per 9,000 square pixels
+                while (flakes.length < target) flakes.push(makeFlake(true));
+                flakes.length = Math.min(flakes.length, target);
+                if (reduceMotionQuery.matches) draw();
+            }
+
+            function draw() {
+                ctx.clearRect(0, 0, W(), H());
+                for (const f of flakes) {
+                    ctx.beginPath();
+                    ctx.arc(f.x + Math.sin(f.phase) * f.sway, f.y, f.r, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(255, 255, 255, ${f.alpha})`;
+                    ctx.fill();
+                }
+            }
+
+            function step(time) {
+                const dt = Math.min((time - lastTime) / 1000, 0.1);
+                lastTime = time;
+                for (const f of flakes) {
+                    f.y += f.speed * dt;
+                    f.phase += dt * 0.9;
+                    if (f.y - f.r > H()) Object.assign(f, makeFlake(false));
+                }
+                draw();
+                rafId = requestAnimationFrame(step);
+            }
+
+            function start() {
+                if (canvas) return;
+                canvas = document.createElement('canvas');
+                canvas.id = 'snowfall';
+                canvas.setAttribute('aria-hidden', 'true');
+                body.prepend(canvas);
+                ctx = canvas.getContext('2d');
+                flakes = [];
+                resize();
+                if (reduceMotionQuery.matches) return; // Still snow, no falling
+                lastTime = performance.now();
+                rafId = requestAnimationFrame(step);
+            }
+
+            function stop() {
+                cancelAnimationFrame(rafId);
+                canvas?.remove();
+                canvas = ctx = null;
+            }
+
+            window.addEventListener('resize', resize);
+            reduceMotionQuery.addEventListener?.('change', () => {
+                if (!body.classList.contains('snowy-mode')) return;
+                stop();
+                start();
+            });
+            return { start, stop };
+        })();
+
         function applyTheme(theme) {
             if (theme === 'starwars') spaceBattle.start(); else spaceBattle.stop();
+            if (theme === 'snowy') snowfall.start(); else snowfall.stop();
             body.classList.remove(...themeClasses);
             if (theme !== 'dark') body.classList.add(theme + '-mode');
             themeOptions.forEach(option => option.setAttribute('aria-checked', String(option.dataset.theme === theme)));
@@ -320,7 +406,7 @@
         if (localStorage.getItem('theme') === 'goth') localStorage.setItem('theme', 'hacker');
         // Themes offered in Settings for now. The others are hidden; a visitor who had one saved
         // sees Dark, and their choice is kept so it comes back if that theme is shown again.
-        const VISIBLE_THEMES = ['dark', 'starwars'];
+        const VISIBLE_THEMES = ['dark', 'starwars', 'snowy'];
         themeOptions.forEach(option => { option.hidden = !VISIBLE_THEMES.includes(option.dataset.theme); });
         const savedTheme = localStorage.getItem('theme') || 'dark';
         applyTheme(VISIBLE_THEMES.includes(savedTheme) ? savedTheme : 'dark');
@@ -1043,7 +1129,7 @@
 
         // --- Mermaid Diagram Setup ---
         function getMermaidTheme() {
-            return ['light-mode', 'pink-mode', 'oldschool-mode', 'hotdog-mode'].some(name => body.classList.contains(name)) ? 'default' : 'dark';
+            return ['light-mode', 'pink-mode', 'oldschool-mode', 'hotdog-mode', 'snowy-mode'].some(name => body.classList.contains(name)) ? 'default' : 'dark';
         }
 
         const appDiv = document.getElementById('app');

@@ -3003,3 +3003,67 @@ body.oldschool-mode .banner-docs a::after { content: attr(aria-label); }
     white-space: nowrap;
     cursor: help;
 }
+
+/* =====================================================================
+   Snowy Day theme: snow falling (drawn by snowfall in index.html, in #snowfall) over a soft gray
+   sky. Dark slate text, winter-blue accents, and frosted white cards. Panels are blue-gray so the
+   white icons still show.
+   ===================================================================== */
+body.snowy-mode {
+    --primary: #3d5a80;
+    --bg: #dde2e8;
+    --surface: rgba(255, 255, 255, 0.82);
+    --text: #1f2a37;
+    --border: #b9c2cd;
+
+    --badge-note-bg: #dbe7f5;
+    --badge-note-text: #2f5d9a;
+    --badge-assign-bg: #f3e1ee;
+    --badge-assign-text: #9b2c7a;
+    --badge-exercise-bg: #dcefe6;
+    --badge-exercise-text: #1f7a55;
+    --badge-optional-bg: #e4e8ee;
+    --badge-optional-text: #4b5565;
+    --badge-document-bg: #f6e6d8;
+    --badge-document-text: #a4511b;
+    --badge-wfr-bg: #f4efd2;
+    --badge-wfr-text: #8a6d0b;
+
+    background-color: #dde2e8;
+    background-image: linear-gradient(180deg, #98a2b0 0%, #bcc4ce 45%, #dde1e7 100%);
+    background-attachment: fixed;
+}
+#snowfall { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+
+/* Frosted cards: the snow shows faintly through them */
+body.snowy-mode .unit-box,
+body.snowy-mode .file-card,
+body.snowy-mode .markdown-body table {
+    -webkit-backdrop-filter: blur(3px);
+    backdrop-filter: blur(3px);
+}
+body.snowy-mode .markdown-body a { color: #2f5d9a; }
+
+/* Blue-gray panels with white text, so the white unit icons show */
+body.snowy-mode .unit-section .unit-heading.unit-panel,
+body.snowy-mode .unit-section .unit-heading.unit-panel:hover {
+    background: #5f7088;
+    color: #ffffff;
+}
+
+/* Today's agenda takes its class's color, like the Dark and Light themes */
+body.snowy-mode .unit-section .agenda-header.unit-panel,
+body.snowy-mode .unit-section .agenda-header.unit-panel:hover {
+    background: var(--class-color, #4a5b7d);
+    color: #ffffff;
+}
+body.snowy-mode .agenda-box .unit-box {
+    background: color-mix(in srgb, var(--class-color, #4a5b7d) 10%, rgba(255, 255, 255, 0.85));
+    border-color: var(--class-color, #4a5b7d);
+}
+
+/* Headings in winter blue (the banner titles stay white on their photos) */
+body.snowy-mode h1,
+body.snowy-mode h2,
+body.snowy-mode h3 { color: #2c4a6e; }
+body.snowy-mode .class-banner-title { color: #ffffff; }
