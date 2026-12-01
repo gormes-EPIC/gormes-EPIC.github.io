@@ -95,7 +95,6 @@ const agendas = {
         "2026-08-11" 
     ],
     "Foundations-of-AI": [
-    ],
-    "Workforce-Readiness": [
+        "2026-11-30"
     ]
 };

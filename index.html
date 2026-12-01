@@ -121,6 +121,7 @@
     <div id="app"></div>
 
     <script src="curriculum.js"></script>
+    <script src="duedates.js"></script>
     <script src="warmups.js"></script>
     <script src="agendas.js"></script>
     <script src="resources.js"></script>
@@ -318,7 +319,7 @@
         if (localStorage.getItem('theme') === 'goth') localStorage.setItem('theme', 'hacker');
         // Themes offered in Settings for now. The others are hidden; a visitor who had one saved
         // sees Dark, and their choice is kept so it comes back if that theme is shown again.
-        const VISIBLE_THEMES = ['dark', 'light', 'starwars'];
+        const VISIBLE_THEMES = ['dark', 'starwars'];
         themeOptions.forEach(option => { option.hidden = !VISIBLE_THEMES.includes(option.dataset.theme); });
         const savedTheme = localStorage.getItem('theme') || 'dark';
         applyTheme(VISIBLE_THEMES.includes(savedTheme) ? savedTheme : 'dark');
@@ -1116,21 +1117,73 @@
             wfr: 'WFR'
         };
 
+        // The name a file shows on the site: its `displayName` from curriculum.js (or warmups.js) if it
+        // has one, otherwise its file name with dashes turned into spaces.
+        function getDisplayName(item) {
+            return item.displayName || item.file.replace(/-/g, ' ');
+        }
+
+        // --- Due dates (from duedates.js) ---
+        function getDueDates(className) {
+            return (typeof dueDates !== 'undefined' && dueDates[className]) || [];
+        }
+
+        // A file's due date entry, if it has one.
+        function getDueDate(className, file) {
+            return getDueDates(className).find(entry => entry.file === file);
+        }
+
+        // "Wed, Aug 12" from "2026-08-12".
+        function formatDueDate(dateString) {
+            const [year, month, day] = dateString.split('-').map(Number);
+            return new Date(year, month - 1, day).toLocaleDateString(undefined, {
+                weekday: 'short', month: 'short', day: 'numeric'
+            });
+        }
+
+        // The Assignment Calendar page, built from duedates.js as markdown: every due date in order,
+        // with each assignment linking to its page.
+        function buildAssignmentCalendarMarkdown(className) {
+            const title = `# ${className.replace(/-/g, ' ')} Assignment Calendar`;
+            const entries = [...getDueDates(className)].sort((a, b) => a.due.localeCompare(b.due));
+            if (entries.length === 0) {
+                return `${title}\n\n**This calendar is coming soon.** Check back here to see when each assignment is due.\n`;
+            }
+            const files = curriculum[className] || [];
+            const rows = entries.map(entry => {
+                const item = entry.file ? files.find(f => f.file === entry.file) : null;
+                const name = item ? `[${getDisplayName(item)}](#${className}/${item.file})` : (entry.name || entry.file.replace(/-/g, ' '));
+                const unit = item ? item.unit : entry.unit;
+                return `| ${formatDueDate(entry.due)} | ${name} | ${unit === undefined ? '' : `Unit ${unit}`} | ${entry.category || ''} | ${entry.points ?? ''} |`;
+            });
+            return [
+                title,
+                '',
+                '| Due | Assignment | Unit | Category | Points |',
+                '| ----------- | ----------- | ----------- | ----------- | ----------- |',
+                ...rows,
+                ''
+            ].join('\n');
+        }
+
         // --- Helper Function to Render List Items (flat, no unit grouping) ---
         function generateFileListHTML(className, files) {
             if (files.length === 0) return `<p>No matching files found.</p>`;
 
             let html = '';
             files.forEach(item => {
-                const cleanFileName = item.file.replace(/-/g, ' ');
+                const cleanFileName = getDisplayName(item);
                 const badgeClass = getBadgeClass(item.type);
                 const icon = TYPE_ICONS[item.type];
+                // Its due date (duedates.js) shows on the right when you point at the row.
+                const due = getDueDate(className, item.file);
 
                 // The circle shows the file's type as an icon. A type without an icon keeps its tag on the right.
                 html += `
                     <a href="#${className}/${item.file}" class="list-item type-${item.type}">
                         <span class="type-dot"${icon ? ` title="${icon.label}"` : ''}>${icon ? `<img src="${icon.src}" alt="${icon.label}:">` : ''}</span>
                         <span class="list-item-text">${cleanFileName}</span>
+                        ${due ? `<span class="due-date">Due ${formatDueDate(due.due)}</span>` : ''}
                         ${icon ? '' : `<span class="badge ${badgeClass}">${item.type.toUpperCase()}</span>`}
                     </a>
                 `;
@@ -1204,12 +1257,15 @@
                 name(section.querySelector('.unit-icon'), 'icon');
                 name(section.querySelector('.unit-number'), 'number');
                 name(section.querySelector('.unit-name'), 'name');
+                name(section.querySelector('.agenda-label'), 'label');
                 name(section.querySelector('.unit-panel .unit-fold-arrow'), 'arrow');
                 name(section.querySelector('.unit-box'), 'box');
 
                 // File box at the back, then the panel, then the panel's text and icon on top.
                 // The text keeps its shape while it moves instead of stretching.
-                const textParts = ['icon', 'number', 'name', 'arrow'].map(part => `unit-${i}-${part}`);
+                const textParts = ['icon', 'number', 'name', 'label', 'arrow']
+                    .filter(part => named.some(el => el.style.viewTransitionName === `unit-${i}-${part}`))
+                    .map(part => `unit-${i}-${part}`);
                 css.push(`::view-transition-group(unit-${i}-box) { z-index: 1; }`);
                 css.push(`::view-transition-group(unit-${i}-panel) { z-index: 2; }`);
                 textParts.forEach(n => css.push(
@@ -1342,7 +1398,7 @@
                 html += `
                     <a href="#${className}/${WARMUP_FOLDER}/${item.file}" class="list-item">
                         <span class="type-dot" title="Warm-up"><img src="${WARMUP_ICON}" alt="Warm-up:"></span>
-                        <span class="list-item-text">${item.file.replace(/-/g, ' ')}</span>
+                        <span class="list-item-text">${getDisplayName(item)}</span>
                         <span class="day-date">${item.date === today ? 'Today' : formatWarmupDate(item.date)}</span>
                     </a>
                 `;
@@ -1353,12 +1409,6 @@
 
         // --- Agendas (from agendas.js) ---
         const AGENDA_FOLDER = 'Agendas';
-        // A calendar, for the agenda card's panel.
-        const AGENDA_ICON_SVG = `<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="5" y="9" width="38" height="34" rx="4"/>
-            <path d="M5 19h38M15 4v9M33 4v9"/>
-            <path d="M13 27h4M22 27h4M31 27h4M13 35h4M22 35h4"/>
-        </svg>`;
 
         // Agenda dates that have arrived, newest first. Future agendas stay
         // off the site until their day, so they can be written ahead of time.
@@ -1409,20 +1459,26 @@
             // The visitor may have left this class page while the file was loading.
             if (!boxEl.isConnected) return;
 
-            // A visitor can fold today's agenda away. The choice is saved with
-            // today's date, so tomorrow's agenda shows up open again.
-            const hiddenKey = `hiddenAgenda-${className}`;
-            const collapsed = localStorage.getItem(hiddenKey) === today;
+            // Today's agenda starts folded; a click opens it. Opening it is saved with today's
+            // date, so it stays open while you click around today and starts folded tomorrow.
+            const openKey = `openAgenda-${className}`;
+            const collapsed = localStorage.getItem(openKey) !== today;
 
-            // Laid out like a unit card: a panel (icon, "Today", the date) that folds it,
-            // and a box with today's agenda and the past ones.
+            // Laid out like a unit card: a panel showing today's date like a calendar page (the month,
+            // then a big day number) that folds it, and a box with today's agenda and the past ones.
+            const [year, month, day] = today.split('-').map(Number);
+            const monthName = new Date(year, month - 1, day).toLocaleDateString(undefined, { month: 'long' });
+            const dayNumber = day;
             boxEl.classList.add('unit-section');
+            // The card takes the class's color from classColors in curriculum.js (see style.css).
+            const classColor = typeof classColors !== 'undefined' ? classColors[className] : null;
+            if (classColor) boxEl.style.setProperty('--class-color', classColor);
             boxEl.classList.toggle('collapsed', collapsed);
             boxEl.innerHTML = `
-                <div class="agenda-header unit-heading unit-panel${collapsed ? ' collapsed' : ''}" role="button" tabindex="0" aria-expanded="${!collapsed}" title="Show or hide today's agenda">
-                    <span class="unit-icon">${AGENDA_ICON_SVG}</span>
-                    <span class="unit-number">Today</span>
-                    <span class="unit-name">${formatWarmupDate(today)}</span>
+                <div class="agenda-header unit-heading unit-panel${collapsed ? ' collapsed' : ''}" role="button" tabindex="0" aria-expanded="${!collapsed}" aria-label="Today's agenda, ${formatWarmupDate(today)}" title="Show or hide today's agenda">
+                    <span class="agenda-label" aria-hidden="true">Today's Agenda</span>
+                    <span class="unit-name agenda-month" aria-hidden="true">${monthName}</span>
+                    <span class="unit-number agenda-day" aria-hidden="true">${dayNumber}</span>
                     <span class="unit-fold-arrow" aria-hidden="true">▶</span>
                 </div>
                 <div class="unit-box">
@@ -1445,8 +1501,8 @@
                     headerEl.setAttribute('aria-expanded', String(!nowCollapsed));
                     todayEl.hidden = nowCollapsed;
                 }, nowCollapsed, boxEl);
-                if (nowCollapsed) localStorage.setItem(hiddenKey, today);
-                else localStorage.removeItem(hiddenKey);
+                if (nowCollapsed) localStorage.removeItem(openKey);
+                else localStorage.setItem(openKey, today);
             }
 
             headerEl.addEventListener('click', toggleAgenda);
@@ -1527,27 +1583,44 @@
             }
         }
 
+        // Width of the class page's search box when it slides open (matches style.css).
+        const SEARCH_OPEN_WIDTH = 281;
+
         // Shrinks a long title in the banner until it fits (beside the search box on class pages).
         // Small screens put the title on its own lines (see style.css), so it only wraps there.
         function fitBannerTitle() {
             const title = document.querySelector('.class-banner-title');
             if (!title) return;
             title.style.fontSize = ''; // Start from the size in style.css
+            const docsEl = title.parentElement.querySelector('.banner-docs');
+            if (docsEl) docsEl.style.left = '';
             if (window.matchMedia('(max-width: 700px)').matches) return;
 
             // The home page banner has no search box, so the title can use the whole width.
             const banner = title.parentElement;
             const search = banner.querySelector('.class-banner-search');
             const bannerBox = banner.getBoundingClientRect();
-            const rightEdge = search ? search.getBoundingClientRect().left : bannerBox.right;
-            const room = rightEdge - bannerBox.left - title.offsetLeft - (search ? 24 : 56);
+            // Leave room for the search box when it's slid open (SEARCH_OPEN_WIDTH), even while it's closed.
+            const rightEdge = search
+                ? search.getBoundingClientRect().right - search.querySelector('.class-banner-search-label').offsetWidth - SEARCH_OPEN_WIDTH - 13
+                : bannerBox.right;
+            // The course document icons sit right after the title, so leave room for them too.
+            const docs = banner.querySelector('.banner-docs');
+            const docsRoom = docs ? docs.offsetWidth + 16 : 0;
+            const room = rightEdge - bannerBox.left - title.offsetLeft - (search ? 24 : 56) - docsRoom;
             let size = parseFloat(getComputedStyle(title).fontSize);
             while (title.scrollWidth > room && size > 28) {
                 size -= 2;
                 title.style.fontSize = `${size}px`;
             }
+            if (docs) docs.style.left = `${title.offsetLeft + title.scrollWidth + 16}px`;
         }
         window.addEventListener('resize', fitBannerTitle);
+        // Opening or closing the outline slides the page over (a padding animation), so fit the title
+        // again once it settles, since the banner's width changed.
+        body.addEventListener('transitionend', (event) => {
+            if (event.target === body && event.propertyName === 'padding-left') fitBannerTitle();
+        });
 
         // The file page's ☰ (outline) button starts just under the back button, then rides up as you
         // scroll until it's pinned in the top-left corner (and slides back down when you scroll up).
@@ -1557,6 +1630,15 @@
         }
         window.addEventListener('scroll', placeOutlineButton, { passive: true });
         placeOutlineButton();
+
+        // Course documents every class has, linked from the icons right after the title in its
+        // class page's banner. Each is markdown/<Class>/<Class>-<suffix>.md (except the Assignment
+        // Calendar, which is built from duedates.js) and gets an Export to PDF button.
+        const COURSE_DOCS = [
+            { suffix: 'Syllabus', label: 'Syllabus', icon: 'assets/header_icons/syllabus.png' },
+            { suffix: 'Assignment-Calendar', label: 'Assignment Calendar', icon: 'assets/header_icons/assignmentcalendar.png' },
+            { suffix: 'Course-Outline', label: 'Course Outline', icon: 'assets/header_icons/courseoutline.png' },
+        ];
 
         // --- 5. CLASS PAGE WITH SEARCH ---
         function renderClassPage(className) {
@@ -1576,6 +1658,9 @@
                 <header class="class-banner${image ? ' has-image' : ''}"${bannerStyle}>
                     <a href="#" class="class-banner-back">Back to Classes</a>
                     <h1 class="class-banner-title">${displayName}</h1>
+                    <nav class="banner-docs" aria-label="Course documents">
+                        ${COURSE_DOCS.map(doc => `<a href="#${className}/${className}-${doc.suffix}" aria-label="${doc.label}" title="${doc.label}"><img src="${doc.icon}" alt=""></a>`).join('')}
+                    </nav>
                     <div class="class-banner-search">
                         <input type="search" id="class-search-input" class="class-banner-input" placeholder="Search" aria-label="Search within ${displayName}">
                         <label for="class-search-input" class="class-banner-search-label">Search</label>
@@ -1605,14 +1690,22 @@
 
                 // Files and warm-ups match the search by name.
                 const filteredFiles = curriculum[className].filter(item =>
-                    item.file.replace(/-/g, ' ').toLowerCase().includes(query));
+                    getDisplayName(item).toLowerCase().includes(query));
                 const filteredWarmups = getReleasedWarmups(className)
-                    .filter(item => item.file.replace(/-/g, ' ').toLowerCase().includes(query));
+                    .filter(item => getDisplayName(item).toLowerCase().includes(query));
 
                 fileListEl.innerHTML = generateGroupedFileListHTML(className, filteredFiles, getHiddenUnits(className), filteredWarmups);
             }
 
-            document.getElementById('class-search-input').addEventListener('input', refreshFileList);
+            const searchInput = document.getElementById('class-search-input');
+            searchInput.addEventListener('input', refreshFileList);
+            // The search box slides out when it's focused (style.css) and stays out while it has text.
+            searchInput.addEventListener('input', () => {
+                searchInput.closest('.class-banner-search').classList.toggle('has-text', searchInput.value !== '');
+            });
+            searchInput.addEventListener('keydown', (event) => {
+                if (event.key === 'Escape') searchInput.blur();
+            });
 
             // Click (or keyboard-activate) a unit heading to fold/unfold it,
             // VS Code-style — the heading stays put, only its file list collapses.
@@ -2686,7 +2779,7 @@
                         <summary>Warm-Ups (${unitWarmups.length})</summary>
                         ${unitWarmups.map(item => sidebarLinkHTML(
                             `#${className}/${WARMUP_FOLDER}/${item.file}`,
-                            item.file.replace(/-/g, ' '),
+                            getDisplayName(item),
                             '',
                             currentWarmup === item,
                             formatWarmupDate(item.date)
@@ -2696,7 +2789,7 @@
                 unitFiles.forEach(item => {
                     unitHtml += sidebarLinkHTML(
                         `#${className}/${item.file}`,
-                        item.file.replace(/-/g, ' '),
+                        getDisplayName(item),
                         getBadgeClass(item.type.toLowerCase()),
                         item === currentFile,
                         TYPE_FILTER_LABELS[item.type.toLowerCase()] || item.type
@@ -2903,13 +2996,15 @@
             try {
                 // Look for a matching checklist at the same time as the page itself.
                 const isWarmupOrAgenda = assignmentName.startsWith(`${WARMUP_FOLDER}/`) || assignmentName.startsWith(`${AGENDA_FOLDER}/`);
+                // The Assignment Calendar isn't a markdown file: it's built from duedates.js.
+                const isCalendar = assignmentName === `${className}-Assignment-Calendar`;
                 const [response, checklistText] = await Promise.all([
-                    fetch(`markdown/${className}/${assignmentName}.md`),
-                    isWarmupOrAgenda ? null : fetchChecklist(className, assignmentName)
+                    isCalendar ? null : fetch(`markdown/${className}/${assignmentName}.md`),
+                    isWarmupOrAgenda || isCalendar ? null : fetchChecklist(className, assignmentName)
                 ]);
-                if (!response.ok) throw new HttpError(response.status);
+                if (response && !response.ok) throw new HttpError(response.status);
 
-                const markdownText = await response.text();
+                const markdownText = isCalendar ? buildAssignmentCalendarMarkdown(className) : await response.text();
                 let htmlContent = marked.parse(markdownText); 
 
                 // Warm-up files hold only the question, so add their title, date, and unit.
@@ -2938,8 +3033,9 @@
                     `;
                 }
                 
-                // Syllabi get a button that opens the print dialog, where students can "Save as PDF".
-                const isSyllabus = assignmentName.endsWith('-Syllabus');
+                // Course documents (syllabus, assignment calendar, course outline) get a button that
+                // opens the print dialog, where students can "Save as PDF".
+                const isCourseDoc = COURSE_DOCS.some(doc => assignmentName === `${className}-${doc.suffix}`);
 
                 const hasChecklist = typeof checklistText === 'string';
                 // Exercise files with <quiz-mode></quiz-mode> get a Quiz Mode button (see setUpQuiz()).
@@ -2951,13 +3047,16 @@
                 const titleHolder = document.createElement('div');
                 titleHolder.innerHTML = htmlContent;
                 const firstHeading = titleHolder.firstElementChild?.tagName === 'H1' ? titleHolder.firstElementChild : null;
-                const pageTitle = firstHeading ? firstHeading.textContent.trim() : assignmentName.split('/').pop().replace(/-/g, ' ');
+                const listedFile = (curriculum[className] || []).find(item => item.file === assignmentName);
+                const pageTitle = firstHeading
+                    ? firstHeading.textContent.trim()
+                    : (listedFile ? getDisplayName(listedFile) : assignmentName.split('/').pop().replace(/-/g, ' '));
 
                 // Same banner as the class page: its photo, a back link, and the title. The page's buttons
                 // (Checklist, Quiz, Export) float just under the banner on the right, over the page.
                 const image = typeof classImages !== 'undefined' ? classImages[className] : null;
                 const bannerStyle = image ? ` style="background-image: url(&quot;${image}&quot;)"` : '';
-                const hasActions = hasChecklist || hasQuiz || isSyllabus;
+                const hasActions = hasChecklist || hasQuiz || isCourseDoc;
 
                 appDiv.innerHTML = `
                     <header class="class-banner file-banner${image ? ' has-image' : ''}"${bannerStyle}>
@@ -2972,7 +3071,7 @@
                         <div class="file-actions-buttons">
                             ${hasChecklist ? `<button type="button" id="checklist-toggle-btn" class="btn" aria-pressed="${startInChecklist}"></button>` : ''}
                             ${hasQuiz ? '<button type="button" id="quiz-toggle-btn" class="btn" aria-pressed="false">Quiz Mode</button>' : ''}
-                            ${isSyllabus ? '<button type="button" id="export-pdf-btn" class="btn">Export to PDF</button>' : ''}
+                            ${isCourseDoc ? '<button type="button" id="export-pdf-btn" class="btn">Export to PDF</button>' : ''}
                         </div>
                     </div>` : ''}
 
@@ -3031,7 +3130,7 @@
                     toggleBtn.addEventListener('set-view', (event) => showChecklist(event.detail === 'checklist'));
                 }
 
-                if (isSyllabus) {
+                if (isCourseDoc) {
                     document.getElementById('export-pdf-btn').addEventListener('click', () => {
                         // The browser uses the page title as the default PDF file name.
                         const originalTitle = document.title;

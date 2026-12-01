@@ -2801,3 +2801,180 @@ body.starwars-mode .class-tile-title {
 /* Star Wars: the unit and agenda panels are a blue-gray that goes with the navy and lightsaber colors */
 body.starwars-mode .unit-section .unit-heading.unit-panel,
 body.starwars-mode .unit-section .unit-heading.unit-panel:hover { background: #7c89a6; }
+
+/* Today's agenda panel looks like a calendar page: the month in capitals over a big day number */
+.unit-section .agenda-month {
+    font-family: "Uni Sans", "Liberation Sans", Arial, sans-serif;
+    font-weight: 900;
+    font-size: 30px;
+    line-height: 1;
+    text-transform: uppercase;
+    transform: translateY(0.11em); /* Same nudge as the day number, so the two line up */
+}
+.unit-section:not(.collapsed) .agenda-month {
+    margin-top: 0;
+    transform: translateY(0.3em); /* A little lower, closer to the day number */
+}
+.unit-section .agenda-day {
+    font-size: 110px;
+    line-height: 0.9;
+}
+/* Folded: "NOVEMBER 30" on one line, with a normal word space between them */
+.unit-section.collapsed .agenda-header.unit-panel { column-gap: 0.3em; }
+.unit-section.collapsed .agenda-month { font-size: 34px; }
+.unit-section.collapsed .agenda-day { font-size: 34px; line-height: 1.1; min-width: 0; }
+@media (max-width: 700px) {
+    .unit-section .agenda-month,
+    .unit-section.collapsed .agenda-month { font-size: 28px; flex-basis: auto; }
+    .unit-section .agenda-day,
+    .unit-section.collapsed .agenda-day { font-size: 28px; line-height: 1.1; }
+}
+
+/* Today's agenda card takes its class's color (classColors in curriculum.js, set as --class-color;
+   slate blue if a class has none), so it stands out from the gray unit cards. Dark and Light only. */
+body:not([class*="-mode"]) .unit-section .agenda-header.unit-panel,
+body:not([class*="-mode"]) .unit-section .agenda-header.unit-panel:hover,
+body.light-mode .unit-section .agenda-header.unit-panel,
+body.light-mode .unit-section .agenda-header.unit-panel:hover {
+    background: var(--class-color, #4a5b7d);
+    color: #ffffff;
+}
+body:not([class*="-mode"]) .agenda-box .unit-box {
+    background: color-mix(in srgb, var(--class-color, #4a5b7d) 22%, #1f1f1f);
+    border-color: var(--class-color, #4a5b7d);
+}
+body.light-mode .agenda-box .unit-box {
+    background: color-mix(in srgb, var(--class-color, #4a5b7d) 8%, #ffffff);
+    border-color: var(--class-color, #4a5b7d);
+}
+
+/* "TODAY'S AGENDA" in a darker strip across the top of the agenda panel, centered */
+.agenda-label {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 36px;
+    padding-top: 0.35em; /* Uni Sans sits high, so this lowers the words a little within the strip */
+    box-sizing: border-box;
+    background: rgba(0, 0, 0, 0.25);
+    border-radius: 10px 10px 0 0;
+    font-family: "Uni Sans", "Liberation Sans", Arial, sans-serif;
+    font-weight: 900;
+    font-size: 17px;
+    line-height: 1;
+    text-transform: uppercase;
+    opacity: 0.7;
+}
+/* Leave room for the strip so the date stays centered below it */
+.unit-section:not(.collapsed) .agenda-header.unit-panel { padding-top: calc(36px + 1rem); }
+/* Folded (and on phones), the label goes inline at the start of the bar: "TODAY'S AGENDA  NOVEMBER 30" */
+.unit-section.collapsed .agenda-label {
+    position: static;
+    height: auto;
+    padding: 0;
+    background: none;
+    font-size: 34px;
+    margin-right: 0.4em;
+    transform: translateY(0.11em);
+}
+@media (max-width: 700px) {
+    .unit-section:not(.collapsed) .agenda-header.unit-panel { padding-top: 0.75rem; }
+    .agenda-label,
+    .unit-section.collapsed .agenda-label {
+        position: static;
+        height: auto;
+        padding: 0;
+        background: none;
+        font-size: 28px;
+        margin-right: 0.3em;
+        transform: translateY(0.11em);
+    }
+}
+
+/* --- Course documents: three small icons right after the class title in the banner (Syllabus,
+   Assignment Calendar, Course Outline). fitBannerTitle() in index.html places them after the
+   title's last letter; on phones they sit in the top-right corner. --- */
+.banner-docs {
+    position: absolute;
+    bottom: 14px;
+    left: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.banner-docs a {
+    display: block;
+    width: 26px;
+    height: 26px;
+    opacity: 0.85;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.banner-docs a:hover,
+.banner-docs a:focus-visible {
+    opacity: 1;
+    transform: translateY(-2px);
+    outline: none;
+}
+.banner-docs a:focus-visible { outline: 2px solid #ffffff; outline-offset: 3px; border-radius: 3px; }
+.banner-docs img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+@media (max-width: 700px) {
+    .banner-docs { left: auto !important; right: 16px; top: 18px; bottom: auto; }
+}
+/* Old School is text only: the icons become plain links */
+body.oldschool-mode .banner-docs img { display: none; }
+body.oldschool-mode .banner-docs a { width: auto; height: auto; opacity: 1; }
+body.oldschool-mode .banner-docs a::after { content: attr(aria-label); }
+
+/* The class page's search box hides behind the "Search" button and slides out to the left when
+   you click Search (which focuses it). It slides back in when you click away, unless it has text.
+   Phones keep it open. The open width matches SEARCH_OPEN_WIDTH in index.html. */
+@media (min-width: 701px) {
+    .class-banner-search { gap: 0; }
+    .class-banner-search .class-banner-input {
+        width: 0;
+        padding: 0;
+        margin-right: 0;
+        border-color: transparent;
+        opacity: 0;
+        transition: width 0.3s ease, padding 0.3s ease, margin-right 0.3s ease, opacity 0.2s ease, border-color 0.3s ease;
+    }
+    .class-banner-search:focus-within .class-banner-input,
+    .class-banner-search.has-text .class-banner-input {
+        width: 281px;
+        padding: 0 0.6rem;
+        margin-right: 13px;
+        border-color: #ffffff;
+        opacity: 1;
+    }
+}
+@media (min-width: 701px) and (prefers-reduced-motion: reduce) {
+    .class-banner-search .class-banner-input { transition: none; }
+}
+
+/* A file's due date (duedates.js) on the right of its row on the class page. It's hidden until you
+   point at the row (or tab to it), then shows in the row's type color. Touch screens can't point,
+   so they always show it. */
+.unit-box .list-item .due-date {
+    margin-left: auto;
+    padding-left: 1rem;
+    color: var(--type-color, var(--primary));
+    font-size: 0.85rem;
+    font-weight: 600;
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+.unit-box .list-item:hover .due-date,
+.unit-box .list-item:focus-visible .due-date { opacity: 1; }
+@media (hover: none) {
+    .unit-box .list-item .due-date { opacity: 1; }
+}

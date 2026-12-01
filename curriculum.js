@@ -10,6 +10,16 @@ const classImages = {
     "Foundations-of-AI": "assets/faiheader.jpg",
 };
 
+// --- Class Colors ---
+// The color of each class's "Today's Agenda" card (Dark and Light themes). Pick a medium shade so
+// the white date on it is easy to read. A class left out of this list uses a slate blue.
+const classColors = {
+    "Pi's-and-Python": "#3d7a50",                 // green
+    "Data-Structures-and-Algorithms": "#3e5f9a",  // blue
+    "Software-Engineering": "#6a4a9c",            // purple
+    "Foundations-of-AI": "#9b3b3b",               // red
+};
+
 // --- Unit Names & Visibility ---
 // Each file below is tagged with a single unit number (e.g. `unit: 0`).
 // Give a unit a friendly name here so it shows as "Unit 0: Linux and
@@ -59,10 +69,15 @@ const unitInfo = {
     }
 };
 
+// --- Files in Each Class ---
+// One line per file: { file, type, unit }. `file` is the markdown file's name without .md,
+// and the site shows it with dashes turned into spaces. To show a different name, add
+// `displayName`, for example:
+//     { file: "Intentions-and-Goal-setting", displayName: "Intentions and Goal-setting", type: "wfr", unit: 0 },
+// Comment out a line to hide that file.
 const curriculum = {
             "Pi's-and-Python": [
-                { file: "Pi's-and-Python-Syllabus", type: "document", unit: 0 },
-                { file: "Intentions-and-Goal-setting", type: "wfr", unit: 0 },
+                { file: "Intentions-and-Goal-setting", displayName: "Intentions and Goal-setting", type: "wfr", unit: 0 },
                 { file: "Terminal-Commands-Notes", type: "notes", unit: 0 },
                 // { file: "Diagnostic-Pretest", type: "assignment", unit: 0 },
                 { file: "Linux-Exercises", type: "exercise", unit: 0 },
@@ -114,7 +129,6 @@ const curriculum = {
             ],
             "Data-Structures-and-Algorithms": [
                 
-                { file: "Data-Structures-and-Algorithms-Syllabus", type: "document", unit: 0 },
                 // { file: "Welcome-to-Java-Notes", type: "notes", unit: 0 },
                 { file: "Getting-Started-in-Java-Notes", type: "notes", unit: 0 },
                 { file: "Objects-in-Java-Notes", type: "notes", unit: 0 },
@@ -172,9 +186,8 @@ const curriculum = {
                 // { file: "Workflow-Repository-Hygiene-Check", type: "assignment", unit: 0 },
                 // { file: "Demo-Day-Presentation", type: "assignment", unit: 0 },
 
-                { file: "Software-Engineering-Syllabus", type: "document", unit: 0 },
                 // Unit 0: CI/CD and Version Control
-                { file: "Intentions-and-Goal-setting", type: "wfr", unit: 0},
+                { file: "Intentions-and-Goal-setting", displayName: "Intentions and Goal-setting", type: "wfr", unit: 0},
                 { file: "Blockbuster-Lab", type: "assignment", unit: 0 },
                 { file: "Style-Guides-and-Great-READMEs", type: "assignment", unit: 0 },
                 { file: "Advanced-Git-Lab", type: "assignment", unit: 0 },
@@ -234,7 +247,6 @@ const curriculum = {
                 // { file: "Demo-Day-Presentation", type: "assignment", unit: 4 }
             ],
             "Foundations-of-AI": [
-                { file: "Foundations-of-AI-Syllabus", type: "notes", unit: 0 },
                 
                 { file: "Unit-0-Math-Practice", type: "exercise", unit: 0 },
                 { file: "pandas-Notes", type: "notes", unit: 0 },
