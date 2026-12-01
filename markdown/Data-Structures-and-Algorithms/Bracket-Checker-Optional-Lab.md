@@ -1,4 +1,4 @@
-# Bracket Checker Lab
+# Bracket Checker Optional Lab
 
 ## Objective
 

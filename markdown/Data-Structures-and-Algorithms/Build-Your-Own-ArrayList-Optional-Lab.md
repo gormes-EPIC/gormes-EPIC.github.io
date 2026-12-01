@@ -1,4 +1,4 @@
-# Build Your Own ArrayList Lab
+# Build Your Own ArrayList Optional Lab
 
 ## Objective
 

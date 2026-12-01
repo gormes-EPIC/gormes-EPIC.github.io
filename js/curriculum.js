@@ -152,14 +152,14 @@ const curriculum = {
                 { file: "Stack-and-Queue-Exercises", type: "exercise", unit: 2 },
                 { file: "Stack-and-Queue-Lab", type: "assignment", unit: 2 },
                 { file: "Reverse-Polish-Notation-Lab", type: "assignment", unit: 2 },
-                { file: "Bracket-Checker-Lab", type: "optional", unit: 2 },
-                { file: "Theme-Park-Line-Simulator-Lab", type: "optional", unit: 2 },
+                { file: "Bracket-Checker-Optional-Lab", type: "optional", unit: 2 },
+                { file: "Theme-Park-Line-Simulator-Optional-Lab", type: "optional", unit: 2 },
 
                 { file: "ArrayList,-LinkedList,-and-List-Interface-Notes", type: "notes", unit: 3 },
                 { file: "List-Exercises", type: "exercise", unit: 3 },
                 { file: "ArrayList-Lab", type: "assignment", unit: 3 },
                 { file: "Doubly-Linked-List-Lab", type: "assignment", unit: 3 },
-                { file: "Build-Your-Own-ArrayList-Lab", type: "optional", unit: 3 },
+                { file: "Build-Your-Own-ArrayList-Optional-Lab", type: "optional", unit: 3 },
 
                 { file: "Tree-Notes", type: "notes", unit: 4 },
                 { file: "BST-and-AVL-Tree-Exercises", type: "exercise", unit: 4 },

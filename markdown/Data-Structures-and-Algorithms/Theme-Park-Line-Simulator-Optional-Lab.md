@@ -1,4 +1,4 @@
-# Theme Park Line Simulator Lab
+# Theme Park Line Simulator Optional Lab
 
 ## Objective
 

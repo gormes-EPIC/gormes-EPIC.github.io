@@ -1404,6 +1404,76 @@
             ].join('\n');
         }
 
+        // --- Exercise templates ---
+        // Exercises in these classes get a "Download Template" button (in place of Quiz Mode). It saves a
+        // markdown file with the questions and no answers, for students to fill in, like in Obsidian.
+        const TEMPLATE_CLASSES = ['Data-Structures-and-Algorithms'];
+
+        // A shuffled copy of a list. Seeded by the text, so the template is the same every download.
+        function seededShuffle(list, seedText) {
+            let seed = [...seedText].reduce((total, ch) => (total * 31 + ch.charCodeAt(0)) >>> 0, 7);
+            const random = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296);
+            const copy = [...list];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        // A little inline HTML (like <code>) back to markdown, for drag-sort items.
+        function inlineHtmlToMarkdown(html) {
+            return html
+                .replace(/<code>(.*?)<\/code>/g, '`$1`')
+                .replace(/<\/?(strong|b)>/g, '**')
+                .replace(/<\/?(em|i)>/g, '*')
+                .replace(/<[^>]+>/g, '')
+                .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&amp;/g, '&');
+        }
+
+        function buildExerciseTemplate(markdownText) {
+            const siteBase = location.origin + location.pathname; // Full addresses, so links work outside the site
+            let text = markdownText.replace(/\r\n/g, '\n');
+
+            text = text.replace(/<quiz-mode>\s*<\/quiz-mode>\s*/g, '');
+            text = text.replace(/<quiz-answer[^>]*>[\s\S]*?<\/quiz-answer>\s*/g, '');
+
+            // Answer dropdowns become a place to write the answer. Other dropdowns (like reference code) stay.
+            text = text.replace(/<details>\s*<summary>([\s\S]*?)<\/summary>[\s\S]*?<\/details>/g, (block, summary) =>
+                /answer/i.test(summary) ? '**Your answer:**\n\n\n' : block);
+
+            // Drag-and-drop sorting becomes a shuffled list with the groups to sort into.
+            text = text.replace(/<drag-sort\s+buckets="([^"]*)">([\s\S]*?)<\/drag-sort>/g, (block, buckets, inner) => {
+                const items = [...inner.matchAll(/<drag-item[^>]*>([\s\S]*?)<\/drag-item>/g)].map(match => inlineHtmlToMarkdown(match[1].trim()));
+                const groups = buckets.split(',').map(name => name.trim()).filter(Boolean);
+                return `Sort each item into one of these groups: **${groups.join('**, **')}**\n\n`
+                    + seededShuffle(items, inner).map(item => `- ${item} →`).join('\n') + '\n';
+            });
+
+            // "Put the lines in order" becomes a shuffled, unindented code block to rearrange.
+            text = text.replace(/<drag-order>\s*(```[^\n]*)\n([\s\S]*?)\n```\s*<\/drag-order>/g, (block, fence, code) => {
+                const lines = code.split('\n').map(line => line.trim()).filter(Boolean);
+                return `Put these lines in order (and fix the indents):\n\n${fence}\n${seededShuffle(lines, code).join('\n')}\n\`\`\`\n`;
+            });
+
+            // Site links (#Class/File) and images (/assets/...) get full addresses.
+            text = text.replace(/\]\(#/g, `](${siteBase}#`);
+            text = text.replace(/(src=["']|\]\()\/?(assets\/)/g, `$1${location.origin}/$2`);
+
+            return text.replace(/\n{4,}/g, '\n\n\n').trim() + '\n';
+        }
+
+        function downloadExerciseTemplate(fileName, markdownText) {
+            const blob = new Blob([buildExerciseTemplate(markdownText)], { type: 'text/markdown' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = `${fileName}.md`;
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+            setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+        }
+
         // --- Standards badges (codes from curriculum.js, descriptions from standards.js) ---
         // A row of small badges, one per standard; hovering one shows its full description.
         function standardsBadgesHTML(codes) {
@@ -3385,8 +3455,12 @@
                 const isTutorial = className === TUTORIALS_FOLDER;
 
                 const hasChecklist = typeof checklistText === 'string';
-                // Exercise files with <quiz-mode></quiz-mode> get a Quiz Mode button (see setUpQuiz()).
-                const hasQuiz = markdownText.includes('<quiz-mode>');
+                // Exercises in TEMPLATE_CLASSES get a Download Template button instead of Quiz Mode
+                // (see downloadExerciseTemplate()).
+                const exerciseListing = (curriculum[className] || []).find(item => item.file === assignmentName);
+                const offersTemplate = TEMPLATE_CLASSES.includes(className) && exerciseListing?.type === 'exercise';
+                // Other exercise files with <quiz-mode></quiz-mode> get a Quiz Mode button (see setUpQuiz()).
+                const hasQuiz = !offersTemplate && markdownText.includes('<quiz-mode>');
                 // Open in the visitor's default view (Style menu). No checklist? Always the full lab.
                 const startInChecklist = hasChecklist && getDefaultLabView() === 'checklist';
 
@@ -3410,7 +3484,7 @@
                 // (Checklist, Quiz, Export) float just under the banner on the right, over the page.
                 const image = typeof classImages !== 'undefined' ? classImages[className] : null;
                 const bannerStyle = image ? ` style="background-image: url(&quot;${image}&quot;)"` : '';
-                const hasActions = hasChecklist || hasQuiz || isCourseDoc || isTutorial;
+                const hasActions = hasChecklist || hasQuiz || offersTemplate || isCourseDoc || isTutorial;
 
                 appDiv.innerHTML = `
                     <header class="class-banner file-banner${image ? ' has-image' : ''}"${bannerStyle}>
@@ -3428,6 +3502,7 @@
                         <div class="file-actions-buttons">
                             ${hasChecklist ? `<button type="button" id="checklist-toggle-btn" class="btn" aria-pressed="${startInChecklist}"></button>` : ''}
                             ${hasQuiz ? '<button type="button" id="quiz-toggle-btn" class="btn" aria-pressed="false">Quiz Mode</button>' : ''}
+                            ${offersTemplate ? '<button type="button" id="template-btn" class="btn" title="A markdown file with the questions (no answers) to fill in, like in Obsidian">Download Template</button>' : ''}
                             ${isCourseDoc || isTutorial ? '<button type="button" id="export-pdf-btn" class="btn">Export to PDF</button>' : ''}
                         </div>
                     </div>` : ''}
@@ -3470,6 +3545,9 @@
                 await enhanceMarkdown(assignmentName.split('/').pop().replace(/-/g, ' '));
 
                 if (hasQuiz) setUpQuiz();
+                if (offersTemplate) {
+                    document.getElementById('template-btn').addEventListener('click', () => downloadExerciseTemplate(assignmentName, markdownText));
+                }
 
                 if (hasChecklist) {
                     setUpChecklist(className, assignmentName);
