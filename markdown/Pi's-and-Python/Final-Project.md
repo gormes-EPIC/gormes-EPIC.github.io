@@ -84,7 +84,7 @@ As part of finals week at EPIC, be prepared to give a **2 minute** presentation 
 ## Tips, Tricks, and Resources
 - The [gpiozero](https://gpiozero.readthedocs.io/en/stable/) library is a good place to start if you are stuck. Its 'Basic Recipes' and 'Advanced Recipes' pages have sample projects to look through.
 - Look back at your earlier labs, like [Light the LED](#Pi's-and-Python/Light-the-LED-Lab), [Digital Slot Machine](#Pi's-and-Python/Digital-Slot-Machine-Lab), and [Temperature in Color](#Pi's-and-Python/Temperature-in-Color-Lab), for wiring and code you can build on.
-- See [Style Guides and Great READMEs](#Software-Engineering/Style-Guides-and-Great-READMEs) for examples of strong documentation.
+
 
 ## Reflection Questions
 1. Who is the audience for your product and what problem does it solve?
