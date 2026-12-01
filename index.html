@@ -406,7 +406,7 @@
         if (localStorage.getItem('theme') === 'goth') localStorage.setItem('theme', 'hacker');
         // Themes offered in Settings for now. The others are hidden; a visitor who had one saved
         // sees Dark, and their choice is kept so it comes back if that theme is shown again.
-        const VISIBLE_THEMES = ['dark', 'starwars', 'snowy'];
+        const VISIBLE_THEMES = ['dark', 'starwars', 'snowy', 'pink'];
         themeOptions.forEach(option => { option.hidden = !VISIBLE_THEMES.includes(option.dataset.theme); });
         const savedTheme = localStorage.getItem('theme') || 'dark';
         applyTheme(VISIBLE_THEMES.includes(savedTheme) ? savedTheme : 'dark');
@@ -1693,7 +1693,7 @@
             if (!title) return;
             title.style.fontSize = ''; // Start from the size in style.css
             const docsEl = title.parentElement.querySelector('.banner-docs');
-            if (docsEl) docsEl.style.left = '';
+            if (docsEl) { docsEl.style.left = ''; docsEl.style.bottom = ''; }
             if (window.matchMedia('(max-width: 700px)').matches) return;
 
             // The home page banner has no search box, so the title can use the whole width.
@@ -1713,7 +1713,20 @@
                 size -= 2;
                 title.style.fontSize = `${size}px`;
             }
-            if (docs) docs.style.left = `${title.offsetLeft + title.scrollWidth + 16}px`;
+            if (docs) {
+                docs.style.left = `${title.offsetLeft + title.scrollWidth + 16}px`;
+                // Sit the icons on the title's baseline (the bottom of most letters, not the tails of
+                // letters like y). A zero-size marker at the end of the title sits right on that line.
+                let marker = title.querySelector('.baseline-marker');
+                if (!marker) {
+                    marker = document.createElement('span');
+                    marker.className = 'baseline-marker';
+                    marker.setAttribute('aria-hidden', 'true');
+                    title.append(marker);
+                }
+                const baseline = marker.getBoundingClientRect().bottom;
+                docs.style.bottom = `${Math.max(4, bannerBox.bottom - baseline)}px`;
+            }
         }
         window.addEventListener('resize', fitBannerTitle);
         // Opening or closing the outline slides the page over (a padding animation), so fit the title

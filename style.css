@@ -3067,3 +3067,28 @@ body.snowy-mode h1,
 body.snowy-mode h2,
 body.snowy-mode h3 { color: #2c4a6e; }
 body.snowy-mode .class-banner-title { color: #ffffff; }
+
+/* --- Pink with the redesign: pink banners instead of photos, with white titles in the Youth Shandey
+   script in normal case (all capitals are hard to read in a script font) --- */
+body.pink-mode .class-banner {
+    background-image: linear-gradient(115deg, #b0176a 0%, #e0218a 50%, #f472b6 100%) !important; /* The photo is set inline */
+}
+body.pink-mode .class-banner::before { display: none; }
+body.pink-mode .class-banner-title {
+    color: #ffffff;
+    text-transform: none;
+    bottom: 0.12em; /* Lifted so the script's tails (y, p, g) aren't cut off at the bottom edge */
+    text-shadow: 0 2px 10px rgba(90, 0, 45, 0.35);
+}
+/* Pink: today's agenda is a bright hot pink so it stands out from the mauve unit panels */
+body.pink-mode .unit-section .agenda-header.unit-panel,
+body.pink-mode .unit-section .agenda-header.unit-panel:hover {
+    background: #ec2f8f;
+    color: #ffffff;
+}
+body.pink-mode .agenda-box .unit-box {
+    background: #fff0f7;
+    border-color: #ec2f8f;
+}
+/* Zero-size marker on the title's baseline, used to line up the course document icons with it */
+.baseline-marker { display: inline-block; width: 0; height: 0; vertical-align: baseline; }
