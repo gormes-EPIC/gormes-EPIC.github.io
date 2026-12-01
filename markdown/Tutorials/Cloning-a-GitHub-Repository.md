@@ -38,7 +38,7 @@ It should say `On branch main`.
 
 ## If Git Asks for a Password
 
-GitHub doesn't accept your account password in the terminal. Use a **personal access token** instead. Make one on GitHub under **Settings → Developer settings → Personal access tokens**, then paste it when Git asks for your password.
+GitHub doesn't accept your account password in the terminal. Log in once with a personal access token: see [Logging In to GitHub from the Terminal](#Tutorials/Logging-In-to-GitHub-from-the-Terminal).
 
 ## Next Step
 

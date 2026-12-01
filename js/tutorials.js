@@ -14,6 +14,7 @@
 const tutorials = [
     { file: "Setting-Up-a-Python-Virtual-Environment", title: "Setting Up a Python Virtual Environment", description: "Give each project its own set of Python packages with venv", tags: ["Python", "venv", "pip"] },
     { file: "Installing-Python-Packages-with-pip", title: "Installing Python Packages with pip", description: "Install, update, and remove packages, and save them in requirements.txt", tags: ["Python", "pip"] },
+    { file: "Logging-In-to-GitHub-from-the-Terminal", title: "Logging In to GitHub from the Terminal", description: "Log in with gh auth login and a personal access token so you can push", tags: ["Git", "GitHub", "token", "login"] },
     { file: "Cloning-a-GitHub-Repository", title: "Cloning a GitHub Repository", description: "Make a copy of a GitHub repository on your computer", tags: ["Git", "GitHub"] },
     { file: "Saving-Your-Work-with-Git", title: "Saving Your Work with Git", description: "Add, commit, and push your changes to GitHub", tags: ["Git", "GitHub"] },
     { file: "Git-Branches-and-Merging", title: "Git Branches and Merging", description: "Work on a feature in its own branch, then merge it and fix conflicts", tags: ["Git"] },
