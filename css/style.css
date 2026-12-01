@@ -150,7 +150,7 @@ body.pink-mode .markdown-body pre {
 /* Barbie-style display font for titles and headings in Pink mode */
 @font-face {
     font-family: "Youth Shandey";
-    src: url("assets/font/Youth%20Shandey.ttf") format("truetype");
+    src: url("../assets/font/Youth%20Shandey.ttf") format("truetype");
     font-display: swap;
 }
 body.pink-mode h1,
@@ -363,7 +363,7 @@ body.oldschool-mode .checklist-body li.task-item input[type="checkbox"] { accent
    Body text stays in Liberation Sans so it's easy to read. */
 @font-face {
     font-family: "Star Jedi";
-    src: url("assets/font/Starjedi.ttf") format("truetype");
+    src: url("../assets/font/Starjedi.ttf") format("truetype");
     font-display: swap;
 }
 body.starwars-mode {
@@ -573,28 +573,28 @@ body.hacker-mode button {
    Themes and elements that set their own font, like Hacker, Old School, Pink titles, and code, still use theirs. */
 @font-face {
     font-family: "Liberation Sans";
-    src: url("assets/font/liberation-sans/LiberationSans-Regular.ttf") format("truetype");
+    src: url("../assets/font/liberation-sans/LiberationSans-Regular.ttf") format("truetype");
     font-weight: 400;
     font-style: normal;
     font-display: swap;
 }
 @font-face {
     font-family: "Liberation Sans";
-    src: url("assets/font/liberation-sans/LiberationSans-Italic.ttf") format("truetype");
+    src: url("../assets/font/liberation-sans/LiberationSans-Italic.ttf") format("truetype");
     font-weight: 400;
     font-style: italic;
     font-display: swap;
 }
 @font-face {
     font-family: "Liberation Sans";
-    src: url("assets/font/liberation-sans/LiberationSans-Bold.ttf") format("truetype");
+    src: url("../assets/font/liberation-sans/LiberationSans-Bold.ttf") format("truetype");
     font-weight: 700;
     font-style: normal;
     font-display: swap;
 }
 @font-face {
     font-family: "Liberation Sans";
-    src: url("assets/font/liberation-sans/LiberationSans-BoldItalic.ttf") format("truetype");
+    src: url("../assets/font/liberation-sans/LiberationSans-BoldItalic.ttf") format("truetype");
     font-weight: 700;
     font-style: italic;
     font-display: swap;
@@ -1982,7 +1982,7 @@ body.pet-dragging { user-select: none; -webkit-user-select: none; }
 /* Uni Sans Heavy (assets/font): the banner title and the unit numbers. Its letters are all capitals. */
 @font-face {
     font-family: "Uni Sans";
-    src: url("assets/font/Uni Sans Heavy.otf") format("opentype");
+    src: url("../assets/font/Uni Sans Heavy.otf") format("opentype");
     font-weight: 900;
     font-style: normal;
     font-display: swap;
@@ -3159,3 +3159,51 @@ body.oldschool-mode .banner-due { color: #000000; font-family: "Times New Roman"
 /* The scratchpad slides out above four corner buttons now */
 #scratchpad-panel { bottom: 250px; }
 #corner-tools.collapsed #scratchpad-panel { bottom: 3.5rem; }
+
+/* --- What's New: a small box in the top right corner (whatsnew.js), styled like the corner buttons.
+   It sits at the top of the page and scrolls away with the banner. --- */
+#whats-new {
+    position: absolute;
+    top: 10px;
+    right: 18px;
+    z-index: 300;
+    max-width: min(24rem, calc(100vw - 2rem));
+    padding: 6px 30px 7px 12px;
+    box-sizing: border-box;
+    border: 1px solid #ffffff;
+    border-radius: 14px;
+    corner-shape: squircle;
+    background: rgba(0, 0, 0, 0.6);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    color: #ffffff;
+    font-size: 11px;
+    line-height: 1.25;
+}
+.whats-new-title { font-weight: 700; margin-bottom: 1px; }
+#whats-new ul { margin: 0; padding-left: 1.2rem; }
+.whats-new-close {
+    position: absolute;
+    top: 0.3rem;
+    right: 0.45rem;
+    width: 1.6rem;
+    height: 1.6rem;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: none;
+    color: #ffffff;
+    font-size: 1.1rem;
+    line-height: 1;
+    cursor: pointer;
+}
+.whats-new-close:hover,
+.whats-new-close:focus-visible { background: rgba(255, 255, 255, 0.15); outline: none; }
+/* Phones: the top right holds the course document icons, so it sits near the bottom of the screen */
+@media (max-width: 700px) {
+    #whats-new { position: fixed; top: auto; bottom: 4.5rem; left: 1rem; right: 1rem; max-width: none; }
+}
+@media print {
+    #whats-new { display: none !important; }
+}

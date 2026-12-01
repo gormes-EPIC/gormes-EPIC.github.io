@@ -13,7 +13,7 @@
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
@@ -136,13 +136,14 @@
 
     <div id="app"></div>
 
-    <script src="curriculum.js"></script>
-    <script src="duedates.js"></script>
-    <script src="standards.js"></script>
-    <script src="warmups.js"></script>
-    <script src="agendas.js"></script>
-    <script src="resources.js"></script>
-    <script src="tutorials.js"></script>
+    <script src="js/curriculum.js"></script>
+    <script src="js/duedates.js"></script>
+    <script src="js/standards.js"></script>
+    <script src="js/warmups.js"></script>
+    <script src="js/agendas.js"></script>
+    <script src="js/resources.js"></script>
+    <script src="js/tutorials.js"></script>
+    <script src="js/whatsnew.js"></script>
     <script src="assets/hex-error/hex-error.js"></script>
 
     <script>
@@ -515,6 +516,54 @@
                 styleMenuBtn.focus();
             }
         });
+
+        // --- WHAT'S NEW (top right of every page; the list comes from whatsnew.js) ---
+        // Shows until the visitor clicks its x. Closing it saves whatsNew.version as 'whatsNewSeen', so a
+        // new version in whatsnew.js shows the box again.
+        (() => {
+            if (typeof whatsNew === 'undefined' || !whatsNew.items?.length) return;
+            if (localStorage.getItem('whatsNewSeen') === whatsNew.version) return;
+            const box = document.createElement('aside');
+            box.id = 'whats-new';
+            box.setAttribute('aria-labelledby', 'whats-new-title');
+            const title = document.createElement('div');
+            title.id = 'whats-new-title';
+            title.className = 'whats-new-title';
+            title.textContent = "What's New";
+            const list = document.createElement('ul');
+            whatsNew.items.forEach(text => {
+                const item = document.createElement('li');
+                item.textContent = text;
+                list.appendChild(item);
+            });
+            const close = document.createElement('button');
+            close.type = 'button';
+            close.className = 'whats-new-close';
+            close.setAttribute('aria-label', "Close What's New");
+            close.title = 'Close';
+            close.textContent = '×';
+            close.addEventListener('click', () => {
+                localStorage.setItem('whatsNewSeen', whatsNew.version);
+                box.remove();
+            });
+            box.append(close, title, list);
+            body.appendChild(box);
+
+            // If the box would cover the class page's Search button, move it just below the banner instead.
+            function placeWhatsNew() {
+                if (!box.isConnected) return;
+                box.style.top = '';
+                const search = document.querySelector('.class-banner-search');
+                const banner = document.querySelector('.class-banner');
+                if (!search || !banner || window.matchMedia('(max-width: 700px)').matches) return;
+                if (box.getBoundingClientRect().bottom + 8 > search.getBoundingClientRect().top) {
+                    box.style.top = `${banner.getBoundingClientRect().bottom + window.scrollY + 12}px`;
+                }
+            }
+            window.addEventListener('hashchange', () => setTimeout(placeWhatsNew, 50));
+            window.addEventListener('resize', placeWhatsNew);
+            setTimeout(placeWhatsNew, 50);
+        })();
 
         // --- TUTORIALS BUTTON (bottom right of every page; the list comes from tutorials.js) ---
         // A pop-up listing the tutorials in markdown/Tutorials/, with a search box that matches each
