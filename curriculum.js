@@ -75,7 +75,7 @@ const unitInfo = {
 // `displayName`, for example:
 //     { file: "Intentions-and-Goal-setting", displayName: "Intentions and Goal-setting", type: "wfr", unit: 0 },
 // Optionally tag a file with the Colorado CS standards it covers (codes and descriptions are in
-// standards.js). Labs show them as badges at the end of the page:
+// standards.js). They show as badges at the end of the page:
 //     { file: "Recursion-Lab", type: "assignment", unit: 5, standards: ["CS.HS.1.2", "CS.HS.3.2"] },
 // Comment out a line to hide that file.
 const curriculum = {
@@ -191,43 +191,43 @@ const curriculum = {
 
                 // Unit 0: CI/CD and Version Control
                 { file: "Intentions-and-Goal-setting", displayName: "Intentions and Goal-setting", type: "wfr", unit: 0},
-                { file: "Blockbuster-Lab", type: "assignment", unit: 0 },
-                { file: "Style-Guides-and-Great-READMEs", type: "assignment", unit: 0 },
-                { file: "Advanced-Git-Lab", type: "assignment", unit: 0 },
-                { file: "Cowsay-ENV-Lab", type: "assignment", unit: 0 },
-                { file: "Currency-Translator-Lab", type: "assignment", unit: 0 },
+                { file: "Blockbuster-Lab", type: "assignment", unit: 0, standards: ["CS.HS.1.5", "CS.HS.3.2", "CS.HS.3.3"] },
+                { file: "Style-Guides-and-Great-READMEs", type: "assignment", unit: 0, standards: ["CS.HS.3.2", "CS.HS.3.4"] },
+                { file: "Advanced-Git-Lab", type: "assignment", unit: 0, standards: ["CS.HS.3.3"] },
+                { file: "Cowsay-ENV-Lab", type: "assignment", unit: 0, standards: ["CS.HS.2.3", "CS.HS.3.3"] },
+                { file: "Currency-Translator-Lab", type: "assignment", unit: 0, standards: ["CS.HS.1.3", "CS.HS.3.2", "CS.HS.3.3"] },
 
                 // Unit 1: Databases with SQLite
-                { file: "No-Silver-Bullets-Discussion", type: "assignment", unit: 1 },
-                { file: "Setting-Up-a-Database-Lab", type: "assignment", unit: 1 },
-                { file: "Manipulating-a-Database-Lab", type: "assignment", unit: 1 },
-                { file: "Database-Design", type: "assignment", unit: 1 },
-                { file: "SQLite-with-Python-Lab", type: "assignment", unit: 1 },
-                { file: "Database-Implementation-Lab", type: "assignment", unit: 1 },
+                { file: "No-Silver-Bullets-Discussion", type: "assignment", unit: 1, standards: ["CS.HS.3.1", "CS.HS.5.3"] },
+                { file: "Setting-Up-a-Database-Lab", type: "assignment", unit: 1, standards: ["CS.HS.1.6", "CS.HS.3.2"] },
+                { file: "Manipulating-a-Database-Lab", type: "assignment", unit: 1, standards: ["CS.HS.1.6", "CS.HS.3.2"] },
+                { file: "Database-Design", type: "assignment", unit: 1, standards: ["CS.HS.1.5", "CS.HS.1.6", "CS.HS.3.1"] },
+                { file: "SQLite-with-Python-Lab", type: "assignment", unit: 1, standards: ["CS.HS.1.1", "CS.HS.1.6", "CS.HS.3.2"] },
+                { file: "Database-Implementation-Lab", type: "assignment", unit: 1, standards: ["CS.HS.1.6", "CS.HS.2.4", "CS.HS.3.1"] },
                 { file: "Response-to-Guest-Speaker", type:"wfr", unit: 1},
-                { file: "Section-230", type:"wfr", unit: 1},
+                { file: "Section-230", type:"wfr", unit: 1, standards: ["CS.HS.3.5"] },
                 
 
                 // Unit 2: How Computers Talk and APIs
                 // { file: "Sockets-Notes", type: "notes", unit: 2 },
                 // { file: "Sockets-Activity", type: "assignment", unit: 2 },
                 { file: "HTTP-and-HTTPS-Notes", type: "notes", unit: 2},
-                { file: "Requests-and-Using-APIs-Lab", type: "assignment", unit: 2 },
+                { file: "Requests-and-Using-APIs-Lab", type: "assignment", unit: 2, standards: ["CS.HS.2.1", "CS.HS.2.7", "CS.HS.3.3"] },
                 { file: "Flask-Notes", type:"notes", unit: 2},
-                { file: "Creating-an-API-Lab", type: "assignment", unit: 2},
-                { file: "Error-Messages-and-Logging-Lab", type: "optional", unit: 2},
+                { file: "Creating-an-API-Lab", type: "assignment", unit: 2, standards: ["CS.HS.2.1", "CS.HS.3.2", "CS.HS.3.4"] },
+                { file: "Error-Messages-and-Logging-Lab", type: "optional", unit: 2, standards: ["CS.HS.1.3", "CS.HS.2.7"] },
                 // { file: "Design-Review-Discussion", type: "assignment", unit: 2 },
                 { file: "Creating-a-Resume", type: "wfr", unit: 2},
-                { file: "Front-End-Wireframe-Lab", type: "assignment", unit: 2},
+                { file: "Front-End-Wireframe-Lab", type: "assignment", unit: 2, standards: ["CS.HS.3.1", "CS.HS.3.4"] },
                 // { file: "Who-Owns-the-Internet?", type: "wfr", unit: 2},
                 // { file: "Required-Skills-Writeup", type: "wfr", unit: 2},
 
 
                 // Unit 3: Adversarial Simon
                 { file: "Job-Application", type: "wfr", unit: 3 },
-                { file: "Team-Charter", type: "wfr", unit: 3 },
-                { file: "API-Contract", type: "assignment", unit: 3 },
-                { file: "Data-Design-Diagram", type: "assignment", unit: 3 },
+                { file: "Team-Charter", type: "wfr", unit: 3, standards: ["CS.HS.3.3"] },
+                { file: "API-Contract", type: "assignment", unit: 3, standards: ["CS.HS.3.1", "CS.HS.3.3"] },
+                { file: "Data-Design-Diagram", type: "assignment", unit: 3, standards: ["CS.HS.1.2", "CS.HS.3.1"] },
                 // { file: "Community-Agreements", type: "wfr", unit: 3 },
                 // { file: "API-Design", type: "assignment", unit: 3 },
                 // { file: "Diagram", type: "assignment", unit: 3 },

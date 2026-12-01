@@ -3066,10 +3066,9 @@
                     ? firstHeading.textContent.trim()
                     : (listedFile ? getDisplayName(listedFile) : assignmentName.split('/').pop().replace(/-/g, ' '));
 
-                // Labs (a "Lab" in the file name) end with badges for the standards they're tagged with in
-                // curriculum.js. Tagging is optional, so a lab with no standards shows nothing.
-                const isLab = /(^|-)Lab(-|$)/.test(assignmentName);
-                if (isLab && listedFile?.standards?.length) htmlContent += standardsBadgesHTML(listedFile.standards);
+                // Pages end with badges for the standards they're tagged with in curriculum.js.
+                // Tagging is optional, so a page with no standards shows nothing.
+                if (listedFile?.standards?.length) htmlContent += standardsBadgesHTML(listedFile.standards);
 
                 // Same banner as the class page: its photo, a back link, and the title. The page's buttons
                 // (Checklist, Quiz, Export) float just under the banner on the right, over the page.

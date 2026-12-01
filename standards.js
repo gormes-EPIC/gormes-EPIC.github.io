@@ -2,7 +2,7 @@
 // From assets/CSStandards2024.pdf. Each code is one Grade Level Expectation (GLE): CS.HS.<standard>.<GLE>.
 // Tag a file with standards in curriculum.js, for example:
 //     { file: "Recursion-Lab", type: "assignment", unit: 5, standards: ["CS.HS.1.2", "CS.HS.3.2"] },
-// Labs show their standards as badges at the end of the page; hovering a badge shows its description.
+// Tagged pages show their standards as badges at the end; hovering a badge shows its description.
 const csStandards = {
     // Standard 1. Computational Thinking
     "CS.HS.1.1": "Computational thinking is used to create algorithmic solutions to real-world problems.",
