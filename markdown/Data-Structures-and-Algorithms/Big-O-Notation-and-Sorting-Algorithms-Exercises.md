@@ -31,17 +31,17 @@ To what familiar algorithm does this correspond?
 
 ```java
 public void someMethod(int[] list){
-	for (int outer = 0; outer < list.length - 1; outer++){
+    for (int outer = 0; outer < list.length - 1; outer++){
         int min = outer;
-	    for (int inner = outer + 1; inner < list.length; inner++){
-	      if (list[inner] < list[min]){
-	        min = inner;
-	      }
-	    }
-	    int temp = list[outer];
-	    list[outer] = list[min];
-	    list[min] = temp;
-	}
+        for (int inner = outer + 1; inner < list.length; inner++){
+          if (list[inner] < list[min]){
+            min = inner;
+          }
+        }
+        int temp = list[outer];
+        list[outer] = list[min];
+        list[min] = temp;
+    }
 }
 ```
 

@@ -2083,6 +2083,18 @@
         // Run after putting rendered markdown on the page (inside a .markdown-body)
         // to turn on diagrams, copy buttons, email buttons, math, and in-page links.
         async function enhanceMarkdown(emailSubject) {
+            // --- Tabs in code blocks become 4 spaces ---
+            // Python won't run code that mixes tabs and spaces, so a tab in starter code breaks students'
+            // programs as soon as they add their own (space-indented) lines. Copying or selecting the code
+            // now always gives spaces.
+            appDiv.querySelectorAll('.markdown-body pre code').forEach(codeEl => {
+                if (!codeEl.textContent.includes('\t')) return;
+                const walker = document.createTreeWalker(codeEl, NodeFilter.SHOW_TEXT);
+                for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+                    if (node.nodeValue.includes('\t')) node.nodeValue = node.nodeValue.replace(/\t/g, '    ');
+                }
+            });
+
             // --- Mermaid Diagram Rendering ---
             // marked.js turns ```mermaid fences into <pre><code class="language-mermaid">.
             // Swap those for plain divs and let Mermaid render them into SVG.

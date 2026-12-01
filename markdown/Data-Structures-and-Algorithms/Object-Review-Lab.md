@@ -112,12 +112,12 @@ Test your `Automobile` class by creating a `TestAutomobile` class as follows:
 public class TestAutomobile {  
     public static void main(String[] args) {  
   
-		// Creates a car with 35mpg and a max capacity of 8 gallons of gas. 
+        // Creates a car with 35mpg and a max capacity of 8 gallons of gas. 
         Automobile myCar = new Automobile("Toyota", "Prius", 35, 8);  
   
-		// Uses myCar to call takeTrip method. Passes argument of 100 miles driven  
-	    myCar.takeTrip(100);  
-	    
+        // Uses myCar to call takeTrip method. Passes argument of 100 miles driven  
+        myCar.takeTrip(100);  
+        
         // Uses myCar to call fillUp method. Passes argument of 2 gallons  
         myCar.fillUp(2);  
   
