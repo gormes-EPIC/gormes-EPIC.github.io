@@ -1,4 +1,4 @@
-# Quick Sort Lab
+# Quick Sort Optional Lab
 
 ## Objective
 

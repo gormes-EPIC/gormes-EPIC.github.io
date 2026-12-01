@@ -1,0 +1,68 @@
+# Radix Sort Optional Lab: Checklist
+
+> **The goal:** read a list of words from a file, sort them alphabetically with radix sort, and write them to a new file, with Javadoc and JUnit tests.
+
+## Step 1: Get Set Up
+
+- [ ] Watch [Radix Sort on the Playground](https://www.youtube.com/watch?v=ibtN8rY7V5k).
+- [ ] Create a new Java project in IntelliJ and share it on GitHub.
+- [ ] Make a test file, like `some_file.txt`, with one word per line. Use the words from the example below.
+
+| `some_file.txt` | `some_file_key.txt` (what your program writes) |
+| --- | --- |
+| enthusiasm<br>milder<br>STENCILED<br>LIBELEES<br>ReFurbISHMENT<br>ComMANDEERs<br>spectroscopy<br>DiSeMbOdyING<br>pAnDErING<br>EXPLORATIONS | ComMANDEERs<br>DiSeMbOdyING<br>enthusiasm<br>EXPLORATIONS<br>LIBELEES<br>milder<br>pAnDErING<br>ReFurbISHMENT<br>spectroscopy<br>STENCILED |
+
+Notice the words are in **alphabetical** order, ignoring capital letters, and each word keeps its original capitals in the output.
+
+## Step 2: Read the File
+
+- [ ] Ask the user for a file name, like `some_file.txt`.
+- [ ] Read every word from the file into a list.
+- [ ] Print the list to check that it read every word.
+
+## Step 3: Radix Sort
+
+- [ ] Write a radix sort that sorts the words alphabetically.
+- [ ] Make sure it ignores capital letters while sorting, but keeps each word's original capitals.
+- [ ] Make sure words of different lengths sort correctly, like `milder` before `mildew`, and `mild` before `milder`.
+- [ ] Print the sorted list and compare it with the example above.
+
+<details>
+<summary>Stuck on getting started?</summary>
+
+- Sort using the lowercase version of each word.
+- Give each letter its own bucket, numbered by its place in the alphabet.
+- Pad shorter words with spaces so every word is the same length.
+
+</details>
+
+## Step 4: Write the Output File
+
+- [ ] Write the sorted words to a new file named after the input file plus `_key`, like `some_file_key.txt`.
+- [ ] Open the new file and compare it with the example.
+- [ ] Commit and push to GitHub.
+
+## Step 5: Javadoc
+
+- [ ] Add Javadoc comments to your main class and its methods.
+- [ ] Generate the Javadoc HTML reference.
+
+## Step 6: JUnit Tests
+
+- [ ] Create a testing directory in your project and mark it as your testing folder in the project settings.
+- [ ] Write several word list files to test with, like a short list, a list with repeated words, and a list of words with very different lengths.
+- [ ] Write JUnit tests that check your sorted output.
+- [ ] Check your code coverage. Keep adding tests until it's at least **85%**.
+- [ ] Commit and push to GitHub.
+
+## Step 7: ✋ Check In
+
+- [ ] Attach your repository, with your program and tests, to Google Classroom.
+- [ ] Show your instructor your working program.
+- [ ] Answer the reflection question, written or in person:
+    - [ ] What is the runtime of radix sort?
+
+## Extensions (Optional)
+
+- [ ] Sort words with punctuation and special characters, using your own mapping from characters to numbers.
+- [ ] For a serious challenge, sort UTF-8 words without case sensitivity, like treating `ß` as `ss` and handling accented letters like `é`.

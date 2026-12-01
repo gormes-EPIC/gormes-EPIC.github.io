@@ -1,4 +1,4 @@
-# Card Game Engine Lab
+# Card Game Engine Optional Lab
 
 ## Objective
 

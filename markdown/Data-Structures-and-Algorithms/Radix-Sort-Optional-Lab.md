@@ -1,4 +1,4 @@
-# Radix Sort Lab
+# Radix Sort Optional Lab
 
 ## Objective
 

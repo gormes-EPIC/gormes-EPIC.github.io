@@ -2095,6 +2095,17 @@
                 }
             });
 
+            // --- Links to other websites open in a new tab ---
+            // Links within this site (like #Class/File) and to sections of the page stay in the same tab.
+            appDiv.querySelectorAll('.markdown-body a[href]').forEach(link => {
+                let url;
+                try { url = new URL(link.getAttribute('href'), location.href); } catch (e) { return; }
+                if ((url.protocol === 'http:' || url.protocol === 'https:') && url.origin !== location.origin) {
+                    link.target = '_blank';
+                    link.rel = 'noopener noreferrer';
+                }
+            });
+
             // --- Mermaid Diagram Rendering ---
             // marked.js turns ```mermaid fences into <pre><code class="language-mermaid">.
             // Swap those for plain divs and let Mermaid render them into SVG.
