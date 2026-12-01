@@ -263,7 +263,8 @@ body.oldschool-mode .type-filter-select {
 
 /* Style menu looks like an old pop-up menu */
 body.oldschool-mode #style-menu-panel,
-body.oldschool-mode #resources-panel {
+body.oldschool-mode #resources-panel,
+body.oldschool-mode #tutorials-panel {
     background: #ffffff;
     border: 1px solid #000000;
     font-family: Arial, Helvetica, sans-serif;
@@ -513,7 +514,7 @@ body.hotdog-mode .card { border: 2px solid #000000; color: #000000; }
 body.hotdog-mode .card:hover { background: #000000; color: #ffff00; }
 body.hotdog-mode #style-menu-panel,
 body.hotdog-mode #scratchpad-panel,
-body.hotdog-mode #resources-panel { border: 2px solid #000000; box-shadow: 4px 4px 0 #000000; }
+body.hotdog-mode #resources-panel, body.hotdog-mode #tutorials-panel { border: 2px solid #000000; box-shadow: 4px 4px 0 #000000; }
 body.hotdog-mode .style-option:hover { background: #000000; color: #ffffff; }
 body.hotdog-mode .sidebar-link.active { color: #000000; border-left-color: #000000; background: #ff0000; }
 
@@ -618,13 +619,13 @@ button, input, select, textarea { font-family: inherit; }
     align-items: flex-end;
 }
 body.settings-open #corner-tools { z-index: 1000; } /* Above the outline and pet */
-#settings-backdrop, #resources-backdrop {
+#settings-backdrop, #resources-backdrop, #tutorials-backdrop {
     position: fixed;
     inset: 0;
     background: rgba(0, 0, 0, 0.5);
 }
-#settings-backdrop[hidden], #resources-backdrop[hidden] { display: none; }
-#style-menu-panel, #resources-panel {
+#settings-backdrop[hidden], #resources-backdrop[hidden], #tutorials-backdrop[hidden] { display: none; }
+#style-menu-panel, #resources-panel, #tutorials-panel {
     position: fixed;
     top: 50%;
     left: 50%;
@@ -641,7 +642,7 @@ body.settings-open #corner-tools { z-index: 1000; } /* Above the outline and pet
     font-size: 0.9rem;
     overflow: hidden;
 }
-#style-menu-panel[hidden], #resources-panel[hidden] { display: none; }
+#style-menu-panel[hidden], #resources-panel[hidden], #tutorials-panel[hidden] { display: none; }
 .settings-header {
     display: flex;
     align-items: center;
@@ -1710,14 +1711,14 @@ body.has-sidebar:not(.sidebar-open) #sidebar-open-btn { display: inline-block; }
     align-items: flex-end;
     gap: 0.5rem;
 }
-#resources-menu, #scratchpad-menu {
+#resources-menu, #scratchpad-menu, #tutorials-menu {
     display: flex;
     flex-direction: column;
     align-items: flex-end;
     gap: 0.5rem;
 }
-#resources-menu[hidden] { display: none; }
-body.resources-open #corner-tools { z-index: 1000; } /* Above the outline, Settings button, and pet */
+#resources-menu[hidden], #tutorials-menu[hidden] { display: none; }
+body.resources-open #corner-tools, body.tutorials-open #corner-tools { z-index: 1000; } /* Above the outline, Settings button, and pet */
 #resources-btn, #scratchpad-btn { box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35); }
 
 /* Scratchpad: a small notes window that slides out from the right edge, above the corner buttons,
@@ -2356,6 +2357,7 @@ body.class-view #app {
 #corner-tools-toggle:hover { border-color: var(--primary); color: var(--primary); }
 #corner-tools.collapsed #style-menu-btn,
 #corner-tools.collapsed #scratchpad-btn,
+#corner-tools.collapsed #tutorials-btn,
 #corner-tools.collapsed #resources-btn { display: none; }
 #style-menu-btn { box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35); }
 /* The scratchpad slides out above the corner buttons, so it sits higher while they show */
@@ -2631,6 +2633,7 @@ html.unit-folding::view-transition-group(*) { animation-timing-function: cubic-b
    dark, blurred backing as the floating Outline button, so they read on any page or photo --- */
 #corner-tools #style-menu-btn,
 #corner-tools #scratchpad-btn,
+#corner-tools #tutorials-btn,
 #corner-tools #resources-btn {
     display: inline-flex;
     align-items: center;
@@ -2650,12 +2653,15 @@ html.unit-folding::view-transition-group(*) { animation-timing-function: cubic-b
 }
 #corner-tools #style-menu-btn:hover,
 #corner-tools #scratchpad-btn:hover,
+#corner-tools #tutorials-btn:hover,
 #corner-tools #resources-btn:hover,
+#corner-tools #tutorials-btn:focus-visible,
 #corner-tools #style-menu-btn:focus-visible,
 #corner-tools #scratchpad-btn:focus-visible,
 #corner-tools #resources-btn:focus-visible { background: rgba(0, 0, 0, 0.8); border-color: #ffffff; }
 #corner-tools.collapsed #style-menu-btn,
 #corner-tools.collapsed #scratchpad-btn,
+#corner-tools.collapsed #tutorials-btn,
 #corner-tools.collapsed #resources-btn { display: none; }
 
 /* Default Dark theme: unit and agenda panels get white text like their icons, on a slightly darker
@@ -3125,3 +3131,31 @@ body.hacker-mode .agenda-box .unit-box {
     .file-banner .banner-due { position: static; font-size: 18px; }
 }
 body.oldschool-mode .banner-due { color: #000000; font-family: "Times New Roman", Times, serif; text-transform: none; }
+
+/* --- Tutorials pop-up (bottom-right Tutorials button; tutorials.js): a search box over the list --- */
+.tutorials-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    padding: 0.9rem 1rem 1rem;
+    gap: 0.75rem;
+}
+.tutorials-search {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.55rem 0.8rem;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 0.95rem;
+}
+.tutorials-search:focus { outline: none; border-color: var(--primary); }
+.tutorials-list { overflow-y: auto; flex: 1; }
+.tutorial-tags { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.3rem; max-width: 45%; }
+.tutorial-tags .badge { font-size: 0.6rem; padding: 0.15rem 0.4rem; }
+.tutorials-empty { margin: 0; opacity: 0.7; }
+/* The scratchpad slides out above four corner buttons now */
+#scratchpad-panel { bottom: 250px; }
+#corner-tools.collapsed #scratchpad-panel { bottom: 3.5rem; }

@@ -97,6 +97,21 @@
             </div>
             <button type="button" id="scratchpad-btn" class="btn" aria-expanded="false" aria-controls="scratchpad-panel">Scratchpad</button>
         </div>
+        <div id="tutorials-menu">
+            <div id="tutorials-backdrop" hidden></div>
+            <div id="tutorials-panel" role="dialog" aria-modal="true" aria-labelledby="tutorials-title" hidden>
+                <div class="settings-header">
+                    <div id="tutorials-title" class="settings-title">Tutorials</div>
+                    <button type="button" id="tutorials-close-btn" class="sidebar-icon-btn" aria-label="Close tutorials" title="Close tutorials">✕</button>
+                </div>
+                <div class="tutorials-body">
+                    <input type="search" id="tutorials-search" class="tutorials-search" placeholder="Search, like Git or Python" aria-label="Search tutorials" autocomplete="off">
+                    <ul class="resources-list tutorials-list"></ul>
+                    <p class="tutorials-empty" hidden>No tutorials match your search.</p>
+                </div>
+            </div>
+            <button type="button" id="tutorials-btn" class="btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="tutorials-panel">Tutorials</button>
+        </div>
         <div id="resources-menu">
             <div id="resources-backdrop" hidden></div>
             <div id="resources-panel" role="dialog" aria-modal="true" aria-labelledby="resources-title" hidden>
@@ -111,7 +126,7 @@
             </div>
             <button type="button" id="resources-btn" class="btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="resources-panel">Resources</button>
         </div>
-        <button type="button" id="corner-tools-toggle" aria-expanded="false" aria-label="Show the Settings, Scratchpad, and Resources buttons" title="Show the Settings, Scratchpad, and Resources buttons">&lt;</button>
+        <button type="button" id="corner-tools-toggle" aria-expanded="false" aria-label="Show the Settings, Scratchpad, Tutorials, and Resources buttons" title="Show the Settings, Scratchpad, Tutorials, and Resources buttons">&lt;</button>
     </div>
     <div id="pet" hidden title="Click me, drag me around, or pet me by moving your mouse back and forth!"><div class="pet-heart"></div><div class="pet-hop"><div class="pet-sprite"></div></div></div>
 
@@ -127,6 +142,7 @@
     <script src="warmups.js"></script>
     <script src="agendas.js"></script>
     <script src="resources.js"></script>
+    <script src="tutorials.js"></script>
     <script src="assets/hex-error/hex-error.js"></script>
 
     <script>
@@ -500,6 +516,84 @@
             }
         });
 
+        // --- TUTORIALS BUTTON (bottom right of every page; the list comes from tutorials.js) ---
+        // A pop-up listing the tutorials in markdown/Tutorials/, with a search box that matches each
+        // one's title, description, and tags. Clicking one opens it as its own page (#Tutorials/<file>).
+        const TUTORIALS_FOLDER = 'Tutorials';
+        const tutorialsBtn = document.getElementById('tutorials-btn');
+        const tutorialsPanel = document.getElementById('tutorials-panel');
+        const tutorialsBackdrop = document.getElementById('tutorials-backdrop');
+        const tutorialsSearch = document.getElementById('tutorials-search');
+        const tutorialsList = tutorialsPanel.querySelector('.tutorials-list');
+        const tutorialsEmpty = tutorialsPanel.querySelector('.tutorials-empty');
+        const tutorialEntries = typeof tutorials === 'undefined' ? [] : tutorials;
+        const tutorialTitle = tutorial => tutorial.title || tutorial.file.replace(/-/g, ' ');
+
+        function renderTutorialsList() {
+            // Every word typed has to show up somewhere in the tutorial's title, description, or tags.
+            const words = tutorialsSearch.value.toLowerCase().split(/\s+/).filter(Boolean);
+            tutorialsList.innerHTML = '';
+            const matches = tutorialEntries.filter(tutorial => {
+                const text = [tutorialTitle(tutorial), tutorial.description || '', ...(tutorial.tags || [])].join(' ').toLowerCase();
+                return words.every(word => text.includes(word));
+            });
+            matches.forEach(tutorial => {
+                const item = document.createElement('li');
+                const text = document.createElement('div');
+                text.className = 'resource-text';
+                const link = document.createElement('a');
+                link.href = `#${TUTORIALS_FOLDER}/${tutorial.file}`;
+                link.textContent = tutorialTitle(tutorial);
+                link.addEventListener('click', () => setTutorialsOpen(false));
+                text.appendChild(link);
+                if (tutorial.description) {
+                    const note = document.createElement('span');
+                    note.className = 'resource-description';
+                    note.textContent = tutorial.description;
+                    text.appendChild(note);
+                }
+                item.appendChild(text);
+                if (tutorial.tags?.length) {
+                    const tags = document.createElement('span');
+                    tags.className = 'tutorial-tags';
+                    tutorial.tags.forEach(name => {
+                        const tag = document.createElement('span');
+                        tag.className = `badge ${resourceTagClass(name)}`;
+                        tag.textContent = name.toUpperCase();
+                        tags.appendChild(tag);
+                    });
+                    item.appendChild(tags);
+                }
+                tutorialsList.appendChild(item);
+            });
+            tutorialsEmpty.hidden = matches.length > 0;
+        }
+
+        function setTutorialsOpen(open) {
+            tutorialsPanel.hidden = !open;
+            tutorialsBackdrop.hidden = !open;
+            body.classList.toggle('tutorials-open', open);
+            tutorialsBtn.setAttribute('aria-expanded', String(open));
+            if (open) {
+                renderTutorialsList();
+                tutorialsSearch.focus();
+            }
+        }
+        if (!tutorialEntries.length) document.getElementById('tutorials-menu').hidden = true;
+        tutorialsSearch.addEventListener('input', renderTutorialsList);
+        tutorialsBtn.addEventListener('click', () => setTutorialsOpen(tutorialsPanel.hidden));
+        tutorialsBackdrop.addEventListener('click', () => setTutorialsOpen(false));
+        document.getElementById('tutorials-close-btn').addEventListener('click', () => {
+            setTutorialsOpen(false);
+            tutorialsBtn.focus();
+        });
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && !tutorialsPanel.hidden) {
+                setTutorialsOpen(false);
+                tutorialsBtn.focus();
+            }
+        });
+
         // --- RESOURCES BUTTON (bottom right of every page; links come from resources.js) ---
         const resourcesBtn = document.getElementById('resources-btn');
         const resourcesPanel = document.getElementById('resources-panel');
@@ -611,7 +705,7 @@
         function setCornerToolsOpen(open) {
             cornerTools.classList.toggle('collapsed', !open);
             cornerToolsToggle.textContent = open ? '>' : '<';
-            const label = open ? 'Hide the Settings, Scratchpad, and Resources buttons' : 'Show the Settings, Scratchpad, and Resources buttons';
+            const label = open ? 'Hide the Settings, Scratchpad, Tutorials, and Resources buttons' : 'Show the Settings, Scratchpad, Tutorials, and Resources buttons';
             cornerToolsToggle.setAttribute('aria-label', label);
             cornerToolsToggle.title = label;
             cornerToolsToggle.setAttribute('aria-expanded', String(open));
@@ -3214,6 +3308,9 @@
                 // Course documents (syllabus, assignment calendar, course outline) get a button that
                 // opens the print dialog, where students can "Save as PDF".
                 const isCourseDoc = COURSE_DOCS.some(doc => assignmentName === `${className}-${doc.suffix}`);
+                // Tutorials (markdown/Tutorials/, listed in tutorials.js) open from the Tutorials button on any
+                // page, so their Back link goes back to wherever you were. They can be saved as a PDF too.
+                const isTutorial = className === TUTORIALS_FOLDER;
 
                 const hasChecklist = typeof checklistText === 'string';
                 // Exercise files with <quiz-mode></quiz-mode> get a Quiz Mode button (see setUpQuiz()).
@@ -3241,13 +3338,15 @@
                 // (Checklist, Quiz, Export) float just under the banner on the right, over the page.
                 const image = typeof classImages !== 'undefined' ? classImages[className] : null;
                 const bannerStyle = image ? ` style="background-image: url(&quot;${image}&quot;)"` : '';
-                const hasActions = hasChecklist || hasQuiz || isCourseDoc;
+                const hasActions = hasChecklist || hasQuiz || isCourseDoc || isTutorial;
 
                 appDiv.innerHTML = `
                     <header class="class-banner file-banner${image ? ' has-image' : ''}"${bannerStyle}>
                         <div class="class-banner-top">
                             <button type="button" class="class-banner-outline" aria-label="Show course outline" title="Show course outline"><svg viewBox="0 0 16 12" width="16" height="12" aria-hidden="true" focusable="false"><path d="M1 1h14M1 6h14M1 11h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-                            <a href="#${className}" class="class-banner-back">Back to ${className.replace(/-/g, ' ')}</a>
+                            ${isTutorial
+                                ? '<a href="#" class="class-banner-back" data-go-back>Back</a>'
+                                : `<a href="#${className}" class="class-banner-back">Back to ${className.replace(/-/g, ' ')}</a>`}
                         </div>
                         <h1 class="class-banner-title">${pageTitle}</h1>
                         ${pageDue ? `<span class="banner-due">Due ${formatLongDueDate(pageDue.due)}</span>` : ''}
@@ -3257,7 +3356,7 @@
                         <div class="file-actions-buttons">
                             ${hasChecklist ? `<button type="button" id="checklist-toggle-btn" class="btn" aria-pressed="${startInChecklist}"></button>` : ''}
                             ${hasQuiz ? '<button type="button" id="quiz-toggle-btn" class="btn" aria-pressed="false">Quiz Mode</button>' : ''}
-                            ${isCourseDoc ? '<button type="button" id="export-pdf-btn" class="btn">Export to PDF</button>' : ''}
+                            ${isCourseDoc || isTutorial ? '<button type="button" id="export-pdf-btn" class="btn">Export to PDF</button>' : ''}
                         </div>
                     </div>` : ''}
 
@@ -3287,6 +3386,13 @@
                 `;
                 if (firstHeading) document.querySelector('#full-view > h1:first-child')?.classList.add('banner-moved-title');
                 document.querySelector('.class-banner-outline').addEventListener('click', () => setSidebarOpen(true));
+                document.querySelector('[data-go-back]')?.addEventListener('click', (event) => {
+                    // Back to the page you opened the tutorial from (or the home page if there isn't one).
+                    if (history.length > 1) {
+                        event.preventDefault();
+                        history.back();
+                    }
+                });
                 fitBannerTitle();
                 document.fonts?.ready.then(fitBannerTitle);
                 await enhanceMarkdown(assignmentName.split('/').pop().replace(/-/g, ' '));
@@ -3316,7 +3422,7 @@
                     toggleBtn.addEventListener('set-view', (event) => showChecklist(event.detail === 'checklist'));
                 }
 
-                if (isCourseDoc) {
+                if (isCourseDoc || isTutorial) {
                     document.getElementById('export-pdf-btn').addEventListener('click', () => {
                         // The browser uses the page title as the default PDF file name.
                         const originalTitle = document.title;
