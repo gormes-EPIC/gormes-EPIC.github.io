@@ -2978,3 +2978,28 @@ body.oldschool-mode .banner-docs a::after { content: attr(aria-label); }
 @media (hover: none) {
     .unit-box .list-item .due-date { opacity: 1; }
 }
+
+/* Standards badges at the end of a lab: small outlined pills with the standard codes */
+.markdown-body .standards-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 2.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+}
+.markdown-body .standards-label {
+    margin-right: 0.3rem;
+    font-size: 0.8rem;
+    opacity: 0.75;
+}
+.markdown-body .standard-badge {
+    padding: 0.15rem 0.55rem;
+    border: 1px solid var(--unit-line);
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    cursor: help;
+}

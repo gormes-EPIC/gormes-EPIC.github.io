@@ -74,53 +74,56 @@ const unitInfo = {
 // and the site shows it with dashes turned into spaces. To show a different name, add
 // `displayName`, for example:
 //     { file: "Intentions-and-Goal-setting", displayName: "Intentions and Goal-setting", type: "wfr", unit: 0 },
+// Optionally tag a file with the Colorado CS standards it covers (codes and descriptions are in
+// standards.js). Labs show them as badges at the end of the page:
+//     { file: "Recursion-Lab", type: "assignment", unit: 5, standards: ["CS.HS.1.2", "CS.HS.3.2"] },
 // Comment out a line to hide that file.
 const curriculum = {
             "Pi's-and-Python": [
                 { file: "Intentions-and-Goal-setting", displayName: "Intentions and Goal-setting", type: "wfr", unit: 0 },
                 { file: "Terminal-Commands-Notes", type: "notes", unit: 0 },
                 // { file: "Diagnostic-Pretest", type: "assignment", unit: 0 },
-                { file: "Linux-Exercises", type: "exercise", unit: 0 },
-                { file: "Over-the-Wire-Lab", type: "assignment", unit: 0 },
-                { file: "Text-Editors-Lab", type: "assignment", unit: 0 },
-                { file: "Meet-Your-Raspberry-Pi-Lab", type: "assignment", unit: 0 },
-                { file: "cron-Optional-Lab", type: "optional", unit: 0 },
+                { file: "Linux-Exercises", type: "exercise", unit: 0, standards: ["CS.HS.2.3"] },
+                { file: "Over-the-Wire-Lab", type: "assignment", unit: 0, standards: ["CS.HS.2.3", "CS.HS.2.7"] },
+                { file: "Text-Editors-Lab", type: "assignment", unit: 0, standards: ["CS.HS.2.3"] },
+                { file: "Meet-Your-Raspberry-Pi-Lab", type: "assignment", unit: 0, standards: ["CS.HS.2.2", "CS.HS.2.3", "CS.HS.3.3"] },
+                { file: "cron-Optional-Lab", type: "optional", unit: 0, standards: ["CS.HS.2.3"] },
 
                 { file: "Variables-and-Functions-Notes", type: "notes", unit: 1 },
-                { file: "Variables-and-Functions-Exercises", type: "exercise", unit: 1 },
-                { file: "Variables-and-Functions-Lab", type: "assignment", unit: 1 },
+                { file: "Variables-and-Functions-Exercises", type: "exercise", unit: 1, standards: ["CS.HS.3.2"] },
+                { file: "Variables-and-Functions-Lab", type: "assignment", unit: 1, standards: ["CS.HS.1.1", "CS.HS.1.4", "CS.HS.3.2"] },
                 // { file: "Working-with-Raspberry-Pis-Notes", type: "notes", unit: 1 },
-                { file: "Light-the-LED-Lab", type: "assignment", unit: 1 },
+                { file: "Light-the-LED-Lab", type: "assignment", unit: 1, standards: ["CS.HS.2.2", "CS.HS.2.4", "CS.HS.3.2"] },
                 { file: "Elevator-Pitch", type: "wfr", unit: 1 },
 
                 { file: "If-Statement-Notes", type: "notes", unit: 2},
-                { file: "If-Statement-Exercises", type: "exercise", unit: 2 },
-                { file: "If-Statement-Lab", type: "assignment", unit: 2 },
-                { file: "Dim-the-LED-Lab", type: "assignment", unit: 2 },
+                { file: "If-Statement-Exercises", type: "exercise", unit: 2, standards: ["CS.HS.1.1", "CS.HS.3.2"] },
+                { file: "If-Statement-Lab", type: "assignment", unit: 2, standards: ["CS.HS.1.1", "CS.HS.1.3", "CS.HS.3.2"] },
+                { file: "Dim-the-LED-Lab", type: "assignment", unit: 2, standards: ["CS.HS.2.4", "CS.HS.3.2"] },
                 { file: "Job-Research-Presentation", type: "wfr", unit: 2 },
                 
                 { file: "Loops-and-Data-Collections-Notes", type: "notes", unit: 3 },
-                { file: "Loops-and-Data-Collections-Exercises", type: "exercise", unit: 3 },
-                { file: "Loops-and-Data-Collections-Lab", type: "assignment", unit: 3 },
+                { file: "Loops-and-Data-Collections-Exercises", type: "exercise", unit: 3, standards: ["CS.HS.1.6", "CS.HS.3.2"] },
+                { file: "Loops-and-Data-Collections-Lab", type: "assignment", unit: 3, standards: ["CS.HS.1.1", "CS.HS.1.6", "CS.HS.3.2"] },
                 { file: "File-Reading-and-Writing-Notes", type: "notes", unit: 3 },
-                { file: "Temperature-in-Color-Lab", type: "assignment", unit: 3 },
-                { file: "Try-Except-and-Regex-Optional-Lab", type: "optional", unit: 3},
+                { file: "Temperature-in-Color-Lab", type: "assignment", unit: 3, standards: ["CS.HS.1.8", "CS.HS.2.4", "CS.HS.3.2"] },
+                { file: "Try-Except-and-Regex-Optional-Lab", type: "optional", unit: 3, standards: ["CS.HS.1.3", "CS.HS.1.7", "CS.HS.3.2"] },
 
                 { file: "Objects-Notes", type: "notes", unit: 4 },
-                { file: "Object-Exericses", type: "exercise", unit: 4 },
-                { file: "Fun-With-Objects-Lab", type: "assignment", unit: 4 },
-                { file: "Digital-Slot-Machine-Lab", type: "assignment", unit: 4 },
+                { file: "Object-Exericses", type: "exercise", unit: 4, standards: ["CS.HS.1.5", "CS.HS.3.2"] },
+                { file: "Fun-With-Objects-Lab", type: "assignment", unit: 4, standards: ["CS.HS.1.5", "CS.HS.1.6", "CS.HS.3.2"] },
+                { file: "Digital-Slot-Machine-Lab", type: "assignment", unit: 4, standards: ["CS.HS.1.1", "CS.HS.2.4", "CS.HS.3.2"] },
                 { file: "Mid-term-WFR-Reflection", type: "wfr", unit: 4 },
                 { file: "STAR-Format-Notes", type: "notes", unit: 4 },
                 { file: "Preparing-for-the-Interview", type: "wfr", unit: 4 },    
                 
                 { file: "Recursion-Notes", type: "notes", unit: 5 },
-                { file: "Recursion-Exercises", type: "exercise", unit: 5},
-                { file: "Recursion-Lab", type: "assignment", unit: 5 },
-                { file: "Binary-Display-Lab", type: "assignment", unit: 5 },
+                { file: "Recursion-Exercises", type: "exercise", unit: 5, standards: ["CS.HS.1.2", "CS.HS.1.4"] },
+                { file: "Recursion-Lab", type: "assignment", unit: 5, standards: ["CS.HS.1.2", "CS.HS.1.4", "CS.HS.3.2"] },
+                { file: "Binary-Display-Lab", type: "assignment", unit: 5, standards: ["CS.HS.1.2", "CS.HS.2.1", "CS.HS.2.4"] },
                 // { file: "Effective-Collaboration-Activity", type: "wfr", unit: 5 },    
                 
-                { file: "Final-Project", type: "assignment", unit: 6 },
+                { file: "Final-Project", type: "assignment", unit: 6, standards: ["CS.HS.2.4", "CS.HS.3.1", "CS.HS.3.3", "CS.HS.3.4"] },
                 { file: "Sensor-Library", type: "document", unit: 6 },
                 { file: "Creating-a-Resume", type: "wfr", unit: 6 },
                 { file: "Update-Your-Portfolio", type: "wfr", unit: 6}

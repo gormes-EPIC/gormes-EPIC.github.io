@@ -122,6 +122,7 @@
 
     <script src="curriculum.js"></script>
     <script src="duedates.js"></script>
+    <script src="standards.js"></script>
     <script src="warmups.js"></script>
     <script src="agendas.js"></script>
     <script src="resources.js"></script>
@@ -1164,6 +1165,19 @@
                 ...rows,
                 ''
             ].join('\n');
+        }
+
+        // --- Standards badges (codes from curriculum.js, descriptions from standards.js) ---
+        // A row of small badges, one per standard; hovering one shows its full description.
+        function standardsBadgesHTML(codes) {
+            const descriptions = typeof csStandards !== 'undefined' ? csStandards : {};
+            const badges = codes.map(code => {
+                const description = descriptions[code] || '';
+                return `<span class="standard-badge"${description ? ` title="${description.replace(/"/g, '&quot;')}"` : ''}>${code}</span>`;
+            }).join('');
+            return `<div class="standards-row" aria-label="Colorado computer science standards">
+                <span class="standards-label">Standards</span>${badges}
+            </div>`;
         }
 
         // --- Helper Function to Render List Items (flat, no unit grouping) ---
@@ -3051,6 +3065,11 @@
                 const pageTitle = firstHeading
                     ? firstHeading.textContent.trim()
                     : (listedFile ? getDisplayName(listedFile) : assignmentName.split('/').pop().replace(/-/g, ' '));
+
+                // Labs (a "Lab" in the file name) end with badges for the standards they're tagged with in
+                // curriculum.js. Tagging is optional, so a lab with no standards shows nothing.
+                const isLab = /(^|-)Lab(-|$)/.test(assignmentName);
+                if (isLab && listedFile?.standards?.length) htmlContent += standardsBadgesHTML(listedFile.standards);
 
                 // Same banner as the class page: its photo, a back link, and the title. The page's buttons
                 // (Checklist, Quiz, Export) float just under the banner on the right, over the page.
