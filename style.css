@@ -3106,3 +3106,22 @@ body.hacker-mode .agenda-box .unit-box {
     background: #0d1a10;
     border-color: #22e55f;
 }
+
+/* A page's due date (duedates.js) right after its title in the banner, on the title's baseline.
+   fitBannerTitle() in index.html places it, like the course document icons on class pages. */
+.banner-due {
+    position: absolute;
+    bottom: 14px;
+    left: 0;
+    font-family: "Uni Sans", "Liberation Sans", Arial, sans-serif;
+    font-weight: 900;
+    font-size: 22px;
+    line-height: 1;
+    text-transform: uppercase;
+    color: #ffffff;
+    white-space: nowrap;
+}
+@media (max-width: 700px) {
+    .file-banner .banner-due { position: static; font-size: 18px; }
+}
+body.oldschool-mode .banner-due { color: #000000; font-family: "Times New Roman", Times, serif; text-transform: none; }

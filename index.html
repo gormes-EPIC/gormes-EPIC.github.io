@@ -1228,6 +1228,14 @@
             });
         }
 
+        // "Friday, August 14th" from "2026-08-14", for the due date in a page's banner.
+        function formatLongDueDate(dateString) {
+            const [year, month, day] = dateString.split('-').map(Number);
+            const date = new Date(year, month - 1, day);
+            const suffix = (day % 100 >= 11 && day % 100 <= 13) ? 'th' : ({ 1: 'st', 2: 'nd', 3: 'rd' }[day % 10] || 'th');
+            return `${date.toLocaleDateString(undefined, { weekday: 'long' })}, ${date.toLocaleDateString(undefined, { month: 'long' })} ${day}${suffix}`;
+        }
+
         // The Assignment Calendar page, built from duedates.js as markdown: every due date in order,
         // with each assignment linking to its page.
         function buildAssignmentCalendarMarkdown(className) {
@@ -1333,7 +1341,35 @@
         // `folding` says which way it's going, so style.css can run it in two steps:
         // folding slides the files out to the right, then stretches the panel into the bar;
         // unfolding turns the bar back into the panel, then slides the files in.
+        // A whoosh (assets/sounds/whoosh.mp3) when a unit or today's agenda folds or unfolds. The file
+        // starts with about half a second of silence, so playback starts WHOOSH_START seconds in. It uses
+        // the Web Audio API (the whole file decoded once), so it can start partway in on any server.
+        const WHOOSH_START = 0.45; // Seconds of silence to skip at the start of whoosh.mp3
+        const WHOOSH_VOLUME = 0.5;
+        let whooshContext = null, whooshBuffer = null;
+        const whooshFile = fetch('assets/sounds/whoosh.mp3').then(response => response.arrayBuffer()).catch(() => null);
+        async function playWhoosh() {
+            try {
+                whooshContext ??= new (window.AudioContext || window.webkitAudioContext)();
+                if (whooshContext.state === 'suspended') await whooshContext.resume();
+                if (!whooshBuffer) {
+                    const data = await whooshFile;
+                    if (!data) return;
+                    whooshBuffer = await whooshContext.decodeAudioData(data.slice(0));
+                }
+                const source = whooshContext.createBufferSource();
+                const gain = whooshContext.createGain();
+                gain.gain.value = WHOOSH_VOLUME;
+                source.buffer = whooshBuffer;
+                source.connect(gain).connect(whooshContext.destination);
+                source.start(0, WHOOSH_START);
+            } catch (error) {
+                // No sound if the browser can't play it; the fold still works.
+            }
+        }
+
         function morphUnits(update, folding, target) {
+            playWhoosh();
             if (!document.startViewTransition || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
                 update();
                 return;
@@ -1421,6 +1457,21 @@
                 details.style.overflow = '';
                 delete details.dataset.sliding;
             };
+        });
+
+        // A short click (assets/sounds/rollover.mp3) when the mouse moves onto a row in a class page's
+        // unit cards. Mouse only, so tapping on a phone stays quiet. Browsers block sound until the
+        // visitor has clicked or pressed a key on the page once, so the first hovers may be silent.
+        const rolloverSound = new Audio('assets/sounds/rollover.mp3');
+        rolloverSound.preload = 'auto';
+        rolloverSound.volume = 0.5;
+        document.addEventListener('pointerover', (event) => {
+            if (event.pointerType !== 'mouse') return;
+            const row = event.target.closest('.unit-box .list-item, .unit-box .unit-warmups > summary');
+            // Only when entering a new row, not while moving around inside one
+            if (!row || (event.relatedTarget && row.contains(event.relatedTarget))) return;
+            rolloverSound.currentTime = 0;
+            rolloverSound.play().catch(() => {}); // Blocked until the visitor interacts with the page
         });
 
         // --- Helper Function to Render Files Grouped by Unit, With Collapsible Headers ---
@@ -1692,7 +1743,7 @@
             const title = document.querySelector('.class-banner-title');
             if (!title) return;
             title.style.fontSize = ''; // Start from the size in style.css
-            const docsEl = title.parentElement.querySelector('.banner-docs');
+            const docsEl = title.parentElement.querySelector('.banner-docs, .banner-due');
             if (docsEl) { docsEl.style.left = ''; docsEl.style.bottom = ''; }
             if (window.matchMedia('(max-width: 700px)').matches) return;
 
@@ -1704,8 +1755,9 @@
             const rightEdge = search
                 ? search.getBoundingClientRect().right - search.querySelector('.class-banner-search-label').offsetWidth - SEARCH_OPEN_WIDTH - 13
                 : bannerBox.right;
-            // The course document icons sit right after the title, so leave room for them too.
-            const docs = banner.querySelector('.banner-docs');
+            // Leave room for them too.
+            // The course document icons (class pages) or the due date (file pages) sit right after the title.
+            const docs = banner.querySelector('.banner-docs, .banner-due');
             const docsRoom = docs ? docs.offsetWidth + 16 : 0;
             const room = rightEdge - bannerBox.left - title.offsetLeft - (search ? 24 : 56) - docsRoom;
             let size = parseFloat(getComputedStyle(title).fontSize);
@@ -1725,7 +1777,20 @@
                     title.append(marker);
                 }
                 const baseline = marker.getBoundingClientRect().bottom;
-                docs.style.bottom = `${Math.max(4, bannerBox.bottom - baseline)}px`;
+                // Text (the due date) hangs a little below its own baseline, so lift it by that much
+                // too, so its letters sit on the same line as the title's.
+                let ownDrop = 0;
+                if (docs.classList.contains('banner-due')) {
+                    let dueMarker = docs.querySelector('.baseline-marker');
+                    if (!dueMarker) {
+                        dueMarker = document.createElement('span');
+                        dueMarker.className = 'baseline-marker';
+                        dueMarker.setAttribute('aria-hidden', 'true');
+                        docs.append(dueMarker);
+                    }
+                    ownDrop = docs.getBoundingClientRect().bottom - dueMarker.getBoundingClientRect().bottom;
+                }
+                docs.style.bottom = `${Math.max(4, bannerBox.bottom - baseline - ownDrop)}px`;
             }
         }
         window.addEventListener('resize', fitBannerTitle);
@@ -3165,6 +3230,9 @@
                     ? firstHeading.textContent.trim()
                     : (listedFile ? getDisplayName(listedFile) : assignmentName.split('/').pop().replace(/-/g, ' '));
 
+                // Its due date (duedates.js), shown right after the title in the banner.
+                const pageDue = getDueDate(className, assignmentName);
+
                 // Pages end with badges for the standards they're tagged with in curriculum.js.
                 // Tagging is optional, so a page with no standards shows nothing.
                 if (listedFile?.standards?.length) htmlContent += standardsBadgesHTML(listedFile.standards);
@@ -3182,6 +3250,7 @@
                             <a href="#${className}" class="class-banner-back">Back to ${className.replace(/-/g, ' ')}</a>
                         </div>
                         <h1 class="class-banner-title">${pageTitle}</h1>
+                        ${pageDue ? `<span class="banner-due">Due ${formatLongDueDate(pageDue.due)}</span>` : ''}
                     </header>
 
                     ${hasActions ? `<div class="file-actions">
