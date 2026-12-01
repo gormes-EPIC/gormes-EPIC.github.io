@@ -54,6 +54,7 @@ const agendas = {
         "2026-08-12"
     ],
     "Data-Structures-and-Algorithms": [
+        
     ],
     "Software-Engineering": [ 
         "2026-12-02",
@@ -95,6 +96,6 @@ const agendas = {
         "2026-08-11" 
     ],
     "Foundations-of-AI": [
-        "2026-11-30"
+       
     ]
 };

@@ -6,7 +6,7 @@
 const classImages = {
     "Pi's-and-Python": "assets/pisheader.jpg",
     "Data-Structures-and-Algorithms": "assets/dataheader.jpg",
-    "Software-Engineering": "assets/sweheader.jpg",
+    "Software-Engineering": "assets/sweheader.png",
     "Foundations-of-AI": "assets/faiheader.jpg",
 };
 
