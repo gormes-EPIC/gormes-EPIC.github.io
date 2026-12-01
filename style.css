@@ -3092,3 +3092,17 @@ body.pink-mode .agenda-box .unit-box {
 }
 /* Zero-size marker on the title's baseline, used to line up the course document icons with it */
 .baseline-marker { display: inline-block; width: 0; height: 0; vertical-align: baseline; }
+
+/* --- Hacker with the redesign --- */
+/* WFR's tag color is near-black here, so WFR rows use light gray for their due date and hover */
+body.hacker-mode .list-item.type-wfr { --type-color: #e5e5e5; }
+/* Today's agenda in terminal green, so it stands out from the gray unit panels */
+body.hacker-mode .unit-section .agenda-header.unit-panel,
+body.hacker-mode .unit-section .agenda-header.unit-panel:hover {
+    background: #22e55f;
+    color: #0a0a0a;
+}
+body.hacker-mode .agenda-box .unit-box {
+    background: #0d1a10;
+    border-color: #22e55f;
+}
