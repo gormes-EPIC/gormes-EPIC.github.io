@@ -137,6 +137,7 @@ const curriculum = {
                 { file: "Objects-in-Java-Notes", type: "notes", unit: 0 },
                 { file: "Objects-and-OOP-Exercises", type: "exercise", unit: 0 },
                 { file: "Object-Review-Lab", type: "assignment", unit: 0 },
+                { file: "My-Strengths-and-Weaknesses", type: "WFR", unit: 0 },
                 { file: "Object-Oriented-Programming-Principles-Notes", type: "notes", unit: 0 },
                 { file: "Object-Oriented-Programming-Principles-Lab", type: "assignment", unit: 0 },
                 { file: "Card-Game-Engine-Optional-Lab", type: "optional", unit: 0 },
@@ -145,36 +146,39 @@ const curriculum = {
                 { file: "Recursion-Refresher-Notes", type: "notes", unit: 1 },
                 { file: "Big-O-Notation-and-Sorting-Algorithms-Exercises", type: "exercise", unit: 1 },
                 { file: "Quad-Sorts-Lab", type: "assignment", unit: 1 },
+                { file: "State-of-the-Art", type: "WFR", unit: 1},
                 { file: "Quick-Sort-Optional-Lab", type: "optional", unit: 1 },
                 { file: "Radix-Sort-Optional-Lab", type: "optional", unit: 1 },
-                { file: "Writing-a-Cover-Letter", type: "WFR", unit: 1 },
                 
                 { file: "Stack-and-Queue-Notes", type: "notes", unit: 2 },
                 { file: "Stack-and-Queue-Exercises", type: "exercise", unit: 2 },
                 { file: "Stack-and-Queue-Lab", type: "assignment", unit: 2 },
+                
                 { file: "Reverse-Polish-Notation-Lab", type: "assignment", unit: 2 },
                 { file: "Bracket-Checker-Optional-Lab", type: "optional", unit: 2 },
                 { file: "Theme-Park-Line-Simulator-Optional-Lab", type: "optional", unit: 2 },
-                { file: "Mid-term-WFR-Reflection", displayName: "Mid-term WFR Reflection", type: "wfr", unit: 2 },
                 
-
                 { file: "ArrayList,-LinkedList,-and-List-Interface-Notes", type: "notes", unit: 3 },
                 { file: "List-Exercises", type: "exercise", unit: 3 },
                 { file: "ArrayList-Lab", type: "assignment", unit: 3 },
+                { file: "Mid-term-WFR-Reflection", displayName: "Mid-term WFR Reflection", type: "wfr", unit: 3 },
                 { file: "Doubly-Linked-List-Lab", type: "assignment", unit: 3 },
                 { file: "Build-Your-Own-ArrayList-Optional-Lab", type: "optional", unit: 3 },
 
                 { file: "Tree-Notes", type: "notes", unit: 4 },
                 { file: "BST-and-AVL-Tree-Exercises", type: "exercise", unit: 4 },
                 { file: "Binary-Search-Tree-Lab", type: "assignment", unit: 4 },
+                { file: "Practice-a-Technical-Interview", type: "WFR", unit: 4 },
                 //{ file: "Autocomplete-Trie-Lab", type: "assignment", unit: 0 },
                 { file: "Heap-Notes", type: "notes", unit: 4 },
                 { file: "Heap-Exercises", type: "exercise", unit: 4 },
                 { file: "Priority-Queue-Lab", type: "assignment", unit: 4 },
 
+                { file: "Refining-Your-Resume", type: "WFR", unit: 5},
                 { file: "Graph-Notes", type: "notes", unit: 5 },
                 { file: "Graph-Exercises", type: "exercise", unit: 5 },
                 { file: "Graphs-Lab", type: "assignment", unit: 5 },
+                { file: "Update-Your-Portfolio", type: "WFR", unit: 5 },
 
                 // { file: "Data-Utility-Lab", type: "assignment", unit: 6 },
 
