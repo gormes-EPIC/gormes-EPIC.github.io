@@ -1413,6 +1413,84 @@
             ].join('\n');
         }
 
+        // --- Fill-in boxes (<fill-in label="…" lines="4" words="75-150"></fill-in> in markdown) ---
+        // Each becomes a labeled text box (one line when lines="1"), with an optional live word count.
+        // Answers save in localStorage as form-<Class>/<File>, keyed by label, so leaving the page loses
+        // nothing. A Download PDF button, centered under the last box, prints the page with the answers in
+        // place of the boxes; the PDF is named after the file and the "Name" box, if there is one.
+        function setUpFillIns(className, assignmentName) {
+            const storageKey = `form-${className}/${assignmentName}`;
+            let saved = {};
+            try { saved = JSON.parse(localStorage.getItem(storageKey)) || {}; } catch (e) { saved = {}; }
+            const countWords = text => (text.trim().match(/\S+/g) || []).length;
+
+            let lastBox = null;
+            document.querySelectorAll('#full-view fill-in').forEach((tag, i) => {
+                const label = tag.getAttribute('label') || `Answer ${i + 1}`;
+                const lines = Math.max(1, Number(tag.getAttribute('lines')) || 4);
+                const range = (tag.getAttribute('words') || '').match(/^(\d+)\s*-\s*(\d+)$/);
+                const id = `fill-in-${i}`;
+
+                const box = document.createElement('div');
+                box.className = 'fill-in';
+                const labelEl = document.createElement('label');
+                labelEl.className = 'fill-in-label';
+                labelEl.htmlFor = id;
+                labelEl.textContent = label;
+                const input = document.createElement(lines === 1 ? 'input' : 'textarea');
+                input.id = id;
+                input.className = 'fill-in-input';
+                if (lines === 1) input.type = 'text';
+                else input.rows = lines;
+                input.value = saved[label] || '';
+                // What prints in place of the box (a text box doesn't print well)
+                const printed = document.createElement('div');
+                printed.className = 'fill-in-print';
+                printed.style.minHeight = `${lines * 1.6}em`;
+                const counter = document.createElement('div');
+                counter.className = 'fill-in-count';
+
+                const update = () => {
+                    printed.textContent = input.value;
+                    if (range) {
+                        const n = countWords(input.value), lo = Number(range[1]), hi = Number(range[2]);
+                        counter.textContent = `${n} word${n === 1 ? '' : 's'} (aim for ${lo}–${hi})`;
+                        counter.classList.toggle('fill-in-count-ok', n >= lo && n <= hi);
+                    }
+                };
+                input.addEventListener('input', () => {
+                    saved[label] = input.value;
+                    localStorage.setItem(storageKey, JSON.stringify(saved));
+                    update();
+                });
+                update();
+                box.append(labelEl, input, printed);
+                if (range) box.append(counter);
+                tag.replaceWith(box);
+                lastBox = box;
+            });
+            if (!lastBox) return;
+
+            const actions = document.createElement('div');
+            actions.className = 'fill-in-actions';
+            const pdfBtn = document.createElement('button');
+            pdfBtn.type = 'button';
+            pdfBtn.className = 'btn fill-in-pdf-btn';
+            pdfBtn.textContent = 'Download PDF';
+            pdfBtn.title = 'Opens the print window: choose Save as PDF';
+            actions.append(pdfBtn);
+            lastBox.after(actions);
+
+            pdfBtn.addEventListener('click', () => {
+                // The browser uses the page title as the default PDF file name.
+                const name = (saved.Name || saved['Your name'] || '').trim();
+                const originalTitle = document.title;
+                document.title = name ? `${assignmentName} - ${name}` : assignmentName;
+                window.addEventListener('afterprint', () => { document.title = originalTitle; }, { once: true });
+                window.print();
+            });
+        }
+
         // --- Exercise templates ---
         // Exercises in these classes get a "Download Template" button (in place of Quiz Mode). It saves a
         // markdown file with the questions and no answers, for students to fill in, like in Obsidian.
@@ -3470,6 +3548,8 @@
                 const offersTemplate = TEMPLATE_CLASSES.includes(className) && exerciseListing?.type === 'exercise';
                 // Other exercise files with <quiz-mode></quiz-mode> get a Quiz Mode button (see setUpQuiz()).
                 const hasQuiz = !offersTemplate && markdownText.includes('<quiz-mode>');
+                // Pages with <fill-in> boxes get a Download PDF button under the last box (see setUpFillIns()).
+                const hasFillIns = markdownText.includes('<fill-in');
                 // Open in the visitor's default view (Style menu). No checklist? Always the full lab.
                 const startInChecklist = hasChecklist && getDefaultLabView() === 'checklist';
 
@@ -3554,6 +3634,7 @@
                 await enhanceMarkdown(assignmentName.split('/').pop().replace(/-/g, ' '));
 
                 if (hasQuiz) setUpQuiz();
+                if (hasFillIns) setUpFillIns(className, assignmentName);
                 if (offersTemplate) {
                     document.getElementById('template-btn').addEventListener('click', () => downloadExerciseTemplate(assignmentName, markdownText));
                 }
