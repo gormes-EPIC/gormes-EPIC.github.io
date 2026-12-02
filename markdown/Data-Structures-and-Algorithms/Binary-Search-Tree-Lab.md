@@ -1,5 +1,7 @@
 # Binary Search Tree Lab
 
+<img src="/assets/bst-insert.gif" alt="Animation of adding 50, 30, 70, 20, 40, 60, 80, and 35 to a binary search tree. Each new value starts at the root, goes left if it is smaller or equal and right if it is bigger, and is placed in the first empty spot.">
+
 ## Objective
 
 1. Practice binary search trees by implementing one in Java. 

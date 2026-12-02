@@ -553,10 +553,19 @@
             function placeWhatsNew() {
                 if (!box.isConnected) return;
                 box.style.top = '';
-                const search = document.querySelector('.class-banner-search');
                 const banner = document.querySelector('.class-banner');
-                if (!search || !banner || window.matchMedia('(max-width: 700px)').matches) return;
-                if (box.getBoundingClientRect().bottom + 8 > search.getBoundingClientRect().top) {
+                if (!banner || window.matchMedia('(max-width: 700px)').matches) return;
+                // Also move it if it would cover the end of a long title (or the due date after it).
+                const boxRect = box.getBoundingClientRect();
+                const overlaps = el => {
+                    if (!el) return false;
+                    const r = el.getBoundingClientRect();
+                    return r.width > 0 && r.right > boxRect.left - 8 && r.left < boxRect.right + 8 && r.bottom > boxRect.top && r.top < boxRect.bottom + 8;
+                };
+                const title = banner.querySelector('.class-banner-title');
+                const titleText = title && (() => { const range = document.createRange(); range.selectNodeContents(title); return range; })();
+                const titleCovered = titleText && [...titleText.getClientRects()].some(r => r.right > boxRect.left - 8 && r.top < boxRect.bottom + 8);
+                if (overlaps(banner.querySelector('.class-banner-search')) || overlaps(banner.querySelector('.banner-due')) || titleCovered) {
                     box.style.top = `${banner.getBoundingClientRect().bottom + window.scrollY + 12}px`;
                 }
             }
@@ -1407,7 +1416,7 @@
         // --- Exercise templates ---
         // Exercises in these classes get a "Download Template" button (in place of Quiz Mode). It saves a
         // markdown file with the questions and no answers, for students to fill in, like in Obsidian.
-        const TEMPLATE_CLASSES = ['Data-Structures-and-Algorithms'];
+        const TEMPLATE_CLASSES = ['Data-Structures-and-Algorithms', "Pi's-and-Python"];
 
         // A shuffled copy of a list. Seeded by the text, so the template is the same every download.
         function seededShuffle(list, seedText) {

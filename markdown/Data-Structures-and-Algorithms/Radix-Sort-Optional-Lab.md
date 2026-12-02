@@ -1,5 +1,7 @@
 # Radix Sort Optional Lab
 
+<img src="/assets/sorting-radix-sort.gif" alt="Radix sort animation on the words bad, Cab, ace, ab, bat, and Cat. Short words are padded with spaces. Each pass puts the words into a bucket for each letter, starting with the last letter, then collects the buckets in order. The result is ab, ace, bad, bat, Cab, Cat.">
+
 ## Objective
 
 1. Implement a radix sort that puts words in alphabetical order.

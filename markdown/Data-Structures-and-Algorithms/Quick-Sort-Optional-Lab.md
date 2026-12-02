@@ -1,5 +1,7 @@
 # Quick Sort Optional Lab
 
+<img src="/assets/sorting-quick-sort.gif" alt="Quick sort animation on the array 9, -3, 5, 2, 6, 8, -6, 1, 3: each group is split around its last item, the pivot, until everything is sorted">
+
 ## Objective
 
 1. Implement quick sort **in place**, without making new arrays.
