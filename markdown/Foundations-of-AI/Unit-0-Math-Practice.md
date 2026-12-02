@@ -1,7 +1,5 @@
 # Unit 0 Math Practice
 
-**This assignment is under construction for the 26-27 school year.**
-
 ## Objectives
 1. Calculate measures of center (mean, median, mode) and spread (range, standard deviation), and explain how missing values change them.
 2. Summarize data by group with counts, totals, averages, and rates, and choose a chart that fits a question.
