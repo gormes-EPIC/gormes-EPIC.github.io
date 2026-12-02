@@ -113,7 +113,7 @@ const curriculum = {
                 { file: "Object-Exericses", type: "exercise", unit: 4, standards: ["CS.HS.1.5", "CS.HS.3.2"] },
                 { file: "Fun-With-Objects-Lab", type: "assignment", unit: 4, standards: ["CS.HS.1.5", "CS.HS.1.6", "CS.HS.3.2"] },
                 { file: "Digital-Slot-Machine-Lab", type: "assignment", unit: 4, standards: ["CS.HS.1.1", "CS.HS.2.4", "CS.HS.3.2"] },
-                { file: "Mid-term-WFR-Reflection", type: "wfr", unit: 4 },
+                { file: "Mid-term-WFR-Reflection", displayName: "Mid-term WFR Reflection", type: "wfr", unit: 4 },
                 { file: "STAR-Format-Notes", type: "notes", unit: 4 },
                 { file: "Preparing-for-the-Interview", type: "wfr", unit: 4 },    
                 
@@ -147,6 +147,7 @@ const curriculum = {
                 { file: "Quad-Sorts-Lab", type: "assignment", unit: 1 },
                 { file: "Quick-Sort-Optional-Lab", type: "optional", unit: 1 },
                 { file: "Radix-Sort-Optional-Lab", type: "optional", unit: 1 },
+                { file: "Writing-a-Cover-Letter", type: "WFR", unit: 1 },
                 
                 { file: "Stack-and-Queue-Notes", type: "notes", unit: 2 },
                 { file: "Stack-and-Queue-Exercises", type: "exercise", unit: 2 },
@@ -154,6 +155,8 @@ const curriculum = {
                 { file: "Reverse-Polish-Notation-Lab", type: "assignment", unit: 2 },
                 { file: "Bracket-Checker-Optional-Lab", type: "optional", unit: 2 },
                 { file: "Theme-Park-Line-Simulator-Optional-Lab", type: "optional", unit: 2 },
+                { file: "Mid-term-WFR-Reflection", displayName: "Mid-term WFR Reflection", type: "wfr", unit: 2 },
+                
 
                 { file: "ArrayList,-LinkedList,-and-List-Interface-Notes", type: "notes", unit: 3 },
                 { file: "List-Exercises", type: "exercise", unit: 3 },

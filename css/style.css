@@ -3249,3 +3249,22 @@ body.oldschool-mode .banner-due { color: #000000; font-family: "Times New Roman"
         white-space: pre-wrap;
     }
 }
+/* Pick-one choices (<fill-in choices="A|B|C">) */
+.markdown-body .fill-in-choices { margin: 0; padding: 0; border: none; }
+.markdown-body .fill-in-choices legend { padding: 0; }
+.markdown-body .fill-in-choice {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    width: fit-content;
+    padding: 0.3rem 0.5rem;
+    border-radius: 8px;
+    cursor: pointer;
+}
+.markdown-body .fill-in-choice:hover { background: color-mix(in srgb, var(--text) 8%, transparent); }
+.markdown-body .fill-in-choice input { width: 1.1rem; height: 1.1rem; margin: 0; accent-color: var(--primary); cursor: pointer; }
+@media print {
+    /* The picked choice prints as a solid black dot */
+    .markdown-body .fill-in-choice input { accent-color: #000000; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .markdown-body .fill-in-choice:hover { background: none; }
+}

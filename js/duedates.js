@@ -13,6 +13,8 @@
 // `file`, and add `unit` if it belongs to one:
 //   { name: "Linux Quiz", unit: 0, due: "2026-08-20", points: 12, category: "Quiz" },
 //
+// Leave a date as due: "" until you know it. It shows as "TBD" on the calendar and nowhere else.
+//
 // A class left out of this list shows "coming soon" on its calendar.
 const dueDates = {
     "Pi's-and-Python": [
@@ -66,6 +68,53 @@ const dueDates = {
         { file: "Final-Project", due: "2026-12-11", points: 40, category: "Assignments" },
         { file: "Creating-a-Resume", due: "2026-12-11", points: 30, category: "WFR" },
         { file: "Update-Your-Portfolio", due: "2026-12-09", points: 30, category: "WFR" },
+    ],
+
+    "Data-Structures-and-Algorithms": [
+        { name: "Professionalism Points", due: "", points: 54, category: "WFR" },
+
+        // Labs
+        { file: "Object-Review-Lab", due: "", points: 20, category: "Assignments" },
+        { file: "Object-Oriented-Programming-Principles-Lab", due: "", points: 20, category: "Assignments" },
+        { file: "Quad-Sorts-Lab", due: "", points: 30, category: "Assignments" },
+        { file: "Stack-and-Queue-Lab", due: "", points: 20, category: "Assignments" },
+        { file: "Reverse-Polish-Notation-Lab", due: "", points: 20, category: "Assignments" },
+        { file: "ArrayList-Lab", due: "", points: 30, category: "Assignments" },
+        { file: "Doubly-Linked-List-Lab", due: "", points: 30, category: "Assignments" },
+        { file: "Binary-Search-Tree-Lab", due: "", points: 30, category: "Assignments" },
+        { file: "Priority-Queue-Lab", due: "", points: 30, category: "Assignments" },
+        { file: "Graphs-Lab", due: "", points: 30, category: "Assignments" },
+        // These two pages are commented out in curriculum.js, so they're listed by name. Once a page is
+        // added back to curriculum.js, swap name: for file: (Maze-Solver-Lab, Data-Utility-Lab) to link it.
+        { name: "Maze Solver Lab", due: "", points: 30, category: "Assignments" },
+        { name: "Data Utility Lab", due: "", points: 20, category: "Assignments" },
+
+        // Exercises
+        { file: "Objects-and-OOP-Exercises", due: "", points: 10, category: "Assignments" },
+        { file: "Big-O-Notation-and-Sorting-Algorithms-Exercises", due: "", points: 10, category: "Assignments" },
+        { file: "Stack-and-Queue-Exercises", due: "", points: 10, category: "Assignments" },
+        { file: "List-Exercises", due: "", points: 10, category: "Assignments" },
+        { file: "BST-and-AVL-Tree-Exercises", due: "", points: 10, category: "Assignments" },
+        { file: "Heap-Exercises", due: "", points: 10, category: "Assignments" },
+        { file: "Graph-Exercises", due: "", points: 10, category: "Assignments" },
+
+        // Quizzes (no pages on the site)
+        { name: "Objects and OOP Quiz", unit: 0, due: "", points: 12, category: "Quiz" },
+        { name: "Searching and Sorting Quiz", unit: 1, due: "", points: 12, category: "Quiz" },
+        { name: "Stack and Queue Quiz", unit: 2, due: "", points: 12, category: "Quiz" },
+        { name: "List Quiz", unit: 3, due: "", points: 12, category: "Quiz" },
+        { name: "Trees and Heaps Quiz", unit: 4, due: "", points: 12, category: "Quiz" },
+        { name: "Graphs Quiz", unit: 5, due: "", points: 12, category: "Quiz" },
+
+        // WFR (no pages on the site yet; add unit: N to show a unit on the calendar)
+        { name: "Technical Writing", due: "", points: 30, category: "WFR" },
+        { name: "CS News Presentation", due: "", points: 30, category: "WFR" },
+        { file: "Writing-a-Cover-Letter", due: "", points: 30, category: "WFR" },
+        { file: "Mid-term-WFR-Reflection", due: "", points: 30, category: "WFR" },
+        { name: "My Strengths and Weaknesses", due: "", points: 30, category: "WFR" },
+        { name: "Technical Interview Practice", due: "", points: 30, category: "WFR" },
+        { name: "Resume", due: "", points: 30, category: "WFR" },
+        { name: "Portfolio", due: "", points: 30, category: "WFR" },
     ],
 
     "Software-Engineering": [

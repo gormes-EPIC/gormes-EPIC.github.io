@@ -570,6 +570,7 @@
                 }
             }
             window.addEventListener('hashchange', () => setTimeout(placeWhatsNew, 50));
+            document.addEventListener('bannerfit', placeWhatsNew);
             window.addEventListener('resize', placeWhatsNew);
             setTimeout(placeWhatsNew, 50);
         })();
@@ -1367,13 +1368,15 @@
             return (typeof dueDates !== 'undefined' && dueDates[className]) || [];
         }
 
-        // A file's due date entry, if it has one.
+        // A file's due date entry, if it has one. An entry whose date isn't filled in yet (due: "") counts
+        // as no due date, so nothing shows on the class page or in the banner.
         function getDueDate(className, file) {
-            return getDueDates(className).find(entry => entry.file === file);
+            return getDueDates(className).find(entry => entry.file === file && entry.due);
         }
 
         // "Wed, Aug 12" from "2026-08-12".
         function formatDueDate(dateString) {
+            if (!dateString) return 'TBD';
             const [year, month, day] = dateString.split('-').map(Number);
             return new Date(year, month - 1, day).toLocaleDateString(undefined, {
                 weekday: 'short', month: 'short', day: 'numeric'
@@ -1392,7 +1395,8 @@
         // with each assignment linking to its page.
         function buildAssignmentCalendarMarkdown(className) {
             const title = `# ${className.replace(/-/g, ' ')} Assignment Calendar`;
-            const entries = [...getDueDates(className)].sort((a, b) => a.due.localeCompare(b.due));
+            // Dated entries in order, then any without a date yet (shown as TBD) in list order.
+            const entries = [...getDueDates(className)].sort((a, b) => (!a.due) - (!b.due) || (a.due || '').localeCompare(b.due || ''));
             if (entries.length === 0) {
                 return `${title}\n\n**This calendar is coming soon.** Check back here to see when each assignment is due.\n`;
             }
@@ -1414,8 +1418,9 @@
         }
 
         // --- Fill-in boxes (<fill-in label="…" lines="4" words="75-150"></fill-in> in markdown) ---
-        // Each becomes a labeled text box (one line when lines="1"), with an optional live word count.
-        // Answers save in localStorage as form-<Class>/<File>, keyed by label, so leaving the page loses
+        // Each becomes a labeled text box (one line when lines="1"), with an optional live word count;
+        // choices="A|B|C" makes a pick-one list instead. key="…" saves it under its own name, so boxes can
+        // share a label. Answers save in localStorage as form-<Class>/<File>, keyed that way, so leaving the page loses
         // nothing. A Download PDF button, centered under the last box, prints the page with the answers in
         // place of the boxes; the PDF is named after the file and the "Name" box, if there is one.
         function setUpFillIns(className, assignmentName) {
@@ -1427,12 +1432,49 @@
             let lastBox = null;
             document.querySelectorAll('#full-view fill-in').forEach((tag, i) => {
                 const label = tag.getAttribute('label') || `Answer ${i + 1}`;
+                // Answers are saved under key= when given (so several boxes can share a label), else the label.
+                const key = tag.getAttribute('key') || label;
+                const choices = (tag.getAttribute('choices') || '').split('|').map(c => c.trim()).filter(Boolean);
                 const lines = Math.max(1, Number(tag.getAttribute('lines')) || 4);
                 const range = (tag.getAttribute('words') || '').match(/^(\d+)\s*-\s*(\d+)$/);
                 const id = `fill-in-${i}`;
 
                 const box = document.createElement('div');
                 box.className = 'fill-in';
+
+                // choices="A|B|C" = pick one (radio buttons); they print as they are.
+                if (choices.length) {
+                    const group = document.createElement('fieldset');
+                    group.className = 'fill-in-choices';
+                    const legend = document.createElement('legend');
+                    legend.className = 'fill-in-label';
+                    legend.textContent = label;
+                    group.append(legend);
+                    choices.forEach((choice, j) => {
+                        const option = document.createElement('label');
+                        option.className = 'fill-in-choice';
+                        const radio = document.createElement('input');
+                        radio.type = 'radio';
+                        radio.name = id;
+                        radio.value = choice;
+                        radio.checked = saved[key] === choice;
+                        if (radio.checked) radio.setAttribute('checked', '');
+                        radio.addEventListener('change', () => {
+                            saved[key] = choice;
+                            localStorage.setItem(storageKey, JSON.stringify(saved));
+                            group.querySelectorAll('input').forEach(other => other.toggleAttribute('checked', other === radio));
+                        });
+                        const text = document.createElement('span');
+                        text.textContent = choice;
+                        option.append(radio, text);
+                        group.append(option);
+                    });
+                    box.append(group);
+                    tag.replaceWith(box);
+                    lastBox = box;
+                    return;
+                }
+
                 const labelEl = document.createElement('label');
                 labelEl.className = 'fill-in-label';
                 labelEl.htmlFor = id;
@@ -1442,7 +1484,7 @@
                 input.className = 'fill-in-input';
                 if (lines === 1) input.type = 'text';
                 else input.rows = lines;
-                input.value = saved[label] || '';
+                input.value = saved[key] || '';
                 // What prints in place of the box (a text box doesn't print well)
                 const printed = document.createElement('div');
                 printed.className = 'fill-in-print';
@@ -1459,7 +1501,7 @@
                     }
                 };
                 input.addEventListener('input', () => {
-                    saved[label] = input.value;
+                    saved[key] = input.value;
                     localStorage.setItem(storageKey, JSON.stringify(saved));
                     update();
                 });
@@ -2040,6 +2082,10 @@
         // Shrinks a long title in the banner until it fits (beside the search box on class pages).
         // Small screens put the title on its own lines (see style.css), so it only wraps there.
         function fitBannerTitle() {
+            // After sizing, let the What's New box move out of the title's way if needed.
+            try { fitBannerTitleNow(); } finally { document.dispatchEvent(new Event('bannerfit')); }
+        }
+        function fitBannerTitleNow() {
             const title = document.querySelector('.class-banner-title');
             if (!title) return;
             title.style.fontSize = ''; // Start from the size in style.css
