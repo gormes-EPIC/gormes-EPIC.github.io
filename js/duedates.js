@@ -71,13 +71,14 @@ const dueDates = {
     ],
 
     "Data-Structures-and-Algorithms": [
-        // Jan 21: Unit 0 quiz
+        { file: "Intentions-and-Goal-setting", due: "2027-01-06", points: 30, category: "WFR" },
         { file: "Objects-and-OOP-Exercises", due: "2027-01-21", points: 10, category: "Assignments" },
         { file: "Object-Review-Lab", due: "2027-01-21", points: 20, category: "Assignments" }, 
         { file: "Object-Oriented-Programming-Principles-Lab", due: "2027-01-21", points: 20, category: "Assignments" },
         { file: "My-Strengths-and-Weaknesses", due: "2027-01-14", unit: 0, points: 30, category: "WFR" },
         { name: "Objects and OOP Quiz", unit: 0, due: "2027-01-21", points: 12, category: "Quiz" },
 
+        { file: "Career-Research", due: "2027-02-17", points: 30, unit: 1, category: "WFR" },
         { file: "State-of-the-Art", due: "2027-01-29", unit: 1, points: 30, category: "WFR" },
         { file: "Big-O-Notation-and-Sorting-Algorithms-Exercises", due: "2027-02-04", points: 10, category: "Assignments" },
         { file: "Quad-Sorts-Lab", due: "2027-02-04", points: 30, category: "Assignments" },
@@ -111,10 +112,8 @@ const dueDates = {
         { name: "Professionalism Points", due: "2027-05-13", points: 54, category: "WFR" },
         { file: "Update-Your-Portfolio", due: "2027-05-13", unit: 5 , points: 30, category: "WFR" },
 
-        // No date yet (shows as TBD)
-        { name: "Career Reserach", due: "", points: 30, category: "WFR" },
-        { name: "Unknown WFR", due: "", points: 30, category: "WFR" },
-    ],
+        
+],
 
     "Software-Engineering": [
         // Unit 0

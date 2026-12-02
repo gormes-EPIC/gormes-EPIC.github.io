@@ -131,7 +131,7 @@ const curriculum = {
                 
             ],
             "Data-Structures-and-Algorithms": [
-                
+                { file: "Intentions-and-Goal-setting", displayName: "Intentions and Goal-setting", type: "wfr", unit: 0 },
                 // { file: "Welcome-to-Java-Notes", type: "notes", unit: 0 },
                 { file: "Getting-Started-in-Java-Notes", type: "notes", unit: 0 },
                 { file: "Objects-in-Java-Notes", type: "notes", unit: 0 },
@@ -150,10 +150,10 @@ const curriculum = {
                 { file: "Quick-Sort-Optional-Lab", type: "optional", unit: 1 },
                 { file: "Radix-Sort-Optional-Lab", type: "optional", unit: 1 },
                 
+                { file: "Career-Research", type: "WFR", unit: 2 },
                 { file: "Stack-and-Queue-Notes", type: "notes", unit: 2 },
                 { file: "Stack-and-Queue-Exercises", type: "exercise", unit: 2 },
                 { file: "Stack-and-Queue-Lab", type: "assignment", unit: 2 },
-                
                 { file: "Reverse-Polish-Notation-Lab", type: "assignment", unit: 2 },
                 { file: "Bracket-Checker-Optional-Lab", type: "optional", unit: 2 },
                 { file: "Theme-Park-Line-Simulator-Optional-Lab", type: "optional", unit: 2 },
@@ -166,9 +166,9 @@ const curriculum = {
                 { file: "Build-Your-Own-ArrayList-Optional-Lab", type: "optional", unit: 3 },
 
                 { file: "Tree-Notes", type: "notes", unit: 4 },
+                { file: "Practice-a-Technical-Interview", type: "WFR", unit: 4 },
                 { file: "BST-and-AVL-Tree-Exercises", type: "exercise", unit: 4 },
                 { file: "Binary-Search-Tree-Lab", type: "assignment", unit: 4 },
-                { file: "Practice-a-Technical-Interview", type: "WFR", unit: 4 },
                 //{ file: "Autocomplete-Trie-Lab", type: "assignment", unit: 0 },
                 { file: "Heap-Notes", type: "notes", unit: 4 },
                 { file: "Heap-Exercises", type: "exercise", unit: 4 },
