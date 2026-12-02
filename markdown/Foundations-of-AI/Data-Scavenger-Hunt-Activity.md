@@ -14,9 +14,11 @@
 
 ## Your Task
 
+> **Start here:** Download the <a href="assets/Data-Scavenger-Hunt-Activity-Template.ipynb" download>Data Scavenger Hunt notebook template</a>. It walks you through each step below.
+
 1. Download the following dataset from GitHub: [FIFA Dataset](https://github.com/gormes-EPIC/fifa-dataset)
 
-2. Create a new Jupyter Notebook file. Then, using `pandas`, create two **dataframes** for the `tournaments.csv` and `matches.csv`
+2. Open the notebook template (or create a new Jupyter Notebook file). Then, using `pandas`, create two **dataframes** for the `tournaments.csv` and `matches.csv`
 
 3. Using this dataset, we are going to answer two questions:
     - Which country is the most successful in World Cup history?
