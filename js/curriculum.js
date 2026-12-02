@@ -235,26 +235,8 @@ const curriculum = {
                 { file: "Team-Charter", type: "wfr", unit: 3, standards: ["CS.HS.3.3"] },
                 { file: "API-Contract", type: "assignment", unit: 3, standards: ["CS.HS.3.1", "CS.HS.3.3"] },
                 { file: "Data-Design-Diagram", type: "assignment", unit: 3, standards: ["CS.HS.1.2", "CS.HS.3.1"] },
-                // { file: "Community-Agreements", type: "wfr", unit: 3 },
-                // { file: "API-Design", type: "assignment", unit: 3 },
-                // { file: "Diagram", type: "assignment", unit: 3 },
-                // { file: "Implementing-Adversarial-Simon", type: "assignment", unit: 3 },
-                // { file: "Post-mortem-Presentation", type: "assignment", unit: 3 },
-
-                // Unit 4: Front-end Development 
-                // { file: "Stylesheets-Lab", type: "assignment", unit: 4 },
-                // { file: "Demo-Day-Presentation", type: "assignment", unit: 4 }
+                { file: "Implementing-Adversarial-Simon", type: "assignment", unit: 3 },
                 
-                // // Unit 3: Containerizing
-                // { file: "Front-End-Development-Lab", type: "assignment", unit: 3 },
-                // { file: "Deployment-and-Monitoring-Lab", type: "assignment", unit: 3 },
-                // { file: "Hello-World-in-Docker-Lab", type: "assignment", unit: 3 },
-                // { file: "Containerize-Your-Application-Lab", type: "assignment", unit: 3 },
-                // { file: "Engineering-Case-Study-Presentation", type: "assignment", unit: 3 },
-                // { file: "Proxmox-and-Hypervisors-Lab", type: "assignment", unit: 3 },
-                
-                // // Unit 4: Distribution
-                // { file: "Demo-Day-Presentation", type: "assignment", unit: 4 }
             ],
             "Foundations-of-AI": [
                 
