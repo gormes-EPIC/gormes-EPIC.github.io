@@ -31,12 +31,11 @@ Then, use the steps below to develop a response for your weaknesses:
 
 ### Examples 
 
-**Strengths:** One of my key strengths is my strong communication skills. In my previous role, I worked closely with collegues in technical roles as well as company stakeholders. A large component of my job was to communicate between the two which involved translating technical information to non-technical parties. This strength is valuable for this position because it requires frequent collaboration and client interaction.
+**Strengths:** One of my key strengths is problem solving with data. Every Saturday, I volunteer at the Riverside Animal Shelter. I noticed that cats were staying an average of 41 days before being adopted, much longer than dogs. Using what I learned in my statistics class, I made a spreadsheet of 18 months of adoption records and found that cats listed with three or more photos were adopted about two weeks faster. The shelter started taking more photos of every cat, and the average stay dropped to 29 days within three months. This strength is valuable for this position because I would be finding patterns in data and turning them into decisions that help the team.
 
-**Weaknesses:** I sometimes struggle with public speaking. While I am confident in one-on-one interactions, presenting to a larger group can be intimidating. To improve, I have been seeking opporuntunities to present at team meetings and other low-stakes environments. These efforts are helping me become more confident and effective in my presentations
+**Weaknesses:** I sometimes struggle to ask for help when I get stuck. In AP Calculus, I spent almost two hours on one related rates problem because I wanted to figure it out myself, and I ran out of time to study for the rest of the test. In a job, holding off on asking questions could slow down my whole team. To improve, I now give myself a 20-minute limit. If I'm still stuck after trying two different approaches, I ask a classmate or my teacher. 
 
 
 ## Rubric
 - **30 points** - Delivered well-written, clear, and informative answers.
-- **15 points** - Delivered responses but they were unclear, lacked depth, or weren't written professionally.
 - **0 points** - Missing or incomplete 

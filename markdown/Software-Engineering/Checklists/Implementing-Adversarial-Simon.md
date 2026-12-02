@@ -46,3 +46,14 @@ Next class, you'll present to your industry partner.
 - [ ] Make or gather the visuals you need
 - [ ] Each person prepares to talk about their contributions
 - [ ] Each person prepares **one design decision they made and why they made it**
+
+## Step 6: Check the Rubric
+
+Before you present, go through the rubric with your team. (Turn off Checklist Mode to see it at the bottom of the page.) Check off each category once you're sure you'll earn full credit.
+
+- [ ] **Working game (8 points):** the game runs on every group member's Pi with no errors
+- [ ] **Full-stack leaderboard (8 points):** player information is saved to the database and shows correctly on the leaderboard
+- [ ] **Use case evaluation (6 points):** every use case is listed with pass or fail
+- [ ] **Updated API contract (6 points):** every endpoint the game uses is listed
+- [ ] **GitHub repo and README (6 points):** the README has the API contract, use cases, and both diagrams
+- [ ] **Presentation (6 points):** you have a demo ready, and each member can explain their contributions and one design decision
