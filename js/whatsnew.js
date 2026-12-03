@@ -8,12 +8,13 @@
 
 const whatsNew = {
     version: "2026-12-redesign",
-    items: [
-        "New UI",
-        "Check out Checklist Mode for labs",
-        "Added due dates to assignments",
-        "View and export the syllabus, assignment calendar, and course outline",
-        "New Tutorials menu in the bottom right",
-        "Moved Settings menu to bottom right",
-    ],
+    items: [],
+//     items: [
+//         "New UI",
+//         "Check out Checklist Mode for labs",
+//         "Added due dates to assignments",
+//         "View and export the syllabus, assignment calendar, and course outline",
+//         "New Tutorials menu in the bottom right",
+//         "Moved Settings menu to bottom right",
+//     ],
 };
