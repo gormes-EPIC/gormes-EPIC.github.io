@@ -143,6 +143,7 @@ const dueDates = {
         { file: "Team-Charter", due: "2026-11-13", points: 30, category: "WFR" },
         { file: "API-Contract", due: "2026-11-19", points: 20, category: "Assignments" },
         { file: "Data-Design-Diagram", due: "2026-11-19", points: 10, category: "Assignments" },
-        { file: "Implementing-Adversarial-Simon", due: "2026-12-02", points: 40, category: "Assignments"}
+        { file: "Implementing-Adversarial-Simon", due: "2026-12-02", points: 40, category: "Assignments"},
+        { file: "Update-Your-Portfolio", due: "2026-12-10", points: 30, category: "WFR" }
     ],
 };

@@ -236,6 +236,7 @@ const curriculum = {
                 { file: "API-Contract", type: "assignment", unit: 3, standards: ["CS.HS.3.1", "CS.HS.3.3"] },
                 { file: "Data-Design-Diagram", type: "assignment", unit: 3, standards: ["CS.HS.1.2", "CS.HS.3.1"] },
                 { file: "Implementing-Adversarial-Simon", type: "assignment", unit: 3 },
+                { file: "Update-Your-Portfolio", type: "wfr", unit: 3 },
                 
             ],
             "Foundations-of-AI": [
