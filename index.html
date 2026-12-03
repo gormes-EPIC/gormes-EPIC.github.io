@@ -2420,6 +2420,9 @@
             setUpDragSorts(appDiv);
             setUpDragOrders(appDiv);
 
+            // --- Sort Stepper --- (see setUpSortSteppers() for the markdown to use)
+            setUpSortSteppers(appDiv);
+
             // We wrap this in a setTimeout of 0 to ensure the DOM has updated
             // and the KaTeX script has fully loaded before it tries to run.
             setTimeout(() => {
@@ -2479,6 +2482,223 @@
                 document.head.appendChild(script);
             });
             return hljsPromise;
+        }
+
+        // --- SORT STEPPER ---
+        // In a markdown file, add (on its own line, with blank lines around it):
+        //     <sort-stepper algorithm="bubble" values="6, 3, 8, 2, 7, 1"></sort-stepper>
+        // to show the array as bars that students step through one move at a time, with a slider,
+        // Back/Next buttons, or the arrow keys. Sorts so far: bubble, selection, and insertion. To add another, add a
+        // function to SORT_STEPS that returns its list of frames (see bubble for the shape of one;
+        // a frame's optional `mark` is the id of one item to color with SORT_INFO's `mark` label).
+        const SORT_STEPS = {
+            bubble(values) {
+                const items = values.map((value, id) => ({ id, value }));
+                const frames = [];
+                const sorted = [];
+                const snap = (msg, active = [], kind = '') =>
+                    frames.push({ order: items.map(item => item.id), active, kind, sorted: [...sorted], msg });
+                snap('Start: nothing is sorted yet. Press Next or drag the slider.');
+                for (let end = items.length - 1, pass = 1; end > 0; end--, pass++) {
+                    let swapped = false;
+                    for (let i = 0; i < end; i++) {
+                        const a = items[i], b = items[i + 1];
+                        if (a.value > b.value) {
+                            snap(`Pass ${pass}: compare ${a.value} and ${b.value}. ${a.value} > ${b.value}, so swap them.`, [a.id, b.id], 'compare');
+                            [items[i], items[i + 1]] = [b, a];
+                            swapped = true;
+                            snap(`Pass ${pass}: swapped. Now ${b.value} comes before ${a.value}.`, [a.id, b.id], 'swap');
+                        } else {
+                            snap(`Pass ${pass}: compare ${a.value} and ${b.value}. They're already in order, so leave them.`, [a.id, b.id], 'compare');
+                        }
+                    }
+                    if (!swapped) {
+                        items.slice(0, end + 1).forEach(item => { if (!sorted.includes(item.id)) sorted.push(item.id); });
+                        snap(`Pass ${pass} made no swaps, so the array is sorted!`);
+                        return frames;
+                    }
+                    sorted.push(items[end].id);
+                    snap(`End of pass ${pass}: ${items[end].value} has bubbled up to its final spot.`);
+                }
+                sorted.push(items[0].id);
+                snap('Every item is in its final spot. The array is sorted!');
+                return frames;
+            },
+            selection(values) {
+                const items = values.map((value, id) => ({ id, value }));
+                const frames = [];
+                const sorted = [];
+                const snap = (msg, active = [], kind = '', mark = null) =>
+                    frames.push({ order: items.map(item => item.id), active, kind, mark, sorted: [...sorted], msg });
+                snap('Start: nothing is sorted yet. Press Next or drag the slider.');
+                for (let i = 0; i < items.length - 1; i++) {
+                    const round = i + 1;
+                    let min = i;
+                    const placed = i > 0 ? `${items[i - 1].value} is in its final spot. ` : '';
+                    snap(`${placed}Round ${round}: find the smallest item from spot ${round} on. Start with ${items[i].value} as the smallest so far.`, [], '', items[i].id);
+                    for (let j = i + 1; j < items.length; j++) {
+                        const x = items[j].value, m = items[min].value;
+                        if (x < m) {
+                            snap(`Round ${round}: compare ${x} with the smallest so far, ${m}. ${x} < ${m}, so ${x} is the new smallest.`, [items[j].id], 'compare', items[min].id);
+                            min = j;
+                        } else {
+                            snap(`Round ${round}: compare ${x} with the smallest so far, ${m}. ${x} isn't smaller, so keep ${m}.`, [items[j].id], 'compare', items[min].id);
+                        }
+                    }
+                    if (min === i) {
+                        snap(`Round ${round}: the smallest is ${items[i].value}, and it's already in spot ${round}. No swap needed.`, [], '', items[i].id);
+                    } else {
+                        const a = items[i], b = items[min];
+                        snap(`Round ${round}: the smallest is ${b.value}. Swap it with ${a.value}, which is in spot ${round}.`, [a.id, b.id], 'compare', b.id);
+                        [items[i], items[min]] = [b, a];
+                        snap(`Round ${round}: swapped. ${b.value} is now in spot ${round}.`, [a.id, b.id], 'swap');
+                    }
+                    sorted.push(items[i].id);
+                }
+                const lastItem = items[items.length - 1];
+                sorted.push(lastItem.id);
+                snap(`${items[items.length - 2].value} is in its final spot. Only ${lastItem.value} is left, so it must be the biggest. The array is sorted!`);
+                return frames;
+            },
+            insertion(values) {
+                const items = values.map((value, id) => ({ id, value }));
+                const frames = [];
+                const sorted = [items[0].id];
+                const snap = (msg, active = [], kind = '', mark = null) =>
+                    frames.push({ order: items.map(item => item.id), active, kind, mark, sorted: [...sorted], msg });
+                snap(`Start: the first item, ${items[0].value}, is a sorted section all by itself. Press Next or drag the slider.`);
+                for (let i = 1; i < items.length; i++) {
+                    const round = i;
+                    const key = items[i];
+                    const placed = i > 1 ? `${items.find(item => item.id === sorted[sorted.length - 1]).value} is in place, so the sorted section has ${i} items. ` : '';
+                    snap(`${placed}Round ${round}: take ${key.value} and slide it left into the sorted section.`, [], '', key.id);
+                    let j = i;
+                    while (j > 0) {
+                        const left = items[j - 1];
+                        if (left.value > key.value) {
+                            snap(`Round ${round}: compare ${key.value} with ${left.value}. ${left.value} > ${key.value}, so ${key.value} slides left past it.`, [left.id], 'compare', key.id);
+                            [items[j - 1], items[j]] = [key, left];
+                            j--;
+                            snap(`Round ${round}: ${key.value} slid left past ${left.value}.`, [], '', key.id);
+                        } else {
+                            snap(`Round ${round}: compare ${key.value} with ${left.value}. ${left.value} isn't bigger, so ${key.value} stops here.`, [left.id], 'compare', key.id);
+                            break;
+                        }
+                    }
+                    if (j === 0) {
+                        snap(`Round ${round}: ${key.value} reached the front, so it stops there.`, [], '', key.id);
+                    }
+                    sorted.push(key.id);
+                }
+                snap(`${items.find(item => item.id === sorted[sorted.length - 1]).value} is in place. Every item is in the sorted section, so the array is sorted!`);
+                return frames;
+            },
+        };
+        // The name for screen readers, and legend labels: `mark` for the marked item (only shown if a
+        // sort uses it), and `sorted` for the green bars.
+        const SORT_INFO = {
+            bubble: { name: 'Bubble sort' },
+            selection: { name: 'Selection sort', mark: 'Smallest so far' },
+            insertion: { name: 'Insertion sort', mark: 'Item being placed', sorted: 'Sorted section' },
+        };
+
+        function setUpSortSteppers(root) {
+            root.querySelectorAll('.markdown-body sort-stepper').forEach(placeholder => {
+                const algorithm = (placeholder.getAttribute('algorithm') || 'bubble').trim().toLowerCase();
+                const values = (placeholder.getAttribute('values') || '').split(',')
+                    .map(v => v.trim()).filter(v => v !== '').map(Number).filter(Number.isFinite);
+                if (!SORT_STEPS[algorithm] || values.length < 2) return;
+                // marked wraps the tag in a <p>. Replace that too, since a <div> can't go inside a <p>.
+                const parent = placeholder.parentElement;
+                const target = parent?.tagName === 'P' && parent.childNodes.length === 1 ? parent : placeholder;
+                target.replaceWith(createSortStepper(algorithm, values));
+            });
+        }
+
+        function createSortStepper(algorithm, values) {
+            const frames = SORT_STEPS[algorithm](values);
+            const last = frames.length - 1;
+            const info = SORT_INFO[algorithm] || {};
+            const name = info.name || algorithm;
+            const stepper = document.createElement('div');
+            stepper.className = 'sort-stepper';
+            stepper.tabIndex = 0; // So the arrow keys work after clicking on it
+            stepper.setAttribute('role', 'region');
+            stepper.setAttribute('aria-label', `${name}, step by step`);
+            stepper.innerHTML = `
+                <div class="sort-bars"></div>
+                <p class="sort-message" aria-live="polite"></p>
+                <div class="sort-controls">
+                    <button type="button" class="btn sort-first" aria-label="First step">⏮</button>
+                    <button type="button" class="btn sort-prev">← Back</button>
+                    <input type="range" class="sort-slider" min="0" max="${last}" value="0" aria-label="Step">
+                    <button type="button" class="btn sort-next">Next →</button>
+                    <button type="button" class="btn sort-last" aria-label="Last step">⏭</button>
+                </div>
+                <div class="sort-footer">
+                    <span class="sort-step-count"></span>
+                    <span class="sort-legend">
+                        ${info.mark ? `<span><i class="is-mark"></i>${info.mark}</span>` : ''}
+                        <span><i class="is-compare"></i>Comparing</span>
+                        ${frames.some(frame => frame.kind === 'swap') ? '<span><i class="is-swap"></i>Swapped</span>' : ''}
+                        <span><i class="is-sorted"></i>${info.sorted || 'In its final spot'}</span>
+                    </span>
+                </div>`;
+
+            // One bar per item. Bars keep their element as they move, so a swap slides them past each other.
+            const barsEl = stepper.querySelector('.sort-bars');
+            const min = Math.min(0, ...values), max = Math.max(...values);
+            const width = 100 / values.length;
+            const bars = values.map(value => {
+                const bar = document.createElement('div');
+                bar.className = 'sort-bar';
+                bar.style.width = `${width}%`;
+                const height = max === min ? 100 : 15 + 85 * (value - min) / (max - min);
+                bar.innerHTML = `<span class="sort-bar-label">${value}</span><span class="sort-bar-fill" style="height:${height}%"></span>`;
+                barsEl.appendChild(bar);
+                return bar;
+            });
+
+            const slider = stepper.querySelector('.sort-slider');
+            const message = stepper.querySelector('.sort-message');
+            const count = stepper.querySelector('.sort-step-count');
+            const prevBtn = stepper.querySelector('.sort-prev');
+            const nextBtn = stepper.querySelector('.sort-next');
+            const firstBtn = stepper.querySelector('.sort-first');
+            const lastBtn = stepper.querySelector('.sort-last');
+            let step = 0;
+
+            function show(n) {
+                step = Math.max(0, Math.min(last, n));
+                const frame = frames[step];
+                frame.order.forEach((id, position) => { bars[id].style.left = `${position * width}%`; });
+                bars.forEach((bar, id) => {
+                    bar.classList.toggle('is-compare', frame.kind === 'compare' && frame.active.includes(id));
+                    bar.classList.toggle('is-mark', frame.mark === id);
+                    bar.classList.toggle('is-swap', frame.kind === 'swap' && frame.active.includes(id));
+                    bar.classList.toggle('is-sorted', frame.sorted.includes(id));
+                });
+                message.textContent = frame.msg;
+                count.textContent = `Step ${step + 1} of ${frames.length}`;
+                slider.value = step;
+                prevBtn.disabled = firstBtn.disabled = step === 0;
+                nextBtn.disabled = lastBtn.disabled = step === last;
+            }
+
+            slider.addEventListener('input', () => show(Number(slider.value)));
+            prevBtn.addEventListener('click', () => show(step - 1));
+            nextBtn.addEventListener('click', () => show(step + 1));
+            firstBtn.addEventListener('click', () => show(0));
+            lastBtn.addEventListener('click', () => show(last));
+            stepper.addEventListener('keydown', e => {
+                if (e.target === slider) return; // The slider handles its own arrow keys
+                const moves = { ArrowLeft: step - 1, ArrowRight: step + 1, Home: 0, End: last };
+                if (!(e.key in moves)) return;
+                e.preventDefault();
+                show(moves[e.key]);
+            });
+            show(0);
+            return stepper;
         }
 
         // --- PDF VIEWER ---

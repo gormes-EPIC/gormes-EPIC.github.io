@@ -1351,6 +1351,59 @@ body:not([class*="-mode"]) .email-btn { color: #1f1f1f; }
 .pdf-viewer:fullscreen { display: flex; flex-direction: column; border: none; border-radius: 0; }
 .pdf-viewer:fullscreen .pdf-stage { flex: 1; overflow: auto; }
 
+/* Sort Stepper (embedded in markdown via <sort-stepper algorithm="bubble" values="...">) */
+.sort-stepper {
+    margin: 1rem 0;
+    padding: 1rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+}
+.sort-stepper:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.sort-bars { position: relative; height: 200px; margin: 0 auto; max-width: 520px; }
+.sort-bar {
+    position: absolute;
+    bottom: 0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 0 4px;
+    box-sizing: border-box;
+    transition: left 0.35s ease;
+}
+.sort-bar-fill {
+    width: 100%;
+    border-radius: 4px 4px 0 0;
+    background: var(--badge-optional-text);
+    transition: background-color 0.2s;
+}
+.sort-bar-label { font-weight: bold; margin-bottom: 0.25rem; }
+/* Later rules win, so a sorted bar that's being compared shows the compare color */
+.sort-bar.is-sorted .sort-bar-fill, .sort-legend .is-sorted { background: var(--badge-exercise-text); }
+.sort-bar.is-mark .sort-bar-fill, .sort-legend .is-mark { background: var(--badge-note-text); }
+.sort-bar.is-compare .sort-bar-fill, .sort-legend .is-compare { background: var(--badge-wfr-text); }
+.sort-bar.is-swap .sort-bar-fill, .sort-legend .is-swap { background: var(--badge-assign-text); }
+.sort-message { text-align: center; min-height: 3em; margin: 0.75rem 0 0.5rem; }
+.sort-controls { display: flex; align-items: center; gap: 0.5rem; }
+.sort-controls .btn { padding: 0.35rem 0.75rem; font-size: 0.85rem; }
+.sort-controls .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.sort-slider { flex: 1; min-width: 0; accent-color: var(--primary); cursor: pointer; }
+.sort-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    margin-top: 0.5rem;
+    font-size: 0.85rem;
+    opacity: 0.85;
+}
+.sort-legend { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; }
+.sort-legend i { display: inline-block; width: 0.8em; height: 0.8em; border-radius: 2px; margin-right: 0.35em; vertical-align: -0.05em; }
+@media (prefers-reduced-motion: reduce) { .sort-bar, .sort-bar-fill { transition: none; } }
+@media (max-width: 500px) { .sort-first, .sort-last { display: none; } }
+
 /* Markdown Styles including Links */
 .markdown-body a { color: var(--primary); text-decoration: none; font-weight: 500; }
 .markdown-body a:hover { text-decoration: underline; }

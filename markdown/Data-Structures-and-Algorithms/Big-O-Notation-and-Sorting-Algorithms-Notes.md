@@ -152,7 +152,7 @@ Each animation below shows one sort step by step. As you read, notice what makes
 
 Go through the array and **swap any two neighbors that are out of order**. After each pass, the biggest remaining item has "bubbled" to the end. Stop when a pass makes no swaps.
 
-<img src="/assets/sorting-bubble-sort.gif" alt="Bubble sort animation on the array 6, 3, 8, 2, 7, 1: neighbors are compared and swapped until the array is sorted">
+<sort-stepper algorithm="bubble" values="6, 3, 8, 2, 7, 1"></sort-stepper>
 
 - **Worst and average case $O(n^2)$:** up to $n$ passes, each comparing up to $n$ pairs.
 - **Best case $O(n)$:** if the array is already sorted, one pass with no swaps is enough.
@@ -161,7 +161,7 @@ Go through the array and **swap any two neighbors that are out of order**. After
 
 **Find the smallest item and swap it to the front.** Then find the smallest of the rest and swap it into the second spot, and so on.
 
-<img src="/assets/sorting-selection-sort.gif" alt="Selection sort animation on the array 6, 3, 8, 2, 7, 1: the smallest remaining item is found and swapped into place each round">
+<sort-stepper algorithm="selection" values="6, 3, 8, 2, 7, 1"></sort-stepper>
 
 - **Best, worst, and average case $O(n^2)$:** it scans the whole unsorted part every round, even if the array is already sorted.
 
@@ -169,7 +169,7 @@ Go through the array and **swap any two neighbors that are out of order**. After
 
 Treat the start of the array as a **sorted section**. Take the next item and **slide it left** into the right spot in the sorted section. Repeat until everything is in the sorted section.
 
-<img src="/assets/sorting-insertion-sort.gif" alt="Insertion sort animation on the array 6, 3, 8, 2, 7, 1: each item slides left into its place in the growing sorted section">
+<sort-stepper algorithm="insertion" values="6, 3, 8, 2, 7, 1"></sort-stepper>
 
 - **Worst and average case $O(n^2)$:** each item may slide far to the left. In the worst case, a backwards array, every item slides all the way to the front.
 - **Best case $O(n)$:** if the array is already sorted, nothing slides.

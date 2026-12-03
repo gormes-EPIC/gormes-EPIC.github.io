@@ -27,12 +27,7 @@ Every recursive method needs two things:
 
 For example, here's how `power(2, 3)` finds $2^3$. Each call waits for the call below it, then multiplies its answer by 2:
 
-```
-power(2, 3) = 2 * power(2, 2)              = 2 * 4 = 8
-              power(2, 2) = 2 * power(2, 1) = 2 * 2 = 4
-                            power(2, 1) = 2 * power(2, 0) = 2 * 1 = 2
-                                          power(2, 0) = 1   ← base case
-```
+<img src="/assets/recursion-refresher-power.png" alt="power(2, 3) calls power(2, 2), which calls power(2, 1), which calls power(2, 0) = 1, the base case. The answers come back up: 2, then 4, then 8.">
 
 ## Iteration vs. Recursion
 
