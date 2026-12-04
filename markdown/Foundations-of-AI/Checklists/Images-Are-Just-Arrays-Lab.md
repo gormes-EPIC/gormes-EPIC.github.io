@@ -6,14 +6,25 @@
 
 - [ ] Download the <a href="assets/Images-Are-Just-Arrays-Lab-Template.ipynb" download>Images Are Just Arrays Lab notebook template</a>
 - [ ] Save 2–3 of your own photos in the same folder as the notebook
-- [ ] Activate your virtual environment and install `numpy`, `pillow`, and `matplotlib`
+- [ ] Activate your virtual environment
+- [ ] Install the libraries in the terminal: `pip install numpy matplotlib pillow`
 - [ ] Write your research question at the top of your notebook
 
 ## Step 2: Load Your Photos
 
 - [ ] Load each photo as a NumPy array with Pillow
+- [ ] Show each photo with `matplotlib`
 - [ ] Print each array's shape, smallest value, and largest value
 - [ ] In a markdown cell, explain what those numbers mean
+
+<details>
+<summary>Stuck? I get "No module named PIL" or "No module named matplotlib".</summary>
+
+- Check that your virtual environment is active, then run the `pip install` line again.
+- Install `pillow`, not `PIL`. Pillow is the package you install, and `PIL` is the name you import.
+- Make sure VS Code is using your virtual environment as the notebook's kernel (top right of the notebook).
+
+</details>
 
 <details>
 <summary>Stuck? My photo won't load.</summary>

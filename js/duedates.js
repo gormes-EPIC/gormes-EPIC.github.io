@@ -168,7 +168,7 @@ const dueDates = {
         { file: "Build-a-Neural-Network-by-Hand-Lab", due: "2027-03-04", points: 20, category: "Assignments" },
         { file: "Ticket-Price-Regression-in-Keras-Lab", due: "2027-03-04", points: 20, category: "Assignments" },
         { file: "Why-Did-the-Model-Say-No-Lab", due: "2027-03-04", points: 20, category: "Assignments" },
-        { file: "Creating-Adversarial-Simon-Lab", due: "2027-03-04", points: 20, category: "Assignments" },
+        { file: "Creating-an-Adversarial-Game-Lab", due: "2027-03-04", points: 20, category: "Assignments" },
         { file: "Weapons-of-Math-Destruction", due: "2027-02-24", points: 30, category: "WFR" },
 
         // Unit 3

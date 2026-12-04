@@ -31,31 +31,39 @@
 
 ### Data
 
-2. Save 2–3 of your own photos in the same folder as your notebook.
+2. **Install the libraries.** In the terminal, activate your virtual environment, then run:
 
-3. Load each photo as a NumPy array with Pillow: `np.array(Image.open(file_name).convert("RGB"))`. Print each array's **shape**, **smallest value**, and **largest value**. In a markdown cell, explain what the numbers mean.
+    ```
+    pip install numpy matplotlib pillow
+    ```
+
+    `pillow` is the package that gives you `PIL`, and `matplotlib` includes `matplotlib.pyplot`.
+
+3. Save 2–3 of your own photos in the same folder as your notebook.
+
+4. Load each photo as a NumPy array with Pillow: `np.array(Image.open(file_name).convert("RGB"))`. **Show** each photo with `matplotlib`. Print each array's **shape**, **smallest value**, and **largest value**. In a markdown cell, explain what the numbers mean.
 
 ### Build
 
 Use only array math (slicing and arithmetic), not built-in image filters.
 
-4. **Crop** a 100×100 square from the top right corner.
+5. **Crop** a 100×100 square from the top right corner.
 
-5. **Flip** the photo left to right, then upside down.
+6. **Flip** the photo left to right, then upside down.
 
-6. **Grayscale:** make each pixel $0.299R + 0.587G + 0.114B$. *Tip: show it with `plt.imshow(gray, cmap="gray")`.*
+7. **Grayscale:** make each pixel $0.299R + 0.587G + 0.114B$. *Tip: show it with `plt.imshow(gray, cmap="gray")`.*
 
-7. **Invert:** make each pixel $255 - \text{pixel}$.
+8. **Invert:** make each pixel $255 - \text{pixel}$.
 
-8. **Blur:** write a loop that sets each pixel of your grayscale image to the average of the 3×3 square around it. You'll use this loop again in the Is It a Cat? Lab.
+9. **Blur:** write a loop that sets each pixel of your grayscale image to the average of the 3×3 square around it. You'll use this loop again in the Is It a Cat? Lab.
 
 ### Interpret
 
-9. Make a markdown table with the shape, smallest value, and largest value of the original and each new version.
+10. Make a markdown table with the shape, smallest value, and largest value of the original and each new version.
 
-10. Make a **before-and-after grid**: one figure that shows a photo next to each of its new versions. *Tip: try `plt.subplots()`.*
+11. Make a **before-and-after grid**: one figure that shows a photo next to each of its new versions. *Tip: try `plt.subplots()`.*
 
-11. At the end of your notebook, answer your research question in 150–300 words. Explain why the blur loses detail, and include at least one limitation.
+12. At the end of your notebook, answer your research question in 150–300 words. Explain why the blur loses detail, and include at least one limitation.
 
 ## Extension (Optional)
 
@@ -75,7 +83,6 @@ Find the edges in your photo with the Sobel kernel below. Use your blur loop, bu
 - [matplotlib Image Tutorial](https://matplotlib.org/stable/tutorials/images.html)
 - Negative indexes count from the end of an array, and a step of `-1` reverses it.
 - The blur loop is slow on big photos. Crop or shrink your photo first if it takes too long.
-- Make sure you activate your virtual environment before you `pip install numpy pillow matplotlib`.
 
 ## Reflection Questions
 1. How is a color image stored differently than a grayscale image?

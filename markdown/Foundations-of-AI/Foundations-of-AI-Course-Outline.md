@@ -28,7 +28,7 @@
 <li>Regression with Keras</li>
 <li>Deploying a model as an API</li>
 <li>Bias, fairness, and interpretability (SHAP and LIME)</li>
-<li>Using a model as an opponent: Adversarial Simon</li>
+<li>Using a model as an opponent in your Software Engineering game</li>
 </ol>
 </li>
 <li>Computer vision and tuning

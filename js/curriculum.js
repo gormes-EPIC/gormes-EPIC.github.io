@@ -264,7 +264,7 @@ const curriculum = {
                 { file: "Build-a-Neural-Network-by-Hand-Lab", type: "assignment", unit: 2 },
                 { file: "Ticket-Price-Regression-in-Keras-Lab", type: "assignment", unit: 2 },
                 { file: "Why-Did-the-Model-Say-No-Lab", displayName: "Why Did the Model Say No? Lab", type: "assignment", unit: 2 },
-                { file: "Creating-Adversarial-Simon-Lab", type: "assignment", unit: 2 },
+                { file: "Creating-an-Adversarial-Game-Lab", type: "assignment", unit: 2 },
                 { file: "Weapons-of-Math-Destruction", type: "wfr", unit: 2 },
 
                 // Unit 3: Computer Vision and Tuning (Labs 8–9)
