@@ -247,6 +247,7 @@ const curriculum = {
                 // Unit 0: Data Foundations (Labs 1–2)
                 { file: "Statistics-and-Matrices-Math-Practice", type: "exercise", unit: 0 },
                 { file: "pandas-Notes", type: "notes", unit: 0 },
+                { file: "NumPy-and-Images-Notes", type: "notes", unit: 0 },
                 { file: "Images-Are-Just-Arrays-Lab", type: "assignment", unit: 0 },
                 { file: "Data-Scavenger-Hunt-Activity", type: "assignment", unit: 0 },
                 { file: "Answering-a-Research-Question-with-Data-Lab", type: "assignment", unit: 0 },
@@ -267,7 +268,7 @@ const curriculum = {
                 { file: "Weapons-of-Math-Destruction", type: "wfr", unit: 2 },
 
                 // Unit 3: Computer Vision and Tuning (Labs 8–9)
-                { file: "Convolution-and-Trade-offs-Math-Practice", type: "exercise", unit: 3 },
+                { file: "Convolution-and-Trade-offs-Math-Practice", displayName: "Convolution and Trade-offs Math Practice", type: "exercise", unit: 3 },
                 { file: "Is-It-a-Cat-Lab", displayName: "Is It a Cat? Lab", type: "assignment", unit: 3 },
                 { file: "Tune-It-for-a-Purpose-Lab", type: "assignment", unit: 3 },
                 { file: "Creating-a-Resume", type: "wfr", unit: 3 },

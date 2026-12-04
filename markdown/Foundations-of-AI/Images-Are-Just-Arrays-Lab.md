@@ -69,6 +69,7 @@ Find the edges in your photo with the Sobel kernel below. Use your blur loop, bu
 
 ## Tips, Tricks, and Resources
 
+- [NumPy and Images Notes](#Foundations-of-AI/NumPy-and-Images-Notes): everything you need for this lab, plus common traps.
 - [NumPy Indexing and Slicing](https://numpy.org/doc/stable/user/basics.indexing.html)
 - [Pillow: Opening an image](https://pillow.readthedocs.io/en/stable/reference/Image.html#PIL.Image.open)
 - [matplotlib Image Tutorial](https://matplotlib.org/stable/tutorials/images.html)

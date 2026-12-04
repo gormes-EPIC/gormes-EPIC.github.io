@@ -1,7 +1,7 @@
 # Answering a Research Question with Data Lab
 
 ## Objectives
-1. Write a testable research question about a dataset you found in the Data Scavenger Hunt.
+1. Choose a dataset on a topic that interests you, and write a testable research question it can answer.
 2. Clean a dataset by handling missing values, wrong data types, duplicates, and outliers, and keep a cleaning log.
 3. Find patterns with `groupby`, pivot tables, and correlation.
 4. Tell a data story with three visualizations that move from context, to pattern, to why it matters.
@@ -13,49 +13,70 @@
 | ----------- | ----------- |
 | data cleaning | the process of fixing or removing incorrect, missing, duplicate, or inconsistently formatted data |
 | missing value | an empty entry in a dataset, shown as `NaN` in `pandas` |
+| outlier | a value far from the rest of the data, like a typo or a rare extreme case |
+| cleaning log | a list of every change you made to your data and why |
+| pivot table | a table that summarizes one column, broken down by two others (like average price by city and year) |
+| correlation | how strongly two numeric columns move together, from -1 to 1 |
 | visualization | a chart or graph that represents data visually, such as a bar chart, line graph, histogram, or scatter plot |
 
 ## Your Task
 
-1. Browse [Kaggle Datasets](https://www.kaggle.com/datasets) and choose a dataset on a topic that interests you. **Do not choose an image dataset.** Your dataset should be tabular (rows and columns), such as a `.csv` file.
+### Research Question
 
-2. Write a research question that your dataset can answer. A good research question is specific and measurable. For example, *"Do movies with higher budgets earn higher ratings?"* is better than *"What makes a good movie?"* Check with your instructor before moving on.
+1. Choose a dataset on a topic that interests you. It must be **tabular** (rows and columns, like a `.csv` file), not images. [Kaggle Datasets](https://www.kaggle.com/datasets) is a good place to look.
 
-3. Download your dataset and save it in the same folder as a new Jupyter Notebook file. Then, using `pandas`, load your data into a **dataframe**.
+2. Write a research question your dataset can answer. Make it specific and testable: *"Do movies with higher budgets earn higher ratings?"* is better than *"What makes a good movie?"* Check with your instructor before moving on.
 
-4. Explore your data. Add a markdown cell describing what each row represents, which columns you will use, and how many rows and columns there are. *Tip: Try using `.head()`, `.info()`, and `.shape`.* **Remember how you create data dictionaries last semester.**
+### Data
 
-5. Clean your data. In a markdown cell, explain each change you made and why.
-    - Find and handle missing values.
-    - Find and remove duplicate rows.
-    - Fix inconsistent formatting, such as mismatched capitalization, extra spaces, or numbers stored as text.
-    - *Do your best with this step. You may encounter complex issues that you are unable to solve or incorrect data. In that case consult with your instructor.*
+3. Save your dataset in the same folder as a new Jupyter Notebook, and load it into a `pandas` **dataframe**.
 
-6. Using `matplotlib`, create a visualization  that help answer your research question. You may need more than one here! Also, **add a paragraph explaination of what is happening in you graph and why it matters.** Choose the type of chart that fits each comparison:
-    - **Bar chart** - comparing categories
-    - **Line graph** - showing change over time
-    - **Histogram** - showing the distribution of one variable
-    - **Scatter plot** - showing the relationship between two variables
+4. **Explore.** In a markdown cell, describe what each row represents, which columns you'll use, and how many rows and columns there are.
 
-    Every chart needs a title, labeled axes, and a short markdown explanation of what it shows.
+5. **Clean.** Keep a **cleaning log** in a markdown cell: every change you make and why.
+    - Missing values
+    - Wrong data types, like numbers stored as text
+    - Duplicate rows
+    - Outliers: decide whether each one is a mistake to remove or a real value to keep
+    - Inconsistent formatting, like mismatched capitalization or extra spaces
 
-7. Your visualization(s) and explainations should tell a **data story**. Order them so each one builds on the last and leads toward your conclusion.
+    *If you find a problem you can't solve, ask your instructor.*
 
-8. At the end of your notebook, add a conclusion that answers your research question using evidence from your visualizations.
+### Analyze
+
+6. Find patterns using `groupby`, a pivot table, and correlation. In a markdown cell, describe what you found.
+
+### Interpret
+
+7. Make **three visualizations** that tell a data story, in this order:
+    1. **Context:** what the data looks like overall.
+    2. **Pattern:** the main thing you found.
+    3. **Why it matters:** what the pattern means for your question.
+
+    Every chart needs a title, labeled axes, and a short markdown explanation. Pick the chart type that fits:
+    - **Bar chart:** comparing categories
+    - **Line graph:** change over time
+    - **Histogram:** the distribution of one variable
+    - **Scatter plot:** the relationship between two variables
+
+8. At the end of your notebook, answer your research question with evidence from your analysis and charts. Include a paragraph on **correlation vs. causation**: does your data show that one thing *causes* another, or only that they're related?
 
 ## Tips, Tricks, and Resources
 
-- [Kaggle Datasets](https://www.kaggle.com/datasets) - use the filters to search for `CSV` files, and look for datasets with a high **Usability** score.
+- [pandas Notes](#Foundations-of-AI/pandas-Notes): loading, grouping, and making new columns.
+- [Kaggle Datasets](https://www.kaggle.com/datasets): filter for `CSV` files, and look for a high **Usability** score.
 - [pandas Missing Data Guide](https://pandas.pydata.org/docs/user_guide/missing_data.html)
 - [matplotlib Plot Types](https://matplotlib.org/stable/plot_types/index.html)
-- Useful `pandas` cleaning methods: `.isna()`, `.dropna()`, `.fillna()`, `.duplicated()`, `.drop_duplicates()`, `.str.strip()`, `.str.lower()`, and `pd.to_numeric()`.
+- Cleaning: `.isna()`, `.dropna()`, `.fillna()`, `.duplicated()`, `.drop_duplicates()`, `.str.strip()`, `.str.lower()`, `pd.to_numeric()`, `.describe()`
+- Analyzing: `.groupby()`, `pd.pivot_table()`, `.corr()`
 - Make sure you activate your virtual environment before you `pip install pandas matplotlib`.
 
 ## Reflection Questions
 1. Why did you choose your research question, and how did your dataset make it possible to answer?
 2. What problems did you find in your data, and how did cleaning it change your results?
-3. Why did you choose each type of visualization? How do your visualization(s) work together to tell a story?
+3. Why did you choose each type of chart? How do your three visualizations work together to tell a story?
 4. What are the limitations of your conclusion? What other data would help you answer your question more confidently?
+5. Did your data show that one thing *causes* another, or only that they are related? How could you test whether it's really a cause?
 
 ## How to Submit
 

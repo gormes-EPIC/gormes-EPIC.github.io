@@ -10,35 +10,40 @@
 
 | Vocabulary| Description |
 | ----------- | ----------- |
-| dataframe | a two-dimensional data structure consisting of rows and columns, much like an SQL database | 
+| dataframe | a two-dimensional data structure consisting of rows and columns, much like a SQL table |
+| aggregate | summarizing many rows into one value, like a count, sum, average, or max |
+| merge | combining two dataframes on a shared column, like a SQL `JOIN` |
 
 ## Your Task
 
 > **Start here:** Download the <a href="assets/Data-Scavenger-Hunt-Activity-Template.ipynb" download>Data Scavenger Hunt notebook template</a>. It walks you through each step below.
 
-1. Download the following dataset from GitHub: [FIFA Dataset](https://github.com/gormes-EPIC/fifa-dataset)
+You'll use World Cup data to answer two questions:
+- Which country is the most successful in World Cup history?
+- Does the host country have an advantage?
 
-2. Open the notebook template (or create a new Jupyter Notebook file). Then, using `pandas`, create two **dataframes** for the `tournaments.csv` and `matches.csv`
+1. Download `tournaments.csv` and `matches.csv` from the [FIFA Dataset](https://github.com/gormes-EPIC/fifa-dataset). Save them in the same folder as your notebook.
 
-3. Using this dataset, we are going to answer two questions:
-    - Which country is the most successful in World Cup history?
-    - Does the host country have an advantage?
+2. Using `pandas`, load each file into its own **dataframe**: `tournaments` and `matches`.
 
-4. Take a look at both questions, what do these questions really mean? What does it mean to be "most successful" or "having an advantage"? *There can be multiple correct answers here, but you will need to defend your answer.*
+3. **Explore the data.** Look at the first few rows and the column names of each dataframe. How many tournaments and matches are there? Which column connects the two tables?
 
-5. Using aggregation functions like `.count()` and `.sum()` with tools like `.join()` and `.groupby()`, answer the following questions. **Think about how you used SQL queries in the previous semester.**
+4. **Define the questions.** What does "most successful" mean? What does "host advantage" mean? Write your definitions in a markdown cell. *There's more than one correct answer, but you need to defend yours.*
 
-6. At the end of your notebook, add a short explanation of why your data represents the prompt and what your conclusion was.
+5. **Find the most successful country.** Use `.groupby()` with aggregate functions like `.count()`, `.sum()`, `.mean()`, and `.max()`. **Think about how you'd write it as a SQL query.**
 
+6. **Check for a host advantage.** The host is in `tournaments` and the results are in `matches`, so combine the two tables first. Then compare the host's results to everyone else's.
+
+7. At the end of your notebook, explain your conclusion for each question. Include **at least one statistic** for each.
 
 ## Tips, Tricks, and Resources
 
-- [World Cup Dataset](https://www.kaggle.com/datasets/abecklas/fifa-world-cup)
-
+- [pandas Notes](#Foundations-of-AI/pandas-Notes): loading, combining, and grouping data.
+- Combine tables with `pd.merge()` or `.join()`. This is like a `JOIN` in SQL.
 
 ## Reflection Questions
-1. How are dataframes similar or different than SQL databases?
-2. How did you decide what the most successful team was and how did you decide if a home team had an advantage? Defend your choices. 
+1. How are dataframes similar to or different from SQL databases?
+2. How did you decide what the most successful team was, and how did you decide if a host had an advantage? Defend your choices.
 
 ## How to Submit
 

@@ -40,7 +40,7 @@
 <details>
 <summary>Stuck? Think SQL.</summary>
 
-Think about how you'd answer this with a SQL query using `GROUP BY` and `COUNT`. The `pandas` versions are `.groupby()` and `.count()`, `.sum()`, or `.mean()`.
+Think about how you'd answer this with a SQL query using `GROUP BY` and `COUNT`. The `pandas` versions are `.groupby()` and `.count()`, `.sum()`, `.mean()`, or `.max()`.
 
 </details>
 

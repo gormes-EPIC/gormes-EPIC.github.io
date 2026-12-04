@@ -148,43 +148,42 @@ const dueDates = {
         { file: "Update-Your-Portfolio", due: "2026-12-10", points: 30, category: "WFR" }
     ],
     "Foundations-of-AI": [
-        // Due dates aren't set yet, so these show as TBD.
-        { name: "Professionalism Points", due: "", points: 57, category: "WFR" },
+        { name: "Professionalism Points", due: "2027-05-12", points: 57, category: "WFR" },
 
         // Unit 0
-        { file: "Statistics-and-Matrices-Math-Practice", due: "", points: 10, category: "Assignments" },
-        { file: "Images-Are-Just-Arrays-Lab", due: "", points: 20, category: "Assignments" },
-        { file: "Data-Scavenger-Hunt-Activity", due: "", points: 10, category: "Assignments" },
-        { file: "Answering-a-Research-Question-with-Data-Lab", due: "", points: 20, category: "Assignments" },
-        { file: "Data-as-Argument", due: "", points: 30, category: "WFR" },
+        { file: "Statistics-and-Matrices-Math-Practice", due: "2027-01-22", points: 10, category: "Assignments" },
+        { file: "Images-Are-Just-Arrays-Lab", due: "2027-01-22", points: 20, category: "Assignments" },
+        { file: "Data-Scavenger-Hunt-Activity", due: "2027-01-22", points: 10, category: "Assignments" },
+        { file: "Answering-a-Research-Question-with-Data-Lab", due: "2027-01-22", points: 20, category: "Assignments" },
+        { file: "Data-as-Argument", due: "2027-01-13", points: 30, category: "WFR" },
 
         // Unit 1
-        { file: "Distance-Probability-and-Loss-Math-Practice", due: "", points: 10, category: "Assignments" },
-        { file: "Customer-Personas-with-K-Means-Lab", due: "", points: 10, category: "Assignments" },
-        { file: "Titanic-Survival-Classification-Lab", due: "", points: 20, category: "Assignments" },
-        { file: "The-5-Whys", due: "", points: 30, category: "WFR" },
+        { file: "Distance-Probability-and-Loss-Math-Practice", due: "2027-02-11", points: 10, category: "Assignments" },
+        { file: "Customer-Personas-with-K-Means-Lab", due: "2027-02-11", points: 10, category: "Assignments" },
+        { file: "Titanic-Survival-Classification-Lab", due: "2027-02-11", points: 20, category: "Assignments" },
+        { file: "The-5-Whys", due: "2027-02-03", points: 30, category: "WFR" },
 
         // Unit 2
-        { file: "How-Networks-Learn-Math-Practice", due: "", points: 10, category: "Assignments" },
-        { file: "Build-a-Neural-Network-by-Hand-Lab", due: "", points: 20, category: "Assignments" },
-        { file: "Ticket-Price-Regression-in-Keras-Lab", due: "", points: 20, category: "Assignments" },
-        { file: "Why-Did-the-Model-Say-No-Lab", due: "", points: 20, category: "Assignments" },
-        { file: "Creating-Adversarial-Simon-Lab", due: "", points: 20, category: "Assignments" },
-        { file: "Weapons-of-Math-Destruction", due: "", points: 30, category: "WFR" },
+        { file: "How-Networks-Learn-Math-Practice", due: "2027-03-04", points: 10, category: "Assignments" },
+        { file: "Build-a-Neural-Network-by-Hand-Lab", due: "2027-03-04", points: 20, category: "Assignments" },
+        { file: "Ticket-Price-Regression-in-Keras-Lab", due: "2027-03-04", points: 20, category: "Assignments" },
+        { file: "Why-Did-the-Model-Say-No-Lab", due: "2027-03-04", points: 20, category: "Assignments" },
+        { file: "Creating-Adversarial-Simon-Lab", due: "2027-03-04", points: 20, category: "Assignments" },
+        { file: "Weapons-of-Math-Destruction", due: "2027-02-24", points: 30, category: "WFR" },
 
         // Unit 3
-        { file: "Convolution-and-Trade-offs-Math-Practice", due: "", points: 10, category: "Assignments" },
-        { file: "Is-It-a-Cat-Lab", due: "", points: 20, category: "Assignments" },
-        { file: "Tune-It-for-a-Purpose-Lab", due: "", points: 20, category: "Assignments" },
-        { file: "Creating-a-Resume", due: "", points: 30, category: "WFR" },
+        { file: "Convolution-and-Trade-offs-Math-Practice", due: "2027-04-01", points: 10, category: "Assignments" },
+        { file: "Is-It-a-Cat-Lab", due: "2027-04-01", points: 20, category: "Assignments" },
+        { file: "Tune-It-for-a-Purpose-Lab", due: "2027-04-01", points: 20, category: "Assignments" },
+        { file: "Creating-a-Resume", due: "2027-03-17", points: 30, category: "WFR" },
 
         // Unit 4
-        { file: "Probability-and-Sampling-Math-Practice", due: "", points: 10, category: "Assignments" },
-        { file: "Embeddings-and-Sets-Math-Practice", due: "", points: 10, category: "Assignments" },
-        { file: "Talking-to-and-Adjusting-an-LLM-Lab", due: "", points: 20, category: "Assignments" },
-        { file: "Update-Your-Portfolio", due: "", points: 30, category: "WFR" },
+        { file: "Probability-and-Sampling-Math-Practice", due: "2027-04-22", points: 10, category: "Assignments" },
+        { file: "Embeddings-and-Sets-Math-Practice", due: "2027-04-22", points: 10, category: "Assignments" },
+        { file: "Talking-to-and-Adjusting-an-LLM-Lab", due: "2027-04-22", points: 20, category: "Assignments" },
+        { file: "Update-Your-Portfolio", due: "2027-04-07", points: 30, category: "WFR" },
 
         // Unit 5
-        { file: "Final-Project", due: "", points: 40, category: "Assignments" },
+        { file: "Final-Project", due: "2027-05-14", points: 40, category: "Assignments" },
     ],
 };
