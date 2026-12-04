@@ -144,6 +144,39 @@ Inertia $= 4 + 4 + 8 = 16$
 
 ## Exercise 8
 
+K-Means groups points by repeating two steps: **assign** each point to its closest centroid, then **update** each centroid to the average of its points.
+
+| Point | A | B | C | D | E | F |
+| --- | --- | --- | --- | --- | --- | --- |
+| Location | $(0, 0)$ | $(2, 0)$ | $(1, 3)$ | $(6, 5)$ | $(8, 5)$ | $(7, 8)$ |
+
+The two starting centroids are $C_1 = (1, 0)$ and $C_2 = (7, 7)$.
+
+1. Assign each point to its closest centroid.
+2. Update both centroids.
+3. Assign the points again using the new centroids. Does anything change? What does that mean?
+
+<details>
+<summary>Click here to view the answer</summary>
+
+1. Comparing squared distances is enough to find the closest one:
+
+| Point | To $C_1 = (1, 0)$ | To $C_2 = (7, 7)$ | Closest |
+| --- | --- | --- | --- |
+| A | $1$ | $98$ | $C_1$ |
+| B | $1$ | $74$ | $C_1$ |
+| C | $9$ | $52$ | $C_1$ |
+| D | $50$ | $5$ | $C_2$ |
+| E | $74$ | $5$ | $C_2$ |
+| F | $100$ | $1$ | $C_2$ |
+
+2. $C_1 = \left(\frac{0 + 2 + 1}{3}, \frac{0 + 0 + 3}{3}\right) = (1, 1)$ and $C_2 = \left(\frac{6 + 8 + 7}{3}, \frac{5 + 5 + 8}{3}\right) = (7, 6)$
+3. Nothing changes: A, B, and C are still closest to $C_1$, and D, E, and F to $C_2$. The algorithm has **converged**, so K-Means stops.
+
+</details>
+
+## Exercise 9
+
 A K-nearest neighbors (KNN) model predicts a new point's class by a **majority vote** of its K closest points. A new passenger is at $(2, 2)$.
 
 | Passenger | Point | Survived? |
@@ -171,7 +204,7 @@ Changing K can change the prediction.
 
 </details>
 
-## Exercise 9
+## Exercise 10
 
 Three passengers:
 
@@ -194,7 +227,7 @@ Three passengers:
 
 </details>
 
-## Exercise 10
+## Exercise 11
 
 A model made predictions for three data points. Calculate the mean squared error (MSE).
 
@@ -216,7 +249,7 @@ Use the formula $\text{MSE} = \frac{1}{n}\sum (\text{actual} - \text{predicted})
 
 </details>
 
-## Exercise 11
+## Exercise 12
 
 Two models predict the same three values. The actual values are 10, 20, and 30.
 
@@ -239,7 +272,7 @@ Use the formula $\text{MAE} = \frac{1}{n}\sum |\text{actual} - \text{predicted}|
 
 </details>
 
-## Exercise 12
+## Exercise 13
 
 A line $y = 2x + 1$ is used to predict the data points $(1, 4)$, $(2, 5)$, and $(3, 7)$. Calculate the MSE.
 
@@ -253,7 +286,7 @@ A line $y = 2x + 1$ is used to predict the data points $(1, 4)$, $(2, 5)$, and $
 
 </details>
 
-## Exercise 13
+## Exercise 14
 
 Why do we **square** the errors when calculating loss instead of just adding them up? Use a model with errors of $+5$ and $-5$ as an example.
 
@@ -264,7 +297,7 @@ If you just add the errors, $+5$ and $-5$ cancel out to $0$, which makes the mod
 
 </details>
 
-## Exercise 14
+## Exercise 15
 
 A model has one parameter, $m$. Its loss is $L = (m - 3)^2$, and the slope of the loss at any value of $m$ is $2(m - 3)$.
 
@@ -287,9 +320,9 @@ $m$ is heading toward **3**, where the loss is $0$ (its minimum). The steps get 
 
 </details>
 
-## Exercise 15
+## Exercise 16
 
-Repeat Exercise 14, starting at $m = 7$, but use a learning rate of $1$. Perform two update steps. What goes wrong?
+Repeat Exercise 15, starting at $m = 7$, but use a learning rate of $1$. Perform two update steps. What goes wrong?
 
 <details>
 <summary>Click here to view the answer</summary>
@@ -301,7 +334,7 @@ The model jumps back and forth between $7$ and $-1$ forever and **never reaches 
 
 </details>
 
-## Exercise 16
+## Exercise 17
 
 A model's loss was recorded after each **epoch** (one pass through the training data):
 
@@ -316,7 +349,7 @@ The loss drops a lot at first, then the improvements shrink. By the end, it has 
 
 </details>
 
-## Exercise 17
+## Exercise 18
 
 In your own words, explain how a model "learns" using loss and optimization. Use the words **parameters**, **loss**, and **step** in your answer.
 
@@ -327,7 +360,7 @@ Example answer: A model starts with some **parameters** (like the slope and inte
 
 </details>
 
-## Exercise 18
+## Exercise 19
 
 A bag has 4 red marbles and 6 blue marbles. You pick one marble at random. What is the probability that it is red?
 
@@ -338,7 +371,7 @@ $P(\text{red}) = \frac{4}{10} = 0.4$
 
 </details>
 
-## Exercise 19
+## Exercise 20
 
 A spam filter looked at 100 emails and recorded whether each one was spam and whether it contained the word "free."
 
@@ -363,7 +396,7 @@ Notice that answers 2 and 3 are different. With conditional probability, the ord
 
 </details>
 
-## Exercise 20
+## Exercise 21
 
 A model predicted survival for 150 passengers. "Positive" means *survived*.
 
@@ -386,11 +419,11 @@ Find the:
 3. Recall $= \frac{40}{40 + 20} \approx 0.67$
 4. F1 $= \frac{80}{80 + 10 + 20} = \frac{80}{110} \approx 0.73$
 
-Precision and recall are conditional probabilities, like Exercise 19: $P(\text{survived} \mid \text{predicted survived})$ and $P(\text{predicted survived} \mid \text{survived})$.
+Precision and recall are conditional probabilities, like Exercise 20: $P(\text{survived} \mid \text{predicted survived})$ and $P(\text{predicted survived} \mid \text{survived})$.
 
 </details>
 
-## Exercise 21
+## Exercise 22
 
 In a group of 100 passengers, 90 did not survive. A lazy model always predicts "did not survive." Find its accuracy and its F1 score. What does this show?
 
@@ -401,25 +434,6 @@ In a group of 100 passengers, 90 did not survive. A lazy model always predicts "
 - It never predicts "survived," so $TP = 0$ and F1 $= 0$.
 
 High accuracy can hide a useless model when one class is much bigger. F1 catches this.
-
-</details>
-
-## Exercise 22
-
-Three models were scored on their training and testing data. Is each one overfit, underfit, or a good fit?
-
-| Model | Training accuracy | Testing accuracy |
-| --- | --- | --- |
-| A | 0.98 | 0.70 |
-| B | 0.82 | 0.80 |
-| C | 0.60 | 0.58 |
-
-<details>
-<summary>Click here to view the answer</summary>
-
-- **A: overfit.** Great on training data, much worse on new data. It memorized instead of learning.
-- **B: good fit.** High and about the same on both.
-- **C: underfit.** Low on both. It's too simple.
 
 </details>
 

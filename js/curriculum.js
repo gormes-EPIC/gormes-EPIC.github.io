@@ -245,6 +245,7 @@ const curriculum = {
                 // Comment out a line to hide it.
 
                 // Unit 0: Data Foundations (Labs 1–2)
+                { file: "Math-Background-Pre-assessment", type: "assignment", unit: 0 },
                 { file: "Statistics-and-Matrices-Math-Practice", type: "exercise", unit: 0 },
                 { file: "pandas-Notes", type: "notes", unit: 0 },
                 { file: "NumPy-and-Images-Notes", type: "notes", unit: 0 },

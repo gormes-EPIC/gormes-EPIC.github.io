@@ -151,6 +151,7 @@ const dueDates = {
         { name: "Professionalism Points", due: "2027-05-12", points: 57, category: "WFR" },
 
         // Unit 0
+        { file: "Math-Background-Pre-assessment", due: "2027-01-05", points: 0, category: "Assignments" },
         { file: "Statistics-and-Matrices-Math-Practice", due: "2027-01-22", points: 10, category: "Assignments" },
         { file: "Images-Are-Just-Arrays-Lab", due: "2027-01-22", points: 20, category: "Assignments" },
         { file: "Data-Scavenger-Hunt-Activity", due: "2027-01-22", points: 10, category: "Assignments" },
