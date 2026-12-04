@@ -1,4 +1,4 @@
-# Unit 3 Math Practice
+# Probability and Sampling Math Practice
 
 ## Objectives
 1. Describe common probability distributions, such as uniform and normal, and identify where each appears in real data.

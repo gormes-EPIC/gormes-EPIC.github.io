@@ -1,12 +1,10 @@
-# Unit 0 Math Practice
+# Statistics and Matrices Math Practice
 
 ## Objectives
 1. Calculate measures of center (mean, median, mode) and spread (range, standard deviation), and explain how missing values change them.
 2. Summarize data by group with counts, totals, averages, and rates, and choose a chart that fits a question.
 3. Represent data and images as vectors and matrices, and identify their dimensions.
 4. Perform basic matrix operations, including addition, scalar multiplication, and transposition, and crop, compress, flip, and rotate a grid of pixels.
-5. Describe how transformations such as scaling, rotation, and reflection change a set of points.
-6. Use a Venn diagram to organize data and find probabilities.
 
 ## Exercise 1
 
@@ -346,115 +344,5 @@ $M = \begin{bmatrix} 1 & 2 & 3 \cr 4 & 5 & 6 \end{bmatrix}$
 1. $\begin{bmatrix} 3 & 2 & 1 \cr 6 & 5 & 4 \end{bmatrix}$
 2. $\begin{bmatrix} 4 & 5 & 6 \cr 1 & 2 & 3 \end{bmatrix}$
 3. $\begin{bmatrix} 3 & 6 \cr 2 & 5 \cr 1 & 4 \end{bmatrix}$, which is $3 \times 2$. The last column became the top row.
-
-</details>
-
-## Exercise 21
-
-A triangle has corners at $(1, 1)$, $(3, 1)$, and $(1, 2)$. Every point is **scaled by 2** (both coordinates are multiplied by 2).
-
-1. What are the new corners?
-2. Describe how the triangle changed.
-
-<details>
-<summary>Click here to view the answer</summary>
-
-1. $(2, 2)$, $(6, 2)$, and $(2, 4)$
-2. The triangle keeps the same shape, but every side is twice as long, and every point is twice as far from the origin.
-
-</details>
-
-## Exercise 22
-
-Reflect the point $(2, 3)$:
-
-1. Across the x-axis
-2. Across the y-axis
-
-<details>
-<summary>Click here to view the answer</summary>
-
-1. Across the x-axis, flip the sign of $y$: $(2, -3)$
-2. Across the y-axis, flip the sign of $x$: $(-2, 3)$
-
-</details>
-
-## Exercise 23
-
-Rotating a point 90° counterclockwise around the origin moves $(x, y)$ to $(-y, x)$.
-
-Rotate the point $(3, 1)$ 90° counterclockwise. Does its distance from the origin change?
-
-<details>
-<summary>Click here to view the answer</summary>
-
-$(3, 1) \rightarrow (-1, 3)$
-
-The distance does **not** change. Both points are $\sqrt{10}$ away from the origin. Rotations move points around the origin without stretching or shrinking anything.
-
-</details>
-
-## Exercise 24
-
-For each change below, name the transformation (scaling, rotation, or reflection).
-
-1. $(4, 2) \rightarrow (-4, 2)$
-2. $(4, 2) \rightarrow (2, 1)$
-3. $(4, 2) \rightarrow (-2, 4)$
-
-<details>
-<summary>Click here to view the answer</summary>
-
-1. **Reflection** across the y-axis (only the sign of $x$ flipped)
-2. **Scaling** by $\frac{1}{2}$ (both coordinates were cut in half)
-3. **Rotation** 90° counterclockwise (follows the rule $(x, y) \rightarrow (-y, x)$)
-
-</details>
-
-## Exercise 25
-
-A spam filter checks 50 emails for two words.
-
-- 20 emails contain the word "free."
-- 15 emails contain the word "winner."
-- 8 emails contain **both** words.
-
-1. How many emails contain **neither** word?
-2. What is the probability the email contains "free" **or** "winner"?
-3. What is the probability the email contains **exactly one** of the two words?
-
-*Hint: draw a Venn diagram with one circle for "free" and one for "winner," inside a box for all 50 emails.*
-
-
-<details>
-<summary>Click here to view the answer</summary>
-
-Start with the overlap, then subtract it from each circle:
-
-- **Both:** $8$
-- **Only "free":** $20 - 8 = 12$
-- **Only "winner":** $15 - 8 = 7$
-- **Neither:** $50 - (12 + 8 + 7) = 23$
-
-<div style="text-align: center; margin: 1rem 0;">
-<svg viewBox="0 0 400 270" width="400" style="max-width: 100%; height: auto;" role="img" aria-label="Filled Venn diagram: 12 only free, 8 both, 7 only winner, 23 neither" font-family="inherit" fill="currentColor">
-<rect x="10" y="10" width="380" height="250" rx="8" fill="none" stroke="currentColor" stroke-width="2"/>
-<text x="22" y="34" font-size="15">All 50 emails</text>
-<circle cx="155" cy="150" r="85" fill="#3b82f6" fill-opacity="0.3" stroke="#3b82f6" stroke-width="2"/>
-<circle cx="245" cy="150" r="85" fill="#ef4444" fill-opacity="0.3" stroke="#ef4444" stroke-width="2"/>
-<text x="120" y="56" font-size="15" text-anchor="middle">Has "free"</text>
-<text x="280" y="56" font-size="15" text-anchor="middle">Has "winner"</text>
-<text x="115" y="157" font-size="22" font-weight="bold" text-anchor="middle">12</text>
-<text x="200" y="157" font-size="22" font-weight="bold" text-anchor="middle">8</text>
-<text x="285" y="157" font-size="22" font-weight="bold" text-anchor="middle">7</text>
-<text x="362" y="246" font-size="22" font-weight="bold" text-anchor="middle">23</text>
-</svg>
-</div>
-
-1. $23$ emails contain neither word.
-2. $\frac{12 + 8 + 7}{50} = \frac{27}{50} = 0.54$
-3. $\frac{12 + 7}{50} = \frac{19}{50} = 0.38$
-
-Watch out: if you just add $20 + 15 = 35$, you count the 8 "both" emails twice.
 
 </details>

@@ -3,10 +3,11 @@
 <img src="/assets/titanic.gif">
 
 ## Objectives
-1. Explore feature distributions and describe how they relate to survival outcomes.
-2. Prepare data for classification by handling missing values and encoding categorical features.
-3. Build and train a binary classification model that predicts survival.
-4. Apply PCA to reduce features to principal components, and compare model performance before and after.
+1. Engineer features (like a title from each name and family size), encode categories, and make a stratified train/test split.
+2. Compare a majority-class baseline, logistic regression, and a decision tree or random forest.
+3. Evaluate models with accuracy, precision, recall, F1 score, and a confusion matrix.
+4. Explain which passenger traits matter most using logistic regression coefficients and feature importance.
+5. Use PCA to reduce the features, and explain what you lose in being able to explain the model.
 
 ## Vocabulary
 

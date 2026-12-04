@@ -1,4 +1,4 @@
-# Sentiment Classifcation with an LSTM
+# Sentiment Classification Optional Lab
 
 ## Objectives
 1. Preprocess text by cleaning, tokenizing, and padding sequences for model input.

@@ -1,10 +1,11 @@
 # Is It a Cat? Lab
 
 ## Objectives
-1. Apply 3x3 convolutional kernels by hand to an image grid and calculate the resulting feature map.
-2. Explain how different kernels detect features such as edges, corners, and textures.
-3. Build and train a Convolutional Neural Network (CNN) that classifies images.
-4. Evaluate the classifier’s accuracy and analyze examples it got wrong to suggest improvements.
+1. Apply 3×3 edge, sharpen, and blur kernels to a photo using your kernel loop from the Images Are Just Arrays Lab.
+2. Build a dense neural network baseline and a convolutional neural network (CNN), and compare them using a train/validation/test split.
+3. Evaluate both models with accuracy and loss curves, a confusion matrix, and the images they got most confidently wrong.
+4. Visualize the CNN's first-layer filters and feature maps, and compare them to the kernels you made by hand.
+5. Explain why the CNN wins (or doesn't), and what kinds of photos fool it.
 
 ## Vocabulary
 

@@ -1,4 +1,4 @@
-# Unit 4 Math Practice
+# Embeddings and Sets Math Practice
 
 ## Objectives
 1. Explain how vector embeddings represent words or documents as points in space, with similar meanings placed closer together.

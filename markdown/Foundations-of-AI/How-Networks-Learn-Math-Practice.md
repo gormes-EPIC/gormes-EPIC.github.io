@@ -1,4 +1,4 @@
-# Unit 2 Math Practice
+# How Networks Learn Math Practice
 
 **This assignment is under construction for the 26-27 school year.**
 

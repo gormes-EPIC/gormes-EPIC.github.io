@@ -1,10 +1,11 @@
-# Linear Regression Ticket Price Calculator Lab
+# Ticket Price Regression in Keras Lab
 
 ## Objectives
-1. Engineer and select features that improve a model’s ability to predict ticket prices.
-2. Build and train a linear regression model using TensorFlow and Keras.
-3. Compare how changes to epochs and learning rate affect training loss and model accuracy.
-4. Export the trained model. 
+1. Engineer features from ticket data, and normalize them with a Keras `Normalization` layer.
+2. Compare a linear regression baseline, a one-neuron Keras model, and a deeper neural network.
+3. Run an experiment grid of learning rates and epochs, and use training and validation loss curves to spot underfitting and overfitting.
+4. Evaluate predictions in dollars with MAE, RMSE, and a predicted-vs-actual plot.
+5. Save your model and serve it through a Flask or FastAPI endpoint that returns a price.
 
 ## Vocabulary
 

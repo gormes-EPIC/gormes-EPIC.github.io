@@ -15,27 +15,27 @@ This course gives students a complete foundation in artificial intelligence, fro
 
 *Note: The schedule of topics is subject to change, based on students’ needs and interests.*
 
-- **Unit 0:** The Foundations of Data
-- **Unit 1:** Unsupervised and Supervised Machine Learning
-- **Unit 2:** nDeep Learning, Computer Vision, and Sequence Modeling
-- **Unit 3:** Generative AI and Large Language Models
-- **Unit 4:** Vector Semantics, RAG, and Autonomous Agents
+- **Unit 0:** Data Foundations
+- **Unit 1:** Classical Machine Learning
+- **Unit 2:** Neural Networks
+- **Unit 3:** Computer Vision and Tuning
+- **Unit 4:** Large Language Models
 - **Unit 5:** Capstone Project
 
 ## Learning Objectives
 
 By the end of this course, students will be able to:
 
-1. **Mathematical Foundations:** Master core concepts in linear algebra (matrix manipulation and transformations), statistics, basic probability, and vector calculus.
-2. **Data Literacy and Engineering:** Develop proficiency in cleaning, visualizing, and storytelling with data, including the use of feature engineering and principal component analysis (PCA).
-3. **Supervised Machine Learning:** Implement and evaluate regression and classification models, such as linear regression and K-Means clustering.
-4. **Neural Network Architecture:** Understand and apply deep learning components, including loss functions, optimization, gradient descent, and various activation functions like ReLU and Sigmoid.
-5. **Computer Vision and Sequence Modeling:** Build models for spatial and temporal data, utilizing Convolutional Neural Networks (CNNs) for image recognition and RNNs or LSTMs for time-series prediction.
-6. **Natural Language Processing (NLP):** Create NLP applications ranging from sentiment analysis bots to fine-tuned generative models for domain-specific text.
-7. **AI Ethics and Interpretability:** Analyze model bias and interpretability using tools like SHAP and LIME to understand algorithmic decision-making.
-8. **Generative AI and Advanced Systems:** Explore modern architectures including GANs, Diffusion models, and Retrieval Augmented Generation (RAG).
-9. **Autonomous Agents and Deployment:** Design autonomous systems using tool-use and multi-turn logic, and learn to export models or serve them via APIs.
-10. **Vector Semantics:** Utilize vector embeddings and cosine similarity to build recommendation engines and search tools.
+1. **Mathematical Foundations:** Apply the statistics, probability, linear algebra, and calculus behind AI, including matrices, distance, loss functions, gradient descent, convolution, and cosine similarity.
+2. **Working with Data:** Clean, explore, and visualize real datasets with pandas, and tell clear, honest stories with data.
+3. **The Research Cycle:** Ask a testable research question, find data that can answer it, build a model, and interpret the results with evidence and limitations, ending in an independent capstone project.
+4. **Classical Machine Learning:** Build unsupervised and supervised models, such as K-Means clustering, logistic regression, decision trees, and random forests, using feature engineering and principal component analysis (PCA).
+5. **Neural Networks:** Explain how a neural network learns, build one by hand, and train regression and classification models with Keras.
+6. **Computer Vision and Tuning:** Build convolutional neural networks (CNNs) that classify images, and improve them with data augmentation, hyperparameter tuning, and transfer learning.
+7. **Evaluating Models:** Compare models to a baseline with metrics like precision, recall, and F1 score, and choose the trade-offs that fit a real use case.
+8. **Large Language Models:** Adjust an LLM's output with sampling, prompting, retrieval (RAG), and fine-tuning, and compare these methods by quality, effort, and cost.
+9. **AI Ethics and Interpretability:** Find bias in data and models, explain model decisions with tools like SHAP and LIME, and tell the difference between what data shows and what people claim it means.
+10. **Deploying AI:** Save trained models and serve them through APIs, including a model that plays against people in a game.
 
 ## Resources
 

@@ -1,4 +1,4 @@
-# Unit 1 Math Practice
+# Distance, Probability, and Loss Math Practice
 
 ## Objectives
 1. Interpret the slope, intercept, and weights of a linear model, and use it to make predictions.

@@ -1,77 +1,53 @@
 # Foundations of AI Course Outline
 
+
 <ol type="I">
-<li>Mathematical foundations
+<li>Data foundations
 <ol type="A">
-<li>Statistics and probability</li>
+<li>Statistics: center, spread, outliers, and correlation vs. causation</li>
 <li>Vectors and matrices</li>
-<li>Matrix transformations</li>
-<li>Vector calculus</li>
+<li>Images as arrays: grayscale, inverting, and blurring with a kernel</li>
+<li>pandas: cleaning, grouping, and visualizing data</li>
+<li>Telling a story with data</li>
 </ol>
 </li>
-<li>Working with data
+<li>Classical machine learning
 <ol type="A">
-<li>pandas dataframes</li>
-<li>Cleaning data</li>
-<li>Visualizing data</li>
-<li>Telling stories with data</li>
-</ol>
-</li>
-<li>Images as data</li>
-<li>Unsupervised learning
-<ol type="A">
-<li>K-Means clustering</li>
-</ol>
-</li>
-<li>Supervised learning
-<ol type="A">
-<li>Linear regression</li>
-<li>Classification</li>
-<li>Evaluating models</li>
-</ol>
-</li>
+<li>Distance, scaling, and probability</li>
+<li>Unsupervised learning: K-Means clustering</li>
+<li>Supervised learning: logistic regression, decision trees, and random forests</li>
+<li>Evaluating models: accuracy, precision, recall, F1, and confusion matrices</li>
 <li>Feature engineering and principal component analysis (PCA)</li>
+</ol>
+</li>
 <li>Neural networks
 <ol type="A">
-<li>Loss functions</li>
-<li>Gradient descent and optimization</li>
-<li>Activation functions</li>
+<li>Layers as matrix math and activation functions</li>
+<li>Loss functions, gradient descent, and learning rate</li>
+<li>Building a neural network by hand</li>
+<li>Regression with Keras</li>
+<li>Deploying a model as an API</li>
+<li>Bias, fairness, and interpretability (SHAP and LIME)</li>
+<li>Using a model as an opponent: Adversarial Simon</li>
 </ol>
 </li>
-<li>Computer vision with convolutional neural networks (CNNs)</li>
-<li>Sequence modeling with RNNs and LSTMs</li>
-<li>Natural language processing
+<li>Computer vision and tuning
 <ol type="A">
-<li>Sentiment analysis</li>
-<li>Fine-tuning generative models</li>
+<li>Convolution and pooling</li>
+<li>Image classification with convolutional neural networks (CNNs)</li>
+<li>Thresholds and trade-offs: precision vs. recall</li>
+<li>Tuning a model and transfer learning</li>
+<li>Judging whether a model is good enough for its purpose</li>
 </ol>
 </li>
-<li>Generative AI
+<li>Large language models
 <ol type="A">
-<li>Large language models</li>
-<li>GANs</li>
-<li>Diffusion models</li>
+<li>Probability, softmax, and sampling (temperature, top-k, top-p)</li>
+<li>Embeddings and cosine similarity</li>
+<li>Prompting and system prompts</li>
+<li>Retrieval (RAG)</li>
+<li>Fine-tuning</li>
 </ol>
 </li>
-<li>Vector semantics
-<ol type="A">
-<li>Embeddings</li>
-<li>Cosine similarity</li>
-<li>Retrieval augmented generation (RAG)</li>
-</ol>
-</li>
-<li>Autonomous agents
-<ol type="A">
-<li>Tool use</li>
-<li>Multi-turn logic</li>
-</ol>
-</li>
-<li>AI ethics and interpretability
-<ol type="A">
-<li>Bias in models</li>
-<li>Interpretability tools (SHAP and LIME)</li>
-</ol>
-</li>
-<li>Deploying models</li>
-<li>Capstone project</li>
+<li>Capstone project: your question, your data, your model</li>
 </ol>

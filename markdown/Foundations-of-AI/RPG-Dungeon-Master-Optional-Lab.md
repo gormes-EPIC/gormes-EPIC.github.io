@@ -1,4 +1,4 @@
-# AI RPG Dungeon Master Lab
+# RPG Dungeon Master Optional Lab
 
 ## Objectives
 1. Explain how an autonomous agent decides what to do next based on its goals, context, and available tools.

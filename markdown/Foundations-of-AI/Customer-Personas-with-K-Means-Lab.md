@@ -1,10 +1,11 @@
-# K-Means Clustering Activity
+# Customer Personas with K-Means Lab
 
 ## Objectives
-1. Explain how K-Means groups data points by distance to cluster centers.
-2. Scale features so each one counts equally when measuring distance.
-3. Choose a number of clusters using the elbow method and silhouette score.
-4. Interpret clusters and connect them back to the real-world data.
+1. Choose and scale features, and group data with K-Means in a scikit-learn `Pipeline`.
+2. Choose the number of clusters with the elbow method and silhouette score.
+3. Use PCA to plot clusters in 2-D.
+4. Describe each cluster center in plain language, and turn it into a persona with a suggested action.
+5. Explain how a different K or different features could change the story.
 
 ## Vocabulary
 

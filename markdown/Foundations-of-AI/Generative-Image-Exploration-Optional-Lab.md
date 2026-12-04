@@ -1,4 +1,4 @@
-# Generative Image Exploration Activity
+# Generative Image Exploration Optional Lab
 
 ## Objectives
 1. Explain how a GAN uses a generator and a discriminator that compete to produce realistic images.

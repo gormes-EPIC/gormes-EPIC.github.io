@@ -1,4 +1,4 @@
-# RAG PDF Searcher Lab
+# RAG PDF Searcher Optional Lab
 
 ## Objectives
 1. Extract text from PDFs and split it into chunks suitable for embedding.

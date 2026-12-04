@@ -60,12 +60,14 @@ const unitInfo = {
         3: { name: "Adversarial Simon", icon: "assets/unit-icons/swe/unit3.png" }
     },
     "Foundations-of-AI": {
-        0: { name: "The Foundations of Data", icon: "assets/unit-icons/fai/unit0.png" },
-        1: { name: "Unsupervised and Supervised Machine Learning", icon: "assets/unit-icons/fai/unit1.png"},
-        2: { name: "Deep Learning, Computer Vision, and Sequence Modeling"},
-        3: { name: "Generative AI and Large Language Models"},
-        4: { name: "Vector Semantics, RAG, and Autonomous Agents"},
-        5: { name: "Capstone Project"}
+        // Follows "Foundations of AI — 10-Lab Sequence" (Dec 2026): five units, then the capstone.
+        0: { name: "Data Foundations", icon: "assets/unit-icons/fai/unit0.png" },
+        1: { name: "Classical Machine Learning", icon: "assets/unit-icons/fai/unit1.png" },
+        2: { name: "Neural Networks", icon: "assets/unit-icons/fai/unit2.png" },
+        3: { name: "Computer Vision and Tuning", icon: "assets/unit-icons/fai/unit3.png" },
+        4: { name: "Large Language Models", icon: "assets/unit-icons/fai/unit4.png" },
+        5: { name: "Capstone", icon: "assets/unit-icons/fai/unit5.png" },
+        6: { name: "Optional", visible: false }
     }
 };
 
@@ -240,32 +242,52 @@ const curriculum = {
                 
             ],
             "Foundations-of-AI": [
-                
-                { file: "Unit-0-Math-Practice", type: "exercise", unit: 0 },
+                // Comment out a line to hide it.
+
+                // Unit 0: Data Foundations (Labs 1–2)
+                { file: "Statistics-and-Matrices-Math-Practice", type: "exercise", unit: 0 },
                 { file: "pandas-Notes", type: "notes", unit: 0 },
+                { file: "Images-Are-Just-Arrays-Lab", type: "assignment", unit: 0 },
                 { file: "Data-Scavenger-Hunt-Activity", type: "assignment", unit: 0 },
-                { file: "Image-Editing-Lab", type: "assignment", unit: 0 },
-                { file: "Answering-Research-Questions-with-Data-Lab", type: "assignment", unit: 0 },
-                
-                { file: "Unit-1-Math-Practice", type: "exercise", unit: 1},
-                { file: "K-Means-Clustering-Activity", type: "assignment", unit: 1},
-                { file: "Linear-Regression-Ticket-Price-Calculator-Lab", type: "assignment", unit: 1},
-                { file: "Titanic-Survival-Classification-Lab", type: "assignment", unit: 1},
-                // { file: "Credit-Analysis-Acitivty", type: "assignment", unit: 1},
+                { file: "Answering-a-Research-Question-with-Data-Lab", type: "assignment", unit: 0 },
+                { file: "Data-as-Argument", type: "wfr", unit: 0 },
 
-                // { file: "Unit-2-Math-Practice", type: "exercise", unit: 2},
-                // { file: "Is-It-a-Cat?-Lab", type: "assignment", unit: 2},
-                // { file: "Sentiment-Classification-Lab", type: "assignment", unit: 2},
-                
-                // { file: "Unit-3-Math-Practice", type: "exercise", unit: 3},
-                // { file: "Generative-Image-Exploration-Activity", type:"assignment", unit: 3},
-                // { file: "Star-Trek-Lab", type:"assignment", unit: 3},
-                
-                // { file: "Unit-4-Math-Practice", type: "exercise", unit: 4},
-                // { file: "RAG-PDF-Searcher-Lab", type: "assignment", unit: 4},
-                // { file: "RPG-Dungeon-Master-Lab", type: "assignment", unit: 4},
+                // Unit 1: Classical Machine Learning (Labs 3–4)
+                { file: "Distance-Probability-and-Loss-Math-Practice", displayName: "Distance, Probability, and Loss Math Practice", type: "exercise", unit: 1 },
+                { file: "Customer-Personas-with-K-Means-Lab", displayName: "Customer Personas with K-Means Lab", type: "assignment", unit: 1 },
+                { file: "Titanic-Survival-Classification-Lab", type: "assignment", unit: 1 },
+                { file: "The-5-Whys", type: "wfr", unit: 1 },
 
-                // { file: "Final-Project", type: "assignment", unit: 5}
+                // Unit 2: Neural Networks (Labs 5–7)
+                { file: "How-Networks-Learn-Math-Practice", type: "exercise", unit: 2 },
+                { file: "Build-a-Neural-Network-by-Hand-Lab", type: "assignment", unit: 2 },
+                { file: "Ticket-Price-Regression-in-Keras-Lab", type: "assignment", unit: 2 },
+                { file: "Why-Did-the-Model-Say-No-Lab", displayName: "Why Did the Model Say No? Lab", type: "assignment", unit: 2 },
+                { file: "Creating-Adversarial-Simon-Lab", type: "assignment", unit: 2 },
+                { file: "Weapons-of-Math-Destruction", type: "wfr", unit: 2 },
+
+                // Unit 3: Computer Vision and Tuning (Labs 8–9)
+                { file: "Convolution-and-Trade-offs-Math-Practice", type: "exercise", unit: 3 },
+                { file: "Is-It-a-Cat-Lab", displayName: "Is It a Cat? Lab", type: "assignment", unit: 3 },
+                { file: "Tune-It-for-a-Purpose-Lab", type: "assignment", unit: 3 },
+                { file: "Creating-a-Resume", type: "wfr", unit: 3 },
+
+                // Unit 4: Large Language Models (Lab 10)
+                // The outline has one math assignment here. These two old ones cover it between them
+                // (sampling and temperature; embeddings and sets), but not softmax or perplexity yet.
+                { file: "Probability-and-Sampling-Math-Practice", type: "exercise", unit: 4 },
+                { file: "Embeddings-and-Sets-Math-Practice", type: "exercise", unit: 4 },
+                { file: "Talking-to-and-Adjusting-an-LLM-Lab", type: "assignment", unit: 4 },
+                { file: "Update-Your-Portfolio", type: "wfr", unit: 4 },
+
+                // Capstone
+                { file: "Final-Project", type: "assignment", unit: 5 },
+
+                // Optional extensions and enrichment (not part of the 10 labs)
+                { file: "Sentiment-Classification-Optional-Lab", type: "optional", unit: 6 },
+                { file: "Generative-Image-Exploration-Optional-Lab", type: "optional", unit: 6 },
+                { file: "RAG-PDF-Searcher-Optional-Lab", type: "optional", unit: 6 },
+                { file: "RPG-Dungeon-Master-Optional-Lab", type: "optional", unit: 6 },
             ]
             
         };

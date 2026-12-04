@@ -147,4 +147,44 @@ const dueDates = {
         { file: "Implementing-Adversarial-Simon", due: "2026-12-02", points: 40, category: "Assignments"},
         { file: "Update-Your-Portfolio", due: "2026-12-10", points: 30, category: "WFR" }
     ],
+    "Foundations-of-AI": [
+        // Due dates aren't set yet, so these show as TBD.
+        { name: "Professionalism Points", due: "", points: 57, category: "WFR" },
+
+        // Unit 0
+        { file: "Statistics-and-Matrices-Math-Practice", due: "", points: 10, category: "Assignments" },
+        { file: "Images-Are-Just-Arrays-Lab", due: "", points: 20, category: "Assignments" },
+        { file: "Data-Scavenger-Hunt-Activity", due: "", points: 10, category: "Assignments" },
+        { file: "Answering-a-Research-Question-with-Data-Lab", due: "", points: 20, category: "Assignments" },
+        { file: "Data-as-Argument", due: "", points: 30, category: "WFR" },
+
+        // Unit 1
+        { file: "Distance-Probability-and-Loss-Math-Practice", due: "", points: 10, category: "Assignments" },
+        { file: "Customer-Personas-with-K-Means-Lab", due: "", points: 10, category: "Assignments" },
+        { file: "Titanic-Survival-Classification-Lab", due: "", points: 20, category: "Assignments" },
+        { file: "The-5-Whys", due: "", points: 30, category: "WFR" },
+
+        // Unit 2
+        { file: "How-Networks-Learn-Math-Practice", due: "", points: 10, category: "Assignments" },
+        { file: "Build-a-Neural-Network-by-Hand-Lab", due: "", points: 20, category: "Assignments" },
+        { file: "Ticket-Price-Regression-in-Keras-Lab", due: "", points: 20, category: "Assignments" },
+        { file: "Why-Did-the-Model-Say-No-Lab", due: "", points: 20, category: "Assignments" },
+        { file: "Creating-Adversarial-Simon-Lab", due: "", points: 20, category: "Assignments" },
+        { file: "Weapons-of-Math-Destruction", due: "", points: 30, category: "WFR" },
+
+        // Unit 3
+        { file: "Convolution-and-Trade-offs-Math-Practice", due: "", points: 10, category: "Assignments" },
+        { file: "Is-It-a-Cat-Lab", due: "", points: 20, category: "Assignments" },
+        { file: "Tune-It-for-a-Purpose-Lab", due: "", points: 20, category: "Assignments" },
+        { file: "Creating-a-Resume", due: "", points: 30, category: "WFR" },
+
+        // Unit 4
+        { file: "Probability-and-Sampling-Math-Practice", due: "", points: 10, category: "Assignments" },
+        { file: "Embeddings-and-Sets-Math-Practice", due: "", points: 10, category: "Assignments" },
+        { file: "Talking-to-and-Adjusting-an-LLM-Lab", due: "", points: 20, category: "Assignments" },
+        { file: "Update-Your-Portfolio", due: "", points: 30, category: "WFR" },
+
+        // Unit 5
+        { file: "Final-Project", due: "", points: 40, category: "Assignments" },
+    ],
 };

@@ -1,10 +1,11 @@
-# Answering Research Questions with Data Lab
+# Answering a Research Question with Data Lab
 
 ## Objectives
-1. Develop a research question that can be answered with an available dataset.
-2. Review and clean data by handling missing values, duplicates, and inconsistent formatting.
-3. Choose and create appropriate visualizations for different types of data and comparisons.
-4. Communicate findings as a data story using a visualization that builds toward a clear conclusion.
+1. Write a testable research question about a dataset you found in the Data Scavenger Hunt.
+2. Clean a dataset by handling missing values, wrong data types, duplicates, and outliers, and keep a cleaning log.
+3. Find patterns with `groupby`, pivot tables, and correlation.
+4. Tell a data story with three visualizations that move from context, to pattern, to why it matters.
+5. Explain the difference between correlation and causation using your own results.
 
 ## Vocabulary
 
