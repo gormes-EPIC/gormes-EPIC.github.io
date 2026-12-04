@@ -82,7 +82,7 @@ const curriculum = {
             "Pi's-and-Python": [
                 { file: "Intentions-and-Goal-setting", displayName: "Intentions and Goal-setting", type: "wfr", unit: 0 },
                 { file: "Terminal-Commands-Notes", type: "notes", unit: 0 },
-                // { file: "Diagnostic-Pretest", type: "assignment", unit: 0 },
+                // { file: "Computational-Thinking-Pre-Assesment", displayName: "Computational Thinking Pre-assessment", type: "assignment", unit: 0 },
                 { file: "Linux-Exercises", type: "exercise", unit: 0, standards: ["CS.HS.2.3"] },
                 { file: "Over-the-Wire-Lab", type: "assignment", unit: 0, standards: ["CS.HS.2.3", "CS.HS.2.7"] },
                 { file: "Text-Editors-Lab", type: "assignment", unit: 0, standards: ["CS.HS.2.3"] },

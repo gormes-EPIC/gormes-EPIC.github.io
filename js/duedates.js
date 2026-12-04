@@ -22,6 +22,7 @@ const dueDates = {
 
         // Unit 0
         { file: "Intentions-and-Goal-setting", due: "2026-08-12", points: 30, category: "WFR" },
+        { file: "Computational-Thinking-Pre-Assesment", due: "2026-08-12", points: 0, category: "Assignments" },
         { file: "Linux-Exercises", due: "2026-08-20", points: 10, category: "Assignments" },
         { file: "Over-the-Wire-Lab", due: "2026-08-14", points: 20, category: "Assignments" },
         { file: "Text-Editors-Lab", due: "2026-08-18", points: 20, category: "Assignments" },
