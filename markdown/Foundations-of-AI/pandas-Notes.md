@@ -1,5 +1,7 @@
 # pandas Notes
 
+<!-- <pdf-viewer src="assets/presentations/pandas-Notes.pdf" title="pandas Slides"></pdf-viewer> -->
+
 <tabs>
 <tab title="Grade Level">
 
