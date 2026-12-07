@@ -11,8 +11,8 @@
 <text x="38" y="462" text-anchor="middle" font-weight="bold" font-size="22">y</text>
 <text transform="translate(28 250) rotate(-90)" text-anchor="middle" fill="#666666">y grows down</text>
 <g fill="#257de0"><circle cx="120" cy="100" r="7"/><circle cx="520" cy="100" r="7"/><circle cx="120" cy="400" r="7"/><circle cx="520" cy="400" r="7"/><circle cx="320" cy="250" r="7"/></g>
-<g fill="#191919" font-weight="bold"><text x="110" y="90" text-anchor="end">(0, 0)</text><text x="530" y="90" text-anchor="start">(400, 0)</text><text x="110" y="422" text-anchor="end">(0, 300)</text><text x="530" y="422" text-anchor="start">(400, 300)</text><text x="320" y="278" text-anchor="middle">(200, 150)</text></g>
+<g fill="#191919" font-weight="bold"><text x="120" y="88" text-anchor="middle">(0, 0)</text><text x="520" y="88" text-anchor="middle">(400, 0)</text><text x="120" y="425" text-anchor="middle">(0, 300)</text><text x="520" y="425" text-anchor="middle">(400, 300)</text><text x="320" y="278" text-anchor="middle">(200, 150)</text></g>
 <text x="320" y="298" text-anchor="middle" fill="#666666" font-size="15">center</text>
-<text x="320" y="455" text-anchor="middle" fill="#666666">400 pixels wide</text>
+<text x="320" y="460" text-anchor="middle" fill="#666666">400 pixels wide</text>
 <text transform="translate(560 250) rotate(90)" text-anchor="middle" fill="#666666">300 pixels tall</text>
 </svg>
