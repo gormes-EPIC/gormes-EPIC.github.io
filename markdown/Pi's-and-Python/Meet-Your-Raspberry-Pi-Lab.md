@@ -1,5 +1,7 @@
 # Meet Your Raspberry Pi Lab
 
+<img src="/assets/rpi_header.png" alt="A Raspberry Pi 5 on a wooden table, with power and HDMI cables plugged in and a microSD card beside it">
+
 ## Objective
 
 1. Install an operating system and set up your Raspberry Pi

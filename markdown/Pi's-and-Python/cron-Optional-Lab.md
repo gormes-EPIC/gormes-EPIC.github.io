@@ -1,5 +1,8 @@
 # cron Jobs Lab
 
+<img src="/assets/cron_header.png" alt="Diagram of cron syntax: fields for seconds, minute, hour, day, month, and weekday, and the command to run">
+
+
 ## Objective
 
 1. Learn how to schedule and automate recurring tasks on Linux using **cron**.

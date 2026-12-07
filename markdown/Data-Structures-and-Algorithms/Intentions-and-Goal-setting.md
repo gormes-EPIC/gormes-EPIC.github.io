@@ -1,5 +1,7 @@
 # Intentions and Goal-setting
 
+<img src="/assets/goals_and_intentions.png" alt="Illustration of a person running along a winding road with map pins, toward a flag at the finish">
+
 Write at least one complete sentence for each question.
 
 Your answers save in this browser as you type. When you're done, click **Download PDF** at the bottom, choose **Save as PDF**, and turn in the PDF.

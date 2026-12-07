@@ -1,5 +1,9 @@
 # Variables and Functions Lab
 
+<img src="/assets/good_code_xkcd.png" alt="xkcd flowchart titled How to Write Good Code: coding well takes so long that the requirements change, and coding fast turns into spaghetti code, so both paths end in throwing it all out and starting over">
+
+*[Good Code](https://xkcd.com/844/) by xkcd*
+
 ## Objective
 
 1. Leverage variables and functions to solve complex problems in Python

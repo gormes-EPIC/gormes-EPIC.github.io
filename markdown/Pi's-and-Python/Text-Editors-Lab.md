@@ -1,5 +1,9 @@
 # Text Editors Lab
 
+<img src="/assets/real_programmers_xkcd.png" alt="xkcd comic: programmers argue that real programmers use nano, emacs, vim, ed, cat, a magnetized needle, and finally butterflies, which flip bits with cosmic rays. Someone replies that emacs has a command for that.">
+
+*[Real Programmers](https://xkcd.com/378/) by xkcd*
+
 ## Objective
 1. Use `wget` to download a file from the terminal
 2. Use a command-line text editor to edit files

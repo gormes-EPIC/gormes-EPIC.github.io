@@ -20,6 +20,10 @@
 
 Create a digital slot machine with a button and a display. When you click the button, the screen should randomly display 4 numbers. If the 4 numbers are the same, then the LED light will blink for 5 seconds.
 
+<img src="/assets/random_xkcd.png" alt="xkcd comic: a function called getRandomNumber that always returns 4, with the comments chosen by fair dice roll, guaranteed to be random">
+
+*[Random Number](https://xkcd.com/221/) by xkcd*
+
 ## Materials 
 
 1. 1 LED 

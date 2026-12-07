@@ -1,5 +1,9 @@
 # Object-oriented Programming Principles Lab
 
+<img src="/assets/bondinig_xkcd.png" alt="xkcd comic written as Java code: a parent and child object play catch forever by throwing a Ball exception back and forth">
+
+*[Bonding](https://xkcd.com/1188/) by xkcd*
+
 ## Objective
 
 1. Apply the 4 principles of object-oriented programming: abstraction, encapsulation, inheritance, polymorphism
