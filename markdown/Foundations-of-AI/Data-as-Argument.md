@@ -8,11 +8,9 @@
 
 ## Your Task
 
-Data doesn't speak for itself. People choose which data to collect, how to show it, and what story to tell with it. In this assignment, you'll practice separating **what the data says** from **what people think it means**.
-
 ### Step 1: Read
 
-Choose **two** of these articles to read. As you read, write down what the data actually showed and what people claimed it meant.
+Choose **two** of these articles to read. As you read, write down **what the data actually showed** and **what people claimed it meant**.
 
 | Article | What it's about |
 | --- | --- |

@@ -1,5 +1,7 @@
 # Statistics and Matrices Math Practice
 
+> Stuck? The [Statistics and Matrices Notes](#Foundations-of-AI/Statistics-and-Matrices-Notes) have a worked example for every topic.
+
 ## Objectives
 1. Calculate measures of center (mean, median, mode) and spread (range, standard deviation), and explain how missing values change them.
 2. Summarize data by group with counts, totals, averages, and rates, and choose a chart that fits a question.

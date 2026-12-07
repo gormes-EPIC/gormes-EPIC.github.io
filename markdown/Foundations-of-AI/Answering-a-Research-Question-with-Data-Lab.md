@@ -21,9 +21,12 @@
 
 ## Your Task
 
+> **See an example:** [Are Hit Songs Getting Shorter?](https://github.com/gormes-EPIC/spotify_data_example) answers a research question with Spotify's Top 50 charts, following every step of this lab.
+
 ### Research Question
 
 1. Choose a dataset on a topic that interests you. It must be **tabular** (rows and columns, like a `.csv` file), not images. [Kaggle Datasets](https://www.kaggle.com/datasets) is a good place to look.
+    - *You may want two datasets with a matching column to compare two sets of information.*
 
 2. Write a research question your dataset can answer. Make it specific and testable: *"Do movies with higher budgets earn higher ratings?"* is better than *"What makes a good movie?"* Check with your instructor before moving on.
 

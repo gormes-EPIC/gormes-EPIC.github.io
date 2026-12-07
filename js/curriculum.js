@@ -118,6 +118,8 @@ const curriculum = {
                 { file: "Mid-term-WFR-Reflection", displayName: "Mid-term WFR Reflection", type: "wfr", unit: 4 },
                 { file: "STAR-Format-Notes", type: "notes", unit: 4 },
                 { file: "Preparing-for-the-Interview", type: "wfr", unit: 4 },    
+                { file: "Pygame-Notes", type: "notes", unit: 4 },
+                { file: "PyPet-Optional-Lab", type: "optional", unit: 4, standards: ["CS.HS.1.4", "CS.HS.1.5", "CS.HS.3.1", "CS.HS.3.2"] },
                 
                 { file: "Recursion-Notes", type: "notes", unit: 5 },
                 { file: "Recursion-Exercises", type: "exercise", unit: 5, standards: ["CS.HS.1.2", "CS.HS.1.4"] },
@@ -245,7 +247,8 @@ const curriculum = {
                 // Comment out a line to hide it.
 
                 // Unit 0: Data Foundations (Labs 1–2)
-                { file: "Math-Background-Pre-assessment", type: "assignment", unit: 0 },
+                { file: "Math-Background-Pre-assessment", displayName: "Math Background Pre-assessment",  type: "assignment", unit: 0 },
+                { file: "Statistics-and-Matrices-Notes", type: "notes", unit: 0 },
                 { file: "Statistics-and-Matrices-Math-Practice", type: "exercise", unit: 0 },
                 { file: "pandas-Notes", type: "notes", unit: 0 },
                 { file: "NumPy-and-Images-Notes", type: "notes", unit: 0 },
