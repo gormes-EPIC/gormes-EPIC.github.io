@@ -3039,19 +3039,37 @@ body.oldschool-mode .banner-docs a::after { content: attr(aria-label); }
 }
 
 /* Standards badges at the end of a lab: small outlined pills with the standard codes */
-.markdown-body .standards-row {
+/* It's a <details>, so undo the boxed look of the answer dropdowns */
+.markdown-body details.standards-row,
+.markdown-body details.standards-row:hover {
+    background: none;
+    border: none;
+    border-top: 1px solid var(--border);
+    border-radius: 0;
+    margin: 2.5rem 0 0;
+    padding: 1rem 0 0;
+}
+.markdown-body details.standards-row[open] summary {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+}
+.markdown-body .standards-label {
+    font-size: 0.8rem;
+    font-weight: normal;
+    color: inherit;
+    opacity: 0.75;
+    cursor: pointer;
+    user-select: none;
+}
+.markdown-body .standards-label:hover,
+.markdown-body .standards-row[open] .standards-label { opacity: 1; }
+.markdown-body .standards-badges {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 0.4rem;
-    margin-top: 2.5rem;
-    padding-top: 1rem;
-    border-top: 1px solid var(--border);
-}
-.markdown-body .standards-label {
-    margin-right: 0.3rem;
-    font-size: 0.8rem;
-    opacity: 0.75;
+    margin-top: 0.6rem;
 }
 .markdown-body .standard-badge {
     padding: 0.15rem 0.55rem;

@@ -1604,17 +1604,41 @@
         }
 
         // --- Standards badges (codes from curriculum.js, descriptions from standards.js) ---
-        // A row of small badges, one per standard; hovering one shows its full description.
+        // A folded list of small badges, one per standard; hovering one shows its full description.
         function standardsBadgesHTML(codes) {
-            const descriptions = typeof csStandards !== 'undefined' ? csStandards : {};
+            // CS, math, reading/writing, AP Calculus, AP Statistics, and linear algebra standards all come from js/standards.js.
+            const descriptions = {
+                ...(typeof csStandards !== 'undefined' ? csStandards : {}),
+                ...(typeof mathStandards !== 'undefined' ? mathStandards : {}),
+                ...(typeof rwcStandards !== 'undefined' ? rwcStandards : {}),
+                ...(typeof apStandards !== 'undefined' ? apStandards : {}),
+                ...(typeof apStatsStandards !== 'undefined' ? apStatsStandards : {}),
+                ...(typeof linearAlgebraStandards !== 'undefined' ? linearAlgebraStandards : {}),
+            };
             const badges = codes.map(code => {
                 const description = descriptions[code] || '';
                 return `<span class="standard-badge"${description ? ` title="${description.replace(/"/g, '&quot;')}"` : ''}>${code}</span>`;
             }).join('');
-            return `<div class="standards-row" aria-label="Colorado computer science standards">
-                <span class="standards-label">Standards</span>${badges}
-            </div>`;
+            // Folded into one "Standards (N)" button, since some labs cover 20+ standards.
+            return `<details class="standards-row">
+                <summary class="standards-label">Standards (${codes.length})</summary>
+                <div class="standards-badges">${badges}</div>
+            </details>`;
         }
+
+        // Printing (or Export to PDF) shows the standards list open, then folds it back.
+        window.addEventListener('beforeprint', () => {
+            document.querySelectorAll('details.standards-row:not([open])').forEach(d => {
+                d.open = true;
+                d.dataset.printOpened = '1';
+            });
+        });
+        window.addEventListener('afterprint', () => {
+            document.querySelectorAll('details.standards-row[data-print-opened]').forEach(d => {
+                d.open = false;
+                delete d.dataset.printOpened;
+            });
+        });
 
         // --- Helper Function to Render List Items (flat, no unit grouping) ---
         function generateFileListHTML(className, files) {
