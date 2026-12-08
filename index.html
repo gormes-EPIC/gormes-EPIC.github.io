@@ -72,6 +72,9 @@
                             <div class="style-menu-label">Checklists</div>
                             <button type="button" class="style-option" role="checkbox" id="one-step-option"><span class="style-swatch style-icon">①</span>One step at a time</button>
                             <p class="settings-hint">Shows one step until every box in it is checked.</p>
+                            <div class="style-menu-label">Optional Content</div>
+                            <button type="button" class="style-option" role="checkbox" id="hide-optional-option"><span class="style-swatch style-icon">✦</span>Hide optional content</button>
+                            <p class="settings-hint">Hides optional labs and the Extensions (or "Optional") parts of labs and checklists.</p>
                         </section>
                         <section class="settings-section" role="tabpanel" data-section="pet" hidden>
                             <div class="style-menu-label">Pet</div>
@@ -674,6 +677,27 @@
             localStorage.setItem('checklistOneStep', String(on));
             oneStepOption.setAttribute('aria-checked', String(on));
             refreshOneStep?.();
+        });
+
+        // Hide optional content: hides optional labs (type "optional") from class pages and the outline,
+        // and marks Extensions / "(Optional)" sections in pages (markOptionalSections()) so CSS hides them.
+        const hideOptionalOption = document.getElementById('hide-optional-option');
+
+        function isHidingOptional() {
+            return localStorage.getItem('hideOptional') === 'true';
+        }
+
+        function applyHideOptional() {
+            const on = isHidingOptional();
+            body.classList.toggle('hide-optional', on);
+            hideOptionalOption.setAttribute('aria-checked', String(on));
+        }
+        applyHideOptional();
+
+        hideOptionalOption.addEventListener('click', () => {
+            localStorage.setItem('hideOptional', String(!isHidingOptional()));
+            applyHideOptional();
+            render(); // Redraw the page so its lists and checklist progress update.
         });
 
         // Close settings with Escape (the backdrop and ✕ button close it too).
@@ -1893,9 +1917,32 @@
             return unitInfo[className]?.[unit]?.visible !== false;
         }
 
-        // Files in the class, minus any units the author has hidden entirely.
-        function getPublishedFiles(className, files) {
-            return files.filter(item => isUnitVisible(className, item.unit ?? 0));
+        // Files in the class, minus any units the author has hidden entirely, and minus optional labs
+        // when the visitor hides optional content (except keepFile, the page that's open).
+        function getPublishedFiles(className, files, keepFile = null) {
+            return files.filter(item => isUnitVisible(className, item.unit ?? 0)
+                && !(isHidingOptional() && item.type?.toLowerCase() === 'optional' && item.file !== keepFile));
+        }
+
+        // Marks each Extensions, Challenges, or "(Optional)" section of a page (its heading and everything
+        // up to the next heading of the same or a higher level) with .optional-content, which CSS hides
+        // when the visitor hides optional content.
+        const OPTIONAL_HEADING = /^(extensions?|challenges?)\b|\(optional\)/i;
+        function markOptionalSections(root) {
+            root.querySelectorAll('.markdown-body').forEach(container => {
+                let level = 0;
+                [...container.children].forEach(node => {
+                    const heading = node.tagName.match(/^H([2-4])$/);
+                    if (heading) {
+                        const nodeLevel = Number(heading[1]);
+                        if (level && nodeLevel > level) { node.classList.add('optional-content'); return; }
+                        level = OPTIONAL_HEADING.test(node.textContent.trim()) ? nodeLevel : 0;
+                    } else if (/^H[1-6]$/.test(node.tagName)) {
+                        level = 0;
+                    }
+                    if (level) node.classList.add('optional-content');
+                });
+            });
         }
 
         // Outline of a computer screen, shown at the top of a unit's panel on class pages
@@ -2515,6 +2562,8 @@
         // Run after putting rendered markdown on the page (inside a .markdown-body)
         // to turn on diagrams, copy buttons, email buttons, math, and in-page links.
         async function enhanceMarkdown(emailSubject) {
+            markOptionalSections(appDiv);
+
             // --- Tabs in code blocks become 4 spaces ---
             // Python won't run code that mixes tabs and spaces, so a tab in starter code breaks students'
             // programs as soon as they add their own (space-indented) lines. Copying or selecting the code
@@ -3908,7 +3957,7 @@
         function renderSidebar(className, currentPath) {
             const displayName = className.replace(/-/g, ' ');
             const hiddenUnits = getHiddenUnits(className);
-            const publishedFiles = getPublishedFiles(className, curriculum[className]);
+            const publishedFiles = getPublishedFiles(className, curriculum[className], currentPath);
             const releasedWarmups = getReleasedWarmups(className);
             const releasedAgendas = getReleasedAgendas(className);
 
@@ -4044,6 +4093,15 @@
                 sections.at(-1)?.appendChild(node);
             });
 
+            // With optional content hidden, its steps and boxes don't count toward progress
+            // (they're still saved in place, so turning the setting off brings them back).
+            if (isHidingOptional()) {
+                for (let i = sections.length - 1; i >= 0; i--) {
+                    if (sections[i].querySelector(':scope > h2.optional-content')) sections.splice(i, 1);
+                }
+            }
+            const countedBoxes = isHidingOptional() ? boxes.filter(box => !box.closest('.optional-content')) : boxes;
+
             boxes.forEach((box, i) => {
                 box.disabled = false;
                 box.checked = !!saved[i];
@@ -4053,10 +4111,10 @@
 
             function update() {
                 boxes.forEach(box => box.closest('li')?.classList.toggle('done', box.checked));
-                const done = boxes.filter(box => box.checked).length;
-                const percent = boxes.length ? Math.round((done / boxes.length) * 100) : 0;
+                const done = countedBoxes.filter(box => box.checked).length;
+                const percent = countedBoxes.length ? Math.round((done / countedBoxes.length) * 100) : 0;
                 barFill.style.width = `${percent}%`;
-                countEl.textContent = `${done} / ${boxes.length} steps done`;
+                countEl.textContent = `${done} / ${countedBoxes.length} steps done`;
                 localStorage.setItem(storageKey, JSON.stringify(boxes.map(box => box.checked)));
                 updateOneStep();
             }

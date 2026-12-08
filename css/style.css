@@ -3746,3 +3746,6 @@ body.halloween-mode .agenda-box .unit-box {
     opacity: 0.6;
     text-align: right;
 }
+
+/* --- Hide optional content (Settings → Labs) --- */
+body.hide-optional .optional-content { display: none !important; }
