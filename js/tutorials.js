@@ -12,6 +12,9 @@
 // Tutorials show up in the order they're listed here.
 
 const tutorials = [
+    { file: "VS-Code-Basics", title: "VS Code Basics", description: "Open a project, run your code, and use the shortcuts that save the most time", tags: ["VS Code", "Editor", "Shortcuts", "Terminal", "Extensions", "Python", "Java"] },
+    { file: "Reading-Error-Messages", title: "Reading Error Messages", description: "Read Python tracebacks and Java errors to find what went wrong and where", tags: ["Errors", "Debugging", "Traceback", "Exception", "Stack Trace", "Python", "Java"] },
+    { file: "Using-the-Debugger", title: "Using the Debugger", description: "Pause your program with breakpoints, check variables, and step through it line by line", tags: ["Debugging", "Debugger", "Breakpoints", "VS Code", "Python", "Java"] },
     { file: "Setting-Up-a-Python-Virtual-Environment", title: "Setting Up a Python Virtual Environment", description: "Give each project its own set of Python packages with venv", tags: ["Python", "venv", "pip"] },
     { file: "Installing-Python-Packages-with-pip", title: "Installing Python Packages with pip", description: "Install, update, and remove packages, and save them in requirements.txt", tags: ["Python", "pip"] },
     { file: "Logging-In-to-GitHub-from-the-Terminal", title: "Logging In to GitHub from the Terminal", description: "Log in with gh auth login and a personal access token so you can push", tags: ["Git", "GitHub", "token", "login"] },
