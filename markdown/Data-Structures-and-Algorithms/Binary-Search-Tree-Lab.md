@@ -146,6 +146,14 @@ For each tree, time how long it takes to build, then record its height with `get
 
 Compare each tree's height to $\log_2 n$ (about 10 for 1,000, 13 for 10,000, and 17 for 100,000). What do you notice about each tree?
 
+**Graph it and use logs.** Answer these with your timing table:
+
+1. Graph **height vs n** for both trees on the same axes (Desmos or a spreadsheet works). Use n = 1,000, 10,000, and 100,000, and add more n values if you have time.
+2. Which tree's graph looks like a line? Which looks like the graph of $y = \log_2 n$? Add $y = \log_2 n$ to your graph to compare.
+3. A perfectly balanced tree with height $h$ holds about $2^h$ nodes, so $n = 2^h$. Solve this for $h$. (Hint: a logarithm undoes an exponent.)
+4. Use your answer to find the smallest possible height for 1 million nodes, and for 1 billion. How many times bigger is 1 billion than 1 million? How much taller is the tree?
+5. Your random tree is not perfectly balanced. About how many times taller is it than $\log_2 n$? Is that number about the same for every n?
+
 *Note: the sorted tree of 100,000 may take too long, or crash with a `StackOverflowError` if your methods are recursive. If it does, write that in your table. Figuring out why is part of the lab.*
 
 ## Testing
@@ -168,14 +176,12 @@ Add Javadoc comments and generate a Javadoc HTML reference for your program.
 1. Many BST methods (like `getHeight`, `countNodes`, and the traversals) are most easily written using recursion. Choose one of your recursive methods and explain the "base case" and the "recursive step."
 2. What is the Big O time complexity for your contains method in the best-case scenario versus the worst-case scenario?
 3. Imagine reading a file where the numbers are perfectly sorted from smallest to largest (e.g., 1, 2, 3, 4, 5). What would the structure of your resulting BST look like? How does this shape affect the efficiency of your tree?
+4. In your graph, the sorted tree's height grew like $y = n$ and the random tree's like $y = \log_2 n$. Explain how that difference shows up in your `contains` times. Why are logarithms and exponents inverses of each other, and where did you see that in this lab?
 
-## Deliverables Checklist
-- [ ] Demonstrate a working program to your instructor in class
-- [ ] A repository with your program, tester, and timing table attached to Google Classroom
-- [ ] Answers to the reflection questions, either written or in person
+## How to Submit
+
+Attach your GitHub repository, with your tests, your Javadoc, your timing table, and your height graph, to Google Classroom. Then, show your instructor your GitHub repository and demonstrate your working program and your tests' code coverage in class. You will also need to answer the reflection questions, either written or in person.
 
 ## Rubric
-- **6 points** - All required items are present.
-- **5 points** - Task was completed, but supplementary materials are weak or missing.
-- **4 points** - Task was attempted, but is missing major components.
-- **3 points** - Did not attempt or student should reattempt.
+- **30 points** - All required items are present.
+- **0 points** - Task was not attempted to completion or student should reattempt.

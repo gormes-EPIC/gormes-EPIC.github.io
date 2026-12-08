@@ -234,5 +234,5 @@ If a method is $O(1)$, calling it n times is $O(n)$, so the time should grow abo
 Attach your GitHub repository, with your test class and your timing table, to Google Classroom. Then, show your instructor your GitHub repository and demonstrate your working program and your tests' code coverage in class. You will also need to answer the reflection questions, either written or in person.
 
 ## Rubric
-- **20 points** - All required items are present.
+- **30 points** - All required items are present.
 - **0 points** - Task was not attempted to completion or student should reattempt.

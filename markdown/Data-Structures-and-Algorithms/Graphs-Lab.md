@@ -87,13 +87,10 @@ Make sure your code has a Javadoc file and a tester with 85% coverage.
 2. Explain the fundamental difference in how Depth-First Search (DFS) and Breadth-First Search (BFS) explore a graph.
 3. Which data structure (Stack or Queue) is naturally associated with DFS, and which is associated with BFS? If you implemented DFS recursively, where is the stack hiding?
 
-## Deliverables Checklist
-- [ ] Demonstrate a working program to your instructor in class
-- [ ] A repository with your program, tester, and timing table attached to Google Classroom
-- [ ] Answers to the reflection questions, either written or in person
+## How to Submit
+
+Attach your GitHub repository, with your tests, your Javadoc, and your timing table, to Google Classroom. Then, show your instructor your GitHub repository and demonstrate your working program and your tests' code coverage in class. You will also need to answer the reflection questions, either written or in person.
 
 ## Rubric
-- **6 points** - All required items are present.
-- **5 points** - Task was completed, but supplementary materials are weak or missing.
-- **4 points** - Task was attempted, but is missing major components.
-- **3 points** - Did not attempt or student should reattempt.
+- **30 points** - All required items are present.
+- **0 points** - Task was not attempted to completion or student should reattempt.

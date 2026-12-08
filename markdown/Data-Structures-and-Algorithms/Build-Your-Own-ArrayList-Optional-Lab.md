@@ -85,6 +85,14 @@ Write this as a `private void grow()` method, and call it at the start of both `
 
 > Why double, instead of adding 10 more spots? If you add a fixed amount, you copy the whole array again every 10 adds, which makes adding $O(n)$. Doubling makes copies rare, so each add is $O(1)$ on average. That's what **amortized** means.
 
+**Check it with math.** Your list starts with a capacity of `10` and doubles, so its capacities are $10, 20, 40, 80, \dots$ Answer these with your code:
+
+1. Write the capacity after $k$ doublings as an explicit formula, $c(k) = \ ?$ What kind of sequence is this?
+2. How many doublings does it take to hold 1,000 items?
+3. Add up every item copied on the way: $10 + 20 + 40 + \dots$ (one term per doubling). Use the geometric series formula $S = \frac{a(r^k - 1)}{r - 1}$, then check it with a counter in `grow()`.
+4. Divide the total copies by 1,000. About how many copies does each add cost on average?
+5. If `grow()` added 10 spots instead, the copies to reach 1,000 items would be $10 + 20 + 30 + \dots + 990$. Find that sum. Is the series arithmetic or geometric? How many times more copying is it than doubling?
+
 ### <a id="test"></a>Test Your List
 
 The program from the Doubly Linked List Lab should work with `DoublyLinkedList` replaced by `MyArrayList`:
@@ -161,10 +169,11 @@ Use `System.currentTimeMillis()`, and record your results:
 2. Growing the array copies every item, which is $O(n)$. So how can adding to the end be $O(1)$?
 3. Why did your JUnit tests from the Doubly Linked List Lab work on `MyArrayList` with almost no changes?
 4. You're writing a program that reads 1 million numbers and then looks up random ones over and over. Which list would you use, and why?
+5. In Step 3, you found the total copies for doubling with the geometric series formula. Did the counter in your `grow()` match it? Why or why not? If your list started with a capacity of 1 instead of 10, how would the average copies per add change?
 
 ## How to Submit
 
-Attach your GitHub repository, with your test class and your timing table, to Google Classroom. Then, show your instructor your GitHub repository and demonstrate your working program and your tests' code coverage in class. You will also need to answer the reflection questions, either written or in person.
+Attach your GitHub repository, with your test class, your timing table, and your answers to the math questions in Step 3, to Google Classroom. Then, show your instructor your GitHub repository and demonstrate your working program and your tests' code coverage in class. You will also need to answer the reflection questions, either written or in person.
 
 ## Rubric
 - **20 points** - All required items are present.

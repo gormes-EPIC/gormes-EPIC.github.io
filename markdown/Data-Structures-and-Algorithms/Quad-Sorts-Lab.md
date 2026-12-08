@@ -111,5 +111,5 @@ Use Google Sheets or a similar program to make a line graph of your table:
 Attach your GitHub repository and your graph to Google Classroom. Then, show your instructor your GitHub repository and demonstrate your working program in class. You will also need to answer the reflection questions, either written or in person.
 
 ## Rubric
-- **20 points** - All required items are present.
+- **30 points** - All required items are present.
 - **0 points** - Task was not attempted to completion or student should reattempt.

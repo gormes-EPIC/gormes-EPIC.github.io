@@ -21,6 +21,7 @@ Following the steps below, you will create the following:
 2. A [`Score` class](#score)
 3. A [`Leaderboard` class](#leaderboard) that keeps the top scores in order
 4. A [`main` method](#test) that tests your `Leaderboard`
+5. [The math behind growing](#growing): why adding to an `ArrayList` stays fast
 
 Test each part as soon as you write it.
 
@@ -125,6 +126,29 @@ public static void main(String[] args) {
 | First `printLeaderboard()` | JKL 300, GHI 250, MNO 205, DEF 200, ABC 100 |
 | `addScore("PQR", 150)`, then `printLeaderboard()` | JKL 300, GHI 250, MNO 205, DEF 200, PQR 150 (ABC is bumped off) |
 
+### <a id="growing"></a>Step 5: The Math Behind Growing
+
+An `ArrayList` hides an array inside it. When that array is full, the `ArrayList` makes a bigger array and copies every item over. Copying is slow, so why is adding to an `ArrayList` still fast? Answer these questions to find out.
+
+Pretend the array starts with a capacity of `1` and **doubles** every time it's full. (Java's real `ArrayList` starts at 10 and grows by 1.5 times, but the idea is the same.)
+
+1. Fill in the table. Each row is one time the array grows.
+
+| Doubling number $k$ | Capacity after it, $c(k)$ | Items copied during it |
+| --- | --- | --- |
+| 1 | 2 | 1 |
+| 2 | 4 | 2 |
+| 3 | | |
+| 4 | | |
+| 5 | | |
+| 6 | | |
+
+2. Write the capacity after $k$ doublings two ways: **recursively** (use $c(k - 1)$) and **explicitly** (use only $k$). What kind of sequence is this?
+3. To hold $n = 64$ items, how many doublings happen? Add up all the copies: $1 + 2 + 4 + \dots + 32$.
+4. That sum is a **geometric series**. Check your answer with the formula $S = \frac{a(r^k - 1)}{r - 1}$, where $a$ is the first term, $r$ is the ratio, and $k$ is the number of terms.
+5. For $n$ items (when $n$ is a power of 2), the copies add up to $n - 1$. Divide by $n$. About how many copies does each add cost on average? Explain why adding to the end is $O(1)$ on average, even though one add can copy the whole array.
+6. What if the array grew by **10 spots** instead of doubling? Find the total copies to hold 100 items: $10 + 20 + 30 + \dots + 90$. Is this series arithmetic or geometric? Compare it with doubling, which copies $1 + 2 + \dots + 64 = 127$ items to hold 100.
+
 ## Tips, Tricks, and Resources
 - [W3 Schools](https://www.w3schools.com/java/java_arraylist.asp?authuser=0)
 - [Array vs ArrayList](https://www.youtube.com/watch?v=NbYgm0r7u6o)
@@ -138,12 +162,12 @@ public static void main(String[] args) {
 1. In Chat History, why was it necessary to use an `ArrayList` instead of a standard array [] to store the user's input?
 2. In the Chat History analysis, how did you determine the number of unique words? Walk through the logic of your algorithm.
 3. In Leaderboard, you created a custom `Score` class to hold the name and the numerical score. Why is it better to have an `ArrayList<Score>` rather than trying to maintain two separate lists like an `ArrayList<String>` for names and an `ArrayList<Integer>` for scores?
-4. Rate your confidence with ArrayLists from 1-5. What specific part is keeping you from a 5?
+4. In Step 5, doubling copied far fewer items than growing by 10 spots. Explain why, using the words **geometric** and **arithmetic**. What does this mean for how long it takes to add 1 million items to an `ArrayList`?
 
 ## How to Submit
 
-Attach your GitHub repository to Google Classroom. Then, show your instructor your GitHub repository and demonstrate your working program in class. You will also need to answer the reflection questions, either written or in person.
+Attach your GitHub repository and your Step 5 answers to Google Classroom. Then, show your instructor your GitHub repository and demonstrate your working program in class. You will also need to answer the reflection questions, either written or in person.
 
 ## Rubric
-- **20 points** - All required items are present.
+- **30 points** - All required items are present.
 - **0 points** - Task was not attempted to completion or student should reattempt.
