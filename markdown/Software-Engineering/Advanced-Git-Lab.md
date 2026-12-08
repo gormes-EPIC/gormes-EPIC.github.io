@@ -1,6 +1,6 @@
 # Lab: Advanced Git
 
-<img src="/assets/advanced-git-comic.png">
+<img src="/assets/swe/advanced-git-comic.png">
 
 ## Objective
 1. Use branches to separate commits for developing different features 

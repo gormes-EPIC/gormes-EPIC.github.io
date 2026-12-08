@@ -52,4 +52,4 @@ During class, you will present your visual. Use the strong presentation skills w
 
 ## Rubric
 
-<img src="/assets/career-research-rubric.png">
+<img src="/assets/rpp/career-research-rubric.png">

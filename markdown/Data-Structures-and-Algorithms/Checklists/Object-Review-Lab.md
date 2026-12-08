@@ -7,19 +7,19 @@
 - [ ] Review the [Objects in Java Notes](#Data-Structures-and-Algorithms/Objects-in-Java-Notes).
 - [ ] Open IntelliJ and go to **File → New → Project**.
 
-<img src="/assets/object-review-1.png">
+<img src="/assets/dsa/object-review-1.png">
 
 - [ ] Name your project and make sure **Create Git repository** is checked. Then click **Create**.
 
-<img src="/assets/object-review-2.png">
+<img src="/assets/dsa/object-review-2.png">
 
 - [ ] Go to **Git → GitHub → Share Project on GitHub**. Give it a name and click **Share**. Sign in to GitHub if it asks.
 
-<img src="/assets/object-review-3.png">
+<img src="/assets/dsa/object-review-3.png">
 
 - [ ] Right-click your project's `src` folder and choose **New → Java Class**. Name it `Main`. When it asks, add the file to Git.
 
-<img src="/assets/object-review-4.png">
+<img src="/assets/dsa/object-review-4.png">
 
 - [ ] Add a `main` method to `Main`. Print something and run it to make sure everything works.
 

@@ -22,7 +22,7 @@
 
 ## The Dataset
 
-<a href="assets/ticket_price.csv" download>Download `ticket_price.csv`</a> (about 25 MB). It has **300,153 flights** between India's 6 biggest cities, scraped from the travel site EaseMyTrip from February 11 to March 31, 2022. Prices are in Indian rupees (₹). Original source: [Kaggle Flight Price Prediction](https://www.kaggle.com/datasets/shubhambathwal/flight-price-prediction).
+<a href="assets/fai/ticket-price.csv" download>Download `ticket-price.csv`</a> (about 25 MB). It has **300,153 flights** between India's 6 biggest cities, scraped from the travel site EaseMyTrip from February 11 to March 31, 2022. Prices are in Indian rupees (₹). Original source: [Kaggle Flight Price Prediction](https://www.kaggle.com/datasets/shubhambathwal/flight-price-prediction).
 
 | Column | Description |
 | --- | --- |
@@ -38,9 +38,9 @@
 
 ## Your Task
 
-> **Start here:** Download the <a href="assets/Linear-Regression-Ticket-Price-Calculator-Lab-Template.ipynb" download>Ticket Price Calculator notebook template</a> and the <a href="assets/ticket_price.csv" download>ticket price dataset</a>. Save them in the same folder. The template walks you through each step below.
+> **Start here:** Download the <a href="assets/fai/Linear-Regression-Ticket-Price-Calculator-Lab-Template.ipynb" download>Ticket Price Calculator notebook template</a> and the <a href="assets/fai/ticket-price.csv" download>ticket price dataset</a>. Save them in the same folder. The template walks you through each step below.
 
-1. **Load and explore.** Load `ticket_price.csv` into a dataframe. Drop the unnamed index column. Make at least 3 graphs that show how `price` changes with different features (try `class`, `days_left`, `stops`, and `airline`). In a markdown cell, explain which features seem to matter most.
+1. **Load and explore.** Load `ticket-price.csv` into a dataframe. Drop the unnamed index column. Make at least 3 graphs that show how `price` changes with different features (try `class`, `days_left`, `stops`, and `airline`). In a markdown cell, explain which features seem to matter most.
 
 2. **Engineer features.**
     - Drop columns that won't help. In a markdown cell, explain why. *(Hint: think about `flight`.)*

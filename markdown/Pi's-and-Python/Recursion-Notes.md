@@ -1,6 +1,6 @@
 # Recursion Notes
 
-<!-- <pdf-viewer src="assets/Recursion-Slides.pdf" title="Recursion Slides"></pdf-viewer> -->
+<!-- <pdf-viewer src="assets/rpp/Recursion-Slides.pdf" title="Recursion Slides"></pdf-viewer> -->
 
 <tabs>
 <tab title="Grade Level">

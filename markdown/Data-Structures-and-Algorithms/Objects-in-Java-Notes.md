@@ -145,7 +145,7 @@ Rectangle rect1 = new Rectangle(10, 50);
 
 Notice how the constructor and the keyword **new** were called when creating a new `Rectangle`. In memory, this would look like:
 
-<img src="/assets/obj-java-notes-figure-1.png">
+<img src="/assets/dsa/obj-java-notes-figure-1.png">
 
 Now that we have a rectangle, we can call instance methods on it(because it is an instance of a class). Let's call the instance method `calculateArea()`.  
 
@@ -213,7 +213,7 @@ classDiagram
 Field f = new Field("lettuce", new Rectangle(50,50), 3.50);
 ```
 
-<img src="/assets/obj-java-notes-figure-2.png">
+<img src="/assets/dsa/obj-java-notes-figure-2.png">
 
 `String` and `Rectangle` are both classes so rather than existing inside the address space associated with `f`, `f` just stores the memory address of the other classes.
 

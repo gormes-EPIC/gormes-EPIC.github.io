@@ -185,7 +185,7 @@ Merge sort is **recursive**:
 - **Base case:** an array with 0 or 1 items is already sorted.
 - **Recursive case:** split the array in half, merge sort each half, then **merge** the two sorted halves by repeatedly taking the smaller front item.
 
-<img src="/assets/sorting-merge-sort.gif" alt="Merge sort animation on the array 6, 3, 8, 2, 7, 1, 5, 4: the array is split in half until single items remain, then merged back together in order">
+<img src="/assets/dsa/sorting-merge-sort.gif" alt="Merge sort animation on the array 6, 3, 8, 2, 7, 1, 5, 4: the array is split in half until single items remain, then merged back together in order">
 
 - **Best, worst, and average case $O(n \log n)$:** the array can be cut in half about $\log n$ times, and each level of merging touches all $n$ items.
 - **Memory $O(n)$:** merging needs extra arrays to hold the halves.
@@ -199,14 +199,14 @@ Quick sort is also **recursive**:
 3. Quick sort the left side and the right side.
 4. Put them together: **left + pivot + right**.
 
-<img src="/assets/sorting-quick-sort.gif" alt="Quick sort animation on the array 9, -3, 5, 2, 6, 8, -6, 1, 3: each group is split around its last item, the pivot, until everything is sorted">
+<img src="/assets/dsa/sorting-quick-sort.gif" alt="Quick sort animation on the array 9, -3, 5, 2, 6, 8, -6, 1, 3: each group is split around its last item, the pivot, until everything is sorted">
 
 - **Best and average case $O(n \log n)$:** a good pivot splits the array roughly in half.
 - **Worst case $O(n^2)$:** if the pivot is always the smallest or largest item, like when the array is already sorted, each split only removes one item.
 
 ## Your Reference Chart
 
-Now that you know about each of the algorithms, complete <a href="assets/big-o-ref.pdf" download>this chart</a> for your reference.
+Now that you know about each of the algorithms, complete <a href="assets/dsa/big-o-ref.pdf" download>this chart</a> for your reference.
 
 </tab>
 <tab title="Explain It Like I'm 10">

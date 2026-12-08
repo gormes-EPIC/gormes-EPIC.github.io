@@ -1,6 +1,6 @@
 # Answering Interview Questions in a STAR Format
 
-<img src="/assets/star-format.png">
+<img src="/assets/rpp/star-format.png">
 
 The **STAR format** will help you answer interview questions thoroughly and highlight your specific impacts.
 

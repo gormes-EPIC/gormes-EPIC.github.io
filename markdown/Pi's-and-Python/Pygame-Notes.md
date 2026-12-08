@@ -400,7 +400,7 @@ The window is a grid of pixels. **(0, 0) is the top left corner.** `x` grows to 
 
 Here's a window 400 pixels wide and 300 tall:
 
-<img src="/assets/pygame-coordinates.svg" alt="A 400 by 300 window. The top left corner is (0, 0), the top right is (400, 0), the bottom left is (0, 300), the bottom right is (400, 300), and the center is (200, 150). x grows to the right and y grows down.">
+<img src="/assets/rpp/pygame-coordinates.svg" alt="A 400 by 300 window. The top left corner is (0, 0), the top right is (400, 0), the bottom left is (0, 300), the bottom right is (400, 300), and the center is (200, 150). x grows to the right and y grows down.">
 
 Colors are `(red, green, blue)` tuples, each from 0 to 255. `(0, 0, 0)` is black, `(255, 255, 255)` is white, and `(255, 0, 0)` is red.
 

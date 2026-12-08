@@ -1,5 +1,5 @@
 // --- Colorado Computer Science Standards (high school, adopted 2024) ---
-// From assets/CSStandards2024.pdf. Each code is one Grade Level Expectation (GLE): CS.HS.<standard>.<GLE>.
+// From assets/shared/CSStandards2024.pdf. Each code is one Grade Level Expectation (GLE): CS.HS.<standard>.<GLE>.
 // Tag a file with standards in curriculum.js, for example:
 //     { file: "Recursion-Lab", type: "assignment", unit: 5, standards: ["CS.HS.1.2", "CS.HS.3.2"] },
 // Math (mathStandards) and reading/writing (rwcStandards) codes, below the CS ones, can be mixed in the same list:
@@ -47,7 +47,7 @@ const csStandards = {
 
 
 // --- Colorado Mathematics Standards (high school, 2020 Colorado Academic Standards) ---
-// From teacher_notes/standards-sources/mathstandards2020.pdf, kept private. Each code is one Grade Level Expectation (GLE): MA.HS.<domain>.<cluster>,
+// From teacher-notes/standards-sources/mathstandards2020.pdf, kept private. Each code is one Grade Level Expectation (GLE): MA.HS.<domain>.<cluster>,
 // like MA.HS.F-IF.A. "(Modeling)" marks the ones the standards star as modeling standards.
 const mathStandards = {
     // Standard 1. Number and Quantity
@@ -114,7 +114,7 @@ const mathStandards = {
 };
 
 // --- Colorado Reading, Writing, and Communicating Standards (high school, 2020 Colorado Academic Standards) ---
-// From teacher_notes/standards-sources/LAstandards2020.pdf, kept private. Each code is one Grade Level Expectation (GLE): RW.<band>.<standard>.<GLE>.
+// From teacher-notes/standards-sources/LAstandards2020.pdf, kept private. Each code is one Grade Level Expectation (GLE): RW.<band>.<standard>.<GLE>.
 // H1 is the ninth/tenth grade band and H2 the eleventh/twelfth, like RW.H1.3.2.
 const rwcStandards = {
     // Ninth / Tenth Grade, Standard 1. Oral Expression and Listening
@@ -154,7 +154,7 @@ const rwcStandards = {
     "RW.H2.4.1": "Synthesize multiple, authoritative literary and/or informational sources to answer questions or solve problems, producing well-organized and developed research projects that defend information, conclusions, and solutions.",
 };
 
-// --- AP Calculus AB/BC (College Board course and exam description, teacher_notes/standards-sources/ap-calculus-ab-and-bc-course-and-exam-description.pdf, kept private) ---
+// --- AP Calculus AB/BC (College Board course and exam description, teacher-notes/standards-sources/ap-calculus-ab-and-bc-course-and-exam-description.pdf, kept private) ---
 // The enduring understandings for the three big ideas: Change (CHA), Limits (LIM), Analysis of Functions (FUN).
 // "(BC only)" marks the ones taught only in Calculus BC.
 const apStandards = {
@@ -185,7 +185,7 @@ const apStandards = {
     "AP.CALC.FUN-8": "Solving an initial value problem allows us to determine an expression for the position of a particle moving in the plane. (BC only)",
 };
 
-// --- AP Statistics (College Board course and exam description, teacher_notes/standards-sources/ap-statistics-course-and-exam-description.pdf, kept private) ---
+// --- AP Statistics (College Board course and exam description, teacher-notes/standards-sources/ap-statistics-course-and-exam-description.pdf, kept private) ---
 // This framework is organized by unit and topic (no enduring understandings), so each code is one topic: AP.STAT.<unit>.<topic>.
 const apStatsStandards = {
     // Unit 1: Exploring One-Variable Data and Collecting Data
@@ -250,7 +250,7 @@ const apStatsStandards = {
     "AP.STAT.5.5": "AP Statistics Unit 5 (Regression Analysis): Least-Squares Regression.",
 };
 
-// --- Linear Algebra Topics (college course MAT 2540, teacher_notes/standards-sources/linearalgebra_courseoutline.pdf, kept private) ---
+// --- Linear Algebra Topics (college course MAT 2540, teacher-notes/standards-sources/linearalgebra-courseoutline.pdf, kept private) ---
 // One code per topic in the course's recommended topical outline, LINALG.<Roman numeral>.
 const linearAlgebraStandards = {
     "LINALG.I": "Linear Algebra Topics: linear systems using the elimination method, determinants of matrices, and inverse matrices (coefficient and augmented matrices, row operations, row echelon form, Gauss and Gauss-Jordan elimination, Cramer's Rule, elementary and inverse matrices, linear dependence and independence).",

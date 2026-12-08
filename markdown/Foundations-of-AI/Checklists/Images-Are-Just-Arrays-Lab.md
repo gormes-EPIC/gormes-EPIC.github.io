@@ -4,7 +4,7 @@
 
 ## Step 1: Get Set Up
 
-- [ ] Download the <a href="assets/Images-Are-Just-Arrays-Lab-Template.ipynb" download>Images Are Just Arrays Lab notebook template</a>
+- [ ] Download the <a href="assets/fai/Images-Are-Just-Arrays-Lab-Template.ipynb" download>Images Are Just Arrays Lab notebook template</a>
 - [ ] Save 2–3 of your own photos in the same folder as the notebook
 - [ ] Activate your virtual environment
 - [ ] Install the libraries in the terminal: `pip install numpy matplotlib pillow`

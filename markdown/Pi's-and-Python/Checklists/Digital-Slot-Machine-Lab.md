@@ -30,7 +30,7 @@
 - [ ] Shut down your Pi and unplug its power.
 - [ ] Wire your button to a GPIO pin using the diagram below.
 
-<img src="assets/button-wiring.png">
+<img src="assets/rpp/button-wiring.png">
 
 - [ ] Plug your Pi back in and turn it on.
 - [ ] Read the [gpiozero button recipe](https://gpiozero.readthedocs.io/en/stable/recipes.html#button). Notice that the `Button` you create is an object made from a class!
@@ -55,7 +55,7 @@
 - [ ] Shut down your Pi and unplug its power.
 - [ ] Wire the display using the diagram below. Use [this guide](https://thingsdaq.org/2022/10/02/7-segment-led-display-with-raspberry-pi/) and [this library page](https://pypi.org/project/python-tm1637/) as references.
 
-<img src="assets/digital-slot-machine-wiring.png">
+<img src="assets/rpp/digital-slot-machine-wiring.png">
 
 - [ ] ✋ Double-check that the **voltage** and **ground** pins are in the right place before turning anything on.
 - [ ] Plug your Pi back in and turn it on. If the display gets hot, unplug your Pi right away and recheck your wiring.

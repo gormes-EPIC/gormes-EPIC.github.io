@@ -16,7 +16,7 @@
 
 ## Your Task
 
-> **Start here:** Download the <a href="assets/Data-Scavenger-Hunt-Activity-Template.ipynb" download>Data Scavenger Hunt notebook template</a>. It walks you through each step below.
+> **Start here:** Download the <a href="assets/fai/Data-Scavenger-Hunt-Activity-Template.ipynb" download>Data Scavenger Hunt notebook template</a>. It walks you through each step below.
 
 You'll use World Cup data to answer two questions:
 - Which country is the most successful in World Cup history?

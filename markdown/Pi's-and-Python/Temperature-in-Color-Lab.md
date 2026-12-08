@@ -27,7 +27,7 @@ Create a program that lights a red LED when the temperature sensor reads over 72
 1. Create a new script, `temperature.py`, for this lab.
 2. Wire a red and a blue light on two GPIO pins. Don't forget your resistors! Write a short program to turn on the red light for one second, then turns on the blue light for one second. When the program is finished, both lights should be off.
 
-<img src="/assets/temperature-in-color-wiring.png">
+<img src="/assets/rpp/temperature-in-color-wiring.png">
 
 3. In this lab, you will learn how to wire the DHT11 temperature and humidity sensor using the diagram above. **Note: There are two different types of DHT11. Be careful about which one you have.** Attach the sensor to GPIO pin 16 or adjust the code accordingly.
 4. **Activate your virtual environment** and install the necessary library with `python3 -m pip install adafruit-circuitpython-dht` in your terminal. 

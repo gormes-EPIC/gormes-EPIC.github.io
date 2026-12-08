@@ -23,7 +23,7 @@
 
 Over multiple labs, you will create a simple full-stack software project that has a multitable PostgreSQL database with a Python API in front of it that connects to a simple frontend HTML site. You will then containerize these components so others can set up this project on their own machines. You will also create a `github.io` site with your documentation for your project.
 
-<img src="/assets/full-stack-structure.png">
+<img src="/assets/swe/full-stack-structure.png">
 
 Some ideas are:
 - a personal expense tracker

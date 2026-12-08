@@ -127,7 +127,7 @@ Instead we will create an **entity relationship diagram** to help us plan our da
 
 For example, we can take a look at the ERD from the previous assignment. 
 
-<img src="/assets/store-schema.png">
+<img src="/assets/swe/store-schema.png">
 
 
 For your own clarity, this is an example of an ERD in **Crow's Foot** notation. See [this article](https://medium.com/@callista.m.azizah/crows-foot-erd-for-beginners-a-tutorial-1effc8a326c6) for more information. Don't worry too much about getting the ends of the arrows correct; just focus on the columns and identifying the correct keys.

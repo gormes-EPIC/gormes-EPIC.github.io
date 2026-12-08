@@ -1,5 +1,5 @@
 
-<img src="/assets/train-map.png">
+<img src="/assets/swe/train-map.png">
 
 Red Line (Harbor–Uptown)
 

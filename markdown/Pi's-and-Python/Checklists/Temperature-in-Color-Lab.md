@@ -16,7 +16,7 @@
 - [ ] Shut down your Pi and unplug its power.
 - [ ] Wire the red LED and the blue LED to two different GPIO pins using the diagram below. Each LED needs its own resistor.
 
-<img src="assets/temperature-in-color-wiring.png">
+<img src="assets/rpp/temperature-in-color-wiring.png">
 
 - [ ] Plug your Pi back in, open your project folder in VS Code, and activate your virtual environment:
 

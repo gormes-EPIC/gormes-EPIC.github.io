@@ -61,7 +61,7 @@ Show the resulting min heap when the following data is inserted: EPICCAMPUS
 
 <summary>Click here to view the answer</summary>
 
-<img src="/assets/heap-ex-2.png">
+<img src="/assets/dsa/heap-ex-2.png">
 
 </details>
 
@@ -75,7 +75,7 @@ Show the resulting max heap when the following data is inserted: PENGUINSROCK
 
 <summary>Click here to view the answer</summary>
 
-<img src="/assets/heap-ex-3.png">
+<img src="/assets/dsa/heap-ex-3.png">
 
 </details>
 
@@ -84,7 +84,7 @@ Show the resulting max heap when the following data is inserted: PENGUINSROCK
 
 Are the following **complete trees**? Why or why not?
 
-<img src="/assets/heap-ex-1.png">
+<img src="/assets/dsa/heap-ex-1.png">
 
 <details>
 
@@ -100,7 +100,7 @@ Are the following **complete trees**? Why or why not?
 
 Tell whether each is a valid heap or not. 
 
-<img src="/assets/heap-ex-4.png">
+<img src="/assets/dsa/heap-ex-4.png">
 
 <details>
 
@@ -122,7 +122,7 @@ Then, draw the array that corresponds to the heap.
 
 <summary>Click here to view the answer</summary>
 
-<img src="/assets/heap-ex-5.png">
+<img src="/assets/dsa/heap-ex-5.png">
 
 The array that corresponds to the heap above is `[66,50,52,20,23,11,19,14,13]`.
 
@@ -136,7 +136,7 @@ Show the resulting heap when the max is removed from the heap in Exercise 8.
 
 <summary>Click here to view the answer</summary>
 
-<img src="/assets/heap-ex-6.png">
+<img src="/assets/dsa/heap-ex-6.png">
 
 </details>
 
@@ -144,7 +144,7 @@ Show the resulting heap when the max is removed from the heap in Exercise 8.
 
 Give the following heap:
 
-<img src="/assets/heap-ex-7.png">
+<img src="/assets/dsa/heap-ex-7.png">
 
 Show the resulting array when 33 and 17 are added to the heap (in that order).
 

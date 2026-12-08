@@ -1,6 +1,6 @@
 # Titanic Survival Classification Lab
 
-<img src="/assets/titanic.gif">
+<img src="/assets/fai/titanic.gif">
 
 ## Objectives
 1. Engineer features (like a title from each name and family size), encode categories, and make a stratified train/test split.
@@ -28,7 +28,7 @@
 
 ## Your Task
 
-> **Start here:** Download the <a href="assets/Titanic-Survival-Classification-Lab-Template.ipynb" download>Titanic Survival Classification notebook template</a> and the <a href="assets/titanic_dataset.csv" download>Titanic dataset</a>. Save them in the same folder. The template walks you through each step below.
+> **Start here:** Download the <a href="assets/fai/Titanic-Survival-Classification-Lab-Template.ipynb" download>Titanic Survival Classification notebook template</a> and the <a href="assets/fai/titanic-dataset.csv" download>Titanic dataset</a>. Save them in the same folder. The template walks you through each step below.
 
 Fun fact: the Titanic dataset is one of the most famous datasets in machine learning, next to MNIST and Iris! You'll build a model that predicts whether a passenger survived.
 
@@ -37,7 +37,7 @@ Fun fact: the Titanic dataset is one of the most famous datasets in machine lear
     - `from sklearn.model_selection import train_test_split`
     - `from sklearn.metrics import confusion_matrix, f1_score`
 
-2. **Load the data.** Read `titanic_dataset.csv` into a dataframe. Remove the extra columns with `df.drop(columns=['id','alive','class','sibsp','parch','who','adult_male','alone'])`.
+2. **Load the data.** Read `titanic-dataset.csv` into a dataframe. Remove the extra columns with `df.drop(columns=['id','alive','class','sibsp','parch','who','adult_male','alone'])`.
 
 3. **Find missing values.** Count the missing values in each column. *Tip: Try `.isnull()` with `.sum()`.* You can also see them as a heatmap with `sns.heatmap(df.isnull(), yticklabels=False)`. In a markdown cell, list the 4 columns with missing values and how you think you should handle each one:
     - Drop the whole row or the whole column

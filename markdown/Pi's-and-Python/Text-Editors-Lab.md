@@ -1,6 +1,6 @@
 # Text Editors Lab
 
-<img src="/assets/real_programmers_xkcd.png" alt="xkcd comic: programmers argue that real programmers use nano, emacs, vim, ed, cat, a magnetized needle, and finally butterflies, which flip bits with cosmic rays. Someone replies that emacs has a command for that.">
+<img src="/assets/rpp/real-programmers-xkcd.png" alt="xkcd comic: programmers argue that real programmers use nano, emacs, vim, ed, cat, a magnetized needle, and finally butterflies, which flip bits with cosmic rays. Someone replies that emacs has a command for that.">
 
 *[Real Programmers](https://xkcd.com/378/) by xkcd*
 

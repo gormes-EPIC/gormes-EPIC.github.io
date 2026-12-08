@@ -26,19 +26,19 @@ Before you get coding, you will need to set up a new project in IntelliJ.
 
 1. Launch IntelliJ and go to File-> New -> Project
 
-<img src="/assets/object-review-1.png">
+<img src="/assets/dsa/object-review-1.png">
 
 2. Name your project and hit Create. Make sure "Create Git repository" is selected.
 
-<img src="/assets/object-review-2.png">
+<img src="/assets/dsa/object-review-2.png">
 
 3. Go to Git -> GitHub -> Share Project on GitHub. Give it a name and hit Share. If you are not signed in with GitHub, follow the prompts to do so.
 
-<img src="/assets/object-review-3.png">
+<img src="/assets/dsa/object-review-3.png">
 
 4. Right-click on your projects `src` folder and select New -> Java Class. Give it a name and hit Enter. Remember Java classes should always be capitalized like `Rectangle` or `Planet`. When prompted, add your file to Git. 
 
-<img src="/assets/object-review-4.png">
+<img src="/assets/dsa/object-review-4.png">
 
 5. Remember to run code in Java, you must include a `main` method and **all methods must exist within a class**. By convention, create a class called `Main` that holds your `main` method. 
 

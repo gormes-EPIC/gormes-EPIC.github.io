@@ -66,11 +66,11 @@ Find the equation of $f(x)$.
 
 ### Question 10
 
-<img src="/assets/dot_question.png">
+<img src="/assets/rpp/dot-question.png">
 
 Which of the following correctly pictures the 5th iteration of the pattern?
 
-<img src="/assets/dot_answers.png">
+<img src="/assets/rpp/dot-answers.png">
 
 ### Question 11
 
@@ -84,7 +84,7 @@ Write down the steps to fold a simple paper airplane. Be specific and precise.
 
 A robot is in square A1, **facing right** (the red arrow). Get it to the flag in square E5.
 
-<img src="/assets/robot-grid-question.png" width="400" alt="A 5 by 5 grid with columns A to E and rows 1 to 5. The robot is in A1 facing right, and the flag is in E5. Black squares: D1, A2, B2, D2, B4, C4, D4, and D5. All other squares are white.">
+<img src="/assets/rpp/robot-grid-question.png" width="400" alt="A 5 by 5 grid with columns A to E and rows 1 to 5. The robot is in A1 facing right, and the flag is in E5. Black squares: D1, A2, B2, D2, B4, C4, D4, and D5. All other squares are white.">
 
 The robot only understands these three commands:
 
@@ -102,7 +102,7 @@ Write a program for the robot: a list of commands, one per line, that gets it to
 
 Six planes are parked on a round turntable inside a hangar. The turntable has six parking spots, numbered 1 to 6. Only one spot lines up with the hangar door at a time, and only the plane in that spot can roll out.
 
-<img src="/assets/hangar-carousel.png" width="600" alt="Left: a round turntable seen from above, split into six spots numbered 1 to 6 around the circle, each with a plane. Right: the hangar door, with spot 1 lined up and its plane rolling out. Left and right arrow buttons turn the turntable.">
+<img src="/assets/rpp/hangar-carousel.png" width="600" alt="Left: a round turntable seen from above, split into six spots numbered 1 to 6 around the circle, each with a plane. Right: the hangar door, with spot 1 lined up and its plane rolling out. Left and right arrow buttons turn the turntable.">
 
 - The control panel has two buttons: ◀ and ▶. Each press turns the turntable **one spot** left or right.
 - The turntable is very slow, so fewer presses is better. The operator always turns it the shorter way.
@@ -118,7 +118,7 @@ Six planes are parked on a round turntable inside a hangar. The turntable has si
 
 Here is a list named **X** that holds the numbers 3, 5, 2, 4, 1. The small red numbers on top are the **positions** in the list.
 
-<img src="/assets/lists-question-x.png" width="300" alt="A list named X with five boxes: 3, 5, 2, 4, 1. Red position numbers 1 to 5 are above the boxes.">
+<img src="/assets/rpp/lists-question-x.png" width="300" alt="A list named X with five boxes: 3, 5, 2, 4, 1. Red position numbers 1 to 5 are above the boxes.">
 
 We write **(X 2)** to mean "the number at position 2 in list X." So (X 2) is 5, and (X 5) is 1.
 
@@ -128,7 +128,7 @@ You can also put one inside another. Work from the inside out:
 
 Here are three more lists, named A, B, and C. Their positions go 1 to 5 from left to right, just like X.
 
-<img src="/assets/lists-question-abc.png" width="300" alt="Three lists. A: 3, 2, 4, 1, 5. B: 5, 4, 1, 3, 2. C: 2, 5, 4, 3, 1.">
+<img src="/assets/rpp/lists-question-abc.png" width="300" alt="Three lists. A: 3, 2, 4, 1, 5. B: 5, 4, 1, 3, 2. C: 2, 5, 4, 3, 1.">
 
 What number is **(A (B (C 3)))**? Show each step.
 
@@ -144,13 +144,13 @@ In tic-tac-toe, two players take turns marking squares on a 3 × 3 grid. One pla
 
 Here is an example game. The first four boards show the first two moves by each player. The last board shows how the game ended. The newest mark on each board is shaded blue.
 
-<img src="/assets/tic-tac-toe-example.png" width="600" alt="Five tic-tac-toe boards. Board 1: X in the top right. Board 2: O added in the top left. Board 3: X added in the bottom left. Board 4: O added in the center. Then dots, and the final board: O, empty, X on top; empty, O, O in the middle; X, X, X on the bottom. X wins with the bottom row.">
+<img src="/assets/rpp/tic-tac-toe-example.png" width="600" alt="Five tic-tac-toe boards. Board 1: X in the top right. Board 2: O added in the top left. Board 3: X added in the bottom left. Board 4: O added in the center. Then dots, and the final board: O, empty, X on top; empty, O, O in the middle; X, X, X on the bottom. X wins with the bottom row.">
 
 The last board is called the **result sheet**: what the grid looks like when the game is over. If you fill a grid with random X's and O's, it might not be a result sheet that could really happen by following the rules.
 
 Only **one** of these grids could be a real result sheet. Which one? For each of the other three, explain why it couldn't happen.
 
-<img src="/assets/tic-tac-toe-choices.png" width="500" alt="Four tic-tac-toe grids, labeled A to D, read row by row. A: X O X, O X O, O O X. B: X O X, O X empty, O X X. C: X X O, empty O X, O O X. D: X O X, O X O, O X empty.">
+<img src="/assets/rpp/tic-tac-toe-choices.png" width="500" alt="Four tic-tac-toe grids, labeled A to D, read row by row. A: X O X, O X O, O O X. B: X O X, O X empty, O X X. C: X X O, empty O X, O O X. D: X O X, O X O, O X empty.">
 
 *Adapted from "Tic-Tac-Toe," a Bebras Computational Thinking Challenge task.*
 
@@ -164,7 +164,7 @@ Ann and Bob are playing a game on the beach. They dug holes in the sand and conn
 
 Ann went first. The board now looks like this, and it's Ann's turn:
 
-<img src="/assets/seashells-and-pebbles.png" width="500" alt="Holes connected by paths. Two holes have seashells and two have pebbles. Empty holes are numbered 1 to 7. Paths: the left seashell connects to 1, 3, 6, and the bottom right pebble. Hole 1 connects to 2 and the top pebble. The top pebble connects to 4 and 6. Hole 2 connects to 3 and 4. Hole 4 connects to 5 and the right seashell. Hole 3 connects to 5. Hole 5 connects to the bottom right pebble. The right seashell connects to 6 and the bottom right pebble. Hole 6 connects to 7.">
+<img src="/assets/rpp/seashells-and-pebbles.png" width="500" alt="Holes connected by paths. Two holes have seashells and two have pebbles. Empty holes are numbered 1 to 7. Paths: the left seashell connects to 1, 3, 6, and the bottom right pebble. Hole 1 connects to 2 and the top pebble. The top pebble connects to 4 and 6. Hole 2 connects to 3 and 4. Hole 4 connects to 5 and the right seashell. Hole 3 connects to 5. Hole 5 connects to the bottom right pebble. The right seashell connects to 6 and the bottom right pebble. Hole 6 connects to 7.">
 
 Which empty hole should Ann pick so that she is **sure to win**, no matter what Bob does? Explain why.
 
@@ -174,7 +174,7 @@ Which empty hole should Ann pick so that she is **sure to win**, no matter what 
 
 A wizard can use magic to turn one item into a row of other items. The wizard only knows these four spells:
 
-<img src="/assets/mysteria-rules.png" width="450" alt="A table of four spells, Before and After. A diamond can become a coin. A diamond can become a diamond then a coin. A coin can become a potion then a dragon. A coin can become a potion, a diamond, then a dragon.">
+<img src="/assets/rpp/mysteria-rules.png" width="450" alt="A table of four spells, Before and After. A diamond can become a coin. A diamond can become a diamond then a coin. A coin can become a potion then a dragon. A coin can become a potion, a diamond, then a dragon.">
 
 - Only diamonds and coins can be changed. Potions and dragons stay the same.
 - The new items always appear in the order shown, in the same spot as the item they replaced. For example, a coin that turns into a potion and a dragon always becomes potion, then dragon, from left to right.
@@ -182,7 +182,7 @@ A wizard can use magic to turn one item into a row of other items. The wizard on
 
 The wizard starts with **one diamond**. Which of these rows is **impossible** to make? Explain how you know.
 
-<img src="/assets/mysteria-choices.png" width="450" alt="Four rows of items, read left to right. A: potion, diamond, potion, dragon, dragon. B: diamond, potion, coin, dragon, potion, coin, potion, dragon. C: coin, potion, dragon, potion, diamond, dragon. D: potion, dragon, potion, dragon.">
+<img src="/assets/rpp/mysteria-choices.png" width="450" alt="Four rows of items, read left to right. A: potion, diamond, potion, dragon, dragon. B: diamond, potion, coin, dragon, potion, coin, potion, dragon. C: coin, potion, dragon, potion, diamond, dragon. D: potion, dragon, potion, dragon.">
 
 *Adapted from "Mysteria," a Bebras Computational Thinking Challenge task.*
 

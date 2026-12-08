@@ -1,6 +1,6 @@
 # Setting Up a Database Lab
 
-<img src="/assets/exploits_of_a_mom.png" alt="xkcd comic: a school calls a mom because her son, named Robert'); DROP TABLE Students;--, deleted the student records. She says she hopes they've learned to sanitize their database inputs.">
+<img src="/assets/swe/exploits-of-a-mom.png" alt="xkcd comic: a school calls a mom because her son, named Robert'); DROP TABLE Students;--, deleted the student records. She says she hopes they've learned to sanitize their database inputs.">
 
 *[Exploits of a Mom](https://xkcd.com/327/) by xkcd*
 

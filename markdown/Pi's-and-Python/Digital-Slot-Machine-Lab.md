@@ -1,7 +1,7 @@
 # Digital Slot Machine Lab
 
 <video controls width="100%">
-  <source src="assets/digital-slot-machine.mp4" type="video/mp4">
+  <source src="assets/rpp/digital-slot-machine.mp4" type="video/mp4">
   Your browser does not support the video tag.
 </video>
 
@@ -20,7 +20,7 @@
 
 Create a digital slot machine with a button and a display. When you click the button, the screen should randomly display 4 numbers. If the 4 numbers are the same, then the LED light will blink for 5 seconds.
 
-<img src="/assets/random_xkcd.png" alt="xkcd comic: a function called getRandomNumber that always returns 4, with the comments chosen by fair dice roll, guaranteed to be random">
+<img src="/assets/rpp/random-xkcd.png" alt="xkcd comic: a function called getRandomNumber that always returns 4, with the comments chosen by fair dice roll, guaranteed to be random">
 
 *[Random Number](https://xkcd.com/221/) by xkcd*
 
@@ -36,13 +36,13 @@ Create a digital slot machine with a button and a display. When you click the bu
 1. Create a small program to light an LED.
 2. Modify your program to light the light when the button is pressed. See [this sample code](https://gpiozero.readthedocs.io/en/stable/recipes.html#button) to program your button. See the diagram below for wiring. Notice that the `Button` you are instantiating is a class!
 
-<img src="/assets/button-wiring.png">
+<img src="/assets/rpp/button-wiring.png">
 
 3. Get a 7-segment display from the class supplies. *The back of these displays can get hot. If it is too hot to handle, then recycle it and get a new display. It may have faulty internal wiring. Be careful when handling.*
 
 4. Install the necessary library with `pip3 install raspberrypi-tm1637`. *Make sure your virtual environment is active!* See [this](https://pypi.org/project/raspberrypi-tm1637/) for library reference.  If pip isn't installed, use `sudo apt install pip`.
 
-<img src="/assets/digital-slot-machine-wiring.png">
+<img src="/assets/rpp/digital-slot-machine-wiring.png">
 
 5. Use [this site](https://thingsdaq.org/2022/10/02/7-segment-led-display-with-raspberry-pi/)  and [this site](https://pypi.org/project/python-tm1637/) as a reference to wire your display and for the code. **WARNING: Please wire your display CAREFULLY. If you switch your voltage and ground pins when setting up your display, it will get extremely hot very quickly and begin to burn.**
 6. Create a program with the following game loop: When the button is pressed, your program will select 4 random numbers and display them on the screen. If all 4 numbers match, the light will flash for 5 seconds.

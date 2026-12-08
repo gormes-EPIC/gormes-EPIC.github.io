@@ -1,6 +1,6 @@
 # Intentions and Goal-setting 
 
-<img src="/assets/goals_and_intentions.png" alt="Illustration of a person running along a winding road with map pins, toward a flag at the finish">
+<img src="/assets/shared/goals-and-intentions.png" alt="Illustration of a person running along a winding road with map pins, toward a flag at the finish">
 
 Instructions: Write at least one complete sentence per question.
 

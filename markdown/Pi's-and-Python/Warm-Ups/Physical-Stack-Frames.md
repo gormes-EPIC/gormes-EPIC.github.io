@@ -15,7 +15,7 @@ print(function(10))
 <details>
 <summary>Click here to view the answer</summary>
 
-<img src="assets/stack-frames-1.gif" alt="Animated trace of function(10). Frames for function(10), function(7), function(4), and function(1) stack up. function(1) returns 1, then function(4) returns 4 - 1 = 3, function(7) returns 7 - 3 = 4, and function(10) returns 10 - 4 = 6.">
+<img src="assets/rpp/stack-frames-1.gif" alt="Animated trace of function(10). Frames for function(10), function(7), function(4), and function(1) stack up. function(1) returns 1, then function(4) returns 4 - 1 = 3, function(7) returns 7 - 3 = 4, and function(10) returns 10 - 4 = 6.">
 
 **The answer is `6`.** Each frame waits for the one above it, then subtracts:
 
@@ -45,7 +45,7 @@ print(function([3, 8, 5, 1]))
 <details>
 <summary>Click here to view the answer</summary>
 
-<img src="assets/stack-frames-2.gif" alt="Animated trace of function([3, 8, 5, 1]). Each call removes the first item until the list is [1], which returns 1. Then function([5, 1]) returns 5, function([8, 5, 1]) returns 8, and function([3, 8, 5, 1]) returns 8 because 3 is not bigger than 8.">
+<img src="assets/rpp/stack-frames-2.gif" alt="Animated trace of function([3, 8, 5, 1]). Each call removes the first item until the list is [1], which returns 1. Then function([5, 1]) returns 5, function([8, 5, 1]) returns 8, and function([3, 8, 5, 1]) returns 8 because 3 is not bigger than 8.">
 
 **The answer is `8`.** The function returns the biggest number in the list. Each frame returns the bigger of `a[0]` and `m`:
 
@@ -71,7 +71,7 @@ print(function(358, 0))
 <details>
 <summary>Click here to view the answer</summary>
 
-<img src="assets/stack-frames-3.gif" alt="Animated trace of function(358, 0). Each call moves the last digit of n onto the end of total: function(35, 8), function(3, 85), then function(0, 853), which returns 853. Every frame passes 853 back down unchanged.">
+<img src="assets/rpp/stack-frames-3.gif" alt="Animated trace of function(358, 0). Each call moves the last digit of n onto the end of total: function(35, 8), function(3, 85), then function(0, 853), which returns 853. Every frame passes 853 back down unchanged.">
 
 **The answer is `853`.** The function reverses the digits. Each call moves the last digit of `n` onto the end of `total`:
 

@@ -2,7 +2,7 @@
 
 ## What is Java?
 
-<img src="/assets/java-notes-figure-1.png">
+<img src="/assets/dsa/java-notes-figure-1.png">
 
 ## Interpreters vs Compiliers
 
@@ -29,17 +29,17 @@ When you run it, you should see `Hello World` appear in the terminal. If you cha
 
 Let's break down the primary line: 
 
-<img src="/assets/java-notes-figure-4.png">
+<img src="/assets/dsa/java-notes-figure-4.png">
 
 Zooming out, every Java program contains a method named `main` with a very specific header: `public static void main(String[] args)`. **Only the code within this method will be run when the program is run.** Now let's break down the `main` method header:
 
-<img src="/assets/java-notes-figure-3.png">
+<img src="/assets/dsa/java-notes-figure-3.png">
 
 This method header will remain the same across every Java program you create. Don't worry too much of all of the components of the header don't make sense yet. 
 
 Now let's zoom out even more and look at the class header. Every line of code you write in Java must be contained by a class. In this example, our class is named `HelloWorld`. 
 
-<img src="/assets/java-notes-figure-2.png">
+<img src="/assets/dsa/java-notes-figure-2.png">
 
 
 

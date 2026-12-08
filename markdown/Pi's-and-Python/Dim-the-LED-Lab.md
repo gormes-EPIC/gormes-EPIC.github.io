@@ -2,7 +2,7 @@
 
 
 <video controls width="100%">
-  <source src="assets/dim-the-led.mp4" type="video/mp4">
+  <source src="assets/rpp/dim-the-led.mp4" type="video/mp4">
   Your browser does not support the video tag.
 </video>
 
@@ -35,7 +35,7 @@ Use the starter code below to dim an LED using a rotary encoder.
 1. Create a new script `dimmable.py` and wire your LED like in the last lab. 
 2. Rather than setting up our LED program like the last time, we are going to use a `PWMLED` or a pulse-width-modulation LED. Use the [code provided here](https://gpiozero.readthedocs.io/en/latest/recipes.html#led-with-variable-brightness) to set up your `PWMLED`. We will take advantage of the `PWMLED`'s variable `value` to achieve different brightness's. Try a few different values of `value` between 0 and 1 to set your LED.
 
-<img src="/assets/dim-the-led-wiring.png">
+<img src="/assets/rpp/dim-the-led-wiring.png">
 
 3. Wire your 5 pin rotary encoder with the diagram above. See [this website](https://thepihut.com/blogs/raspberry-pi-tutorials/how-to-use-a-rotary-encoder-with-the-raspberry-pi) for more information on wiring and how they work.
 4. Next we are going to write the code. The position on the rotary encoder should start at 0 then slowly increase to 180. You need to translate that value into a value between 0-1 to set the led based on the rotary encoder.  See the starter code below. See [this website](https://gpiozero.readthedocs.io/en/latest/recipes.html#rotary-encoder) for more information. *Note: this example is more complex than what I am asking you to do.* 

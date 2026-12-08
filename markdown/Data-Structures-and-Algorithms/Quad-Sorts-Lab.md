@@ -1,6 +1,6 @@
 # Quad Sorts Lab
 
-<img src="/assets/sorting-bubble-sort.gif" alt="Bubble sort animation on the array 6, 3, 8, 2, 7, 1: neighbors are compared and swapped until the array is sorted">
+<img src="/assets/dsa/sorting-bubble-sort.gif" alt="Bubble sort animation on the array 6, 3, 8, 2, 7, 1: neighbors are compared and swapped until the array is sorted">
 
 ## Objective
 

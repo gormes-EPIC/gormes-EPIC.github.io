@@ -1,6 +1,6 @@
 # cron Jobs Lab
 
-<img src="/assets/cron_header.png" alt="Diagram of cron syntax: fields for seconds, minute, hour, day, month, and weekday, and the command to run">
+<img src="/assets/rpp/cron-header.png" alt="Diagram of cron syntax: fields for seconds, minute, hour, day, month, and weekday, and the command to run">
 
 
 ## Objective

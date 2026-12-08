@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
-<link rel="apple-touch-icon" sizes="180x180" href="assets/favicon_io/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon_io/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon_io/favicon-16x16.png">
-<link rel="manifest" href="assets/favicon_io/site.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/favicon-io/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-io/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-io/favicon-16x16.png">
+<link rel="manifest" href="assets/favicon-io/site.webmanifest">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -991,9 +991,9 @@
                 facesRight: true,
             },
             nate: {
-                files: ['assets/sprites/nate/walkingnate_000.png', 'assets/sprites/nate/walkingnate_001.png', 'assets/sprites/nate/walkingnate_002.png', 'assets/sprites/nate/walkingnate_003.png'],
-                heldFiles: ['assets/sprites/nate/pickupnate_000.png', 'assets/sprites/nate/pickupnate_001.png'], // He waves his arms.
-                hopFile: 'assets/sprites/nate/pickupnate_001.png',
+                files: ['assets/sprites/nate/walkingnate-000.png', 'assets/sprites/nate/walkingnate-001.png', 'assets/sprites/nate/walkingnate-002.png', 'assets/sprites/nate/walkingnate-003.png'],
+                heldFiles: ['assets/sprites/nate/pickupnate-000.png', 'assets/sprites/nate/pickupnate-001.png'], // He waves his arms.
+                hopFile: 'assets/sprites/nate/pickupnate-001.png',
                 width: 90, height: 90, // The art is 45 by 45, shown at 2x so the pixels stay sharp.
                 speed: 40,
                 noFlip: true, // He faces the front, so he isn't mirrored when walking right.
@@ -1336,17 +1336,17 @@
         }
 
         // --- Helper Function to get a Friendly Plural Label for a Type Filter Option ---
-        // Icons in the circle beside each file on class pages (assets/icons). A type left out shows its tag instead.
+        // Icons in the circle beside each file on class pages (assets/assignment-icons). A type left out shows its tag instead.
         // Warm-ups use WARMUP_ICON.
         const TYPE_ICONS = {
-            notes: { src: 'assets/icons/notes.png', label: 'Notes' },
-            document: { src: 'assets/icons/document.png', label: 'Document' },
-            assignment: { src: 'assets/icons/assignment.png', label: 'Assignment' },
-            exercise: { src: 'assets/icons/exercises.png', label: 'Exercise' },
-            optional: { src: 'assets/icons/optional.png', label: 'Optional' },
-            wfr: { src: 'assets/icons/wfr.png', label: 'WFR' },
+            notes: { src: 'assets/assignment-icons/notes.png', label: 'Notes' },
+            document: { src: 'assets/assignment-icons/document.png', label: 'Document' },
+            assignment: { src: 'assets/assignment-icons/assignment.png', label: 'Assignment' },
+            exercise: { src: 'assets/assignment-icons/exercises.png', label: 'Exercise' },
+            optional: { src: 'assets/assignment-icons/optional.png', label: 'Optional' },
+            wfr: { src: 'assets/assignment-icons/wfr.png', label: 'WFR' },
         };
-        const WARMUP_ICON = 'assets/icons/warmup.png';
+        const WARMUP_ICON = 'assets/assignment-icons/warmup.png';
         // Type names for the course outline sidebar.
         const TYPE_FILTER_LABELS = {
             notes: 'Notes',
@@ -2183,9 +2183,9 @@
         // class page's banner. Each is markdown/<Class>/<Class>-<suffix>.md (except the Assignment
         // Calendar, which is built from duedates.js) and gets an Export to PDF button.
         const COURSE_DOCS = [
-            { suffix: 'Syllabus', label: 'Syllabus', icon: 'assets/header_icons/syllabus.png' },
-            { suffix: 'Assignment-Calendar', label: 'Assignment Calendar', icon: 'assets/header_icons/assignmentcalendar.png' },
-            { suffix: 'Course-Outline', label: 'Course Outline', icon: 'assets/header_icons/courseoutline.png' },
+            { suffix: 'Syllabus', label: 'Syllabus', icon: 'assets/header-icons/syllabus.png' },
+            { suffix: 'Assignment-Calendar', label: 'Assignment Calendar', icon: 'assets/header-icons/assignmentcalendar.png' },
+            { suffix: 'Course-Outline', label: 'Course Outline', icon: 'assets/header-icons/courseoutline.png' },
         ];
 
         // --- 5. CLASS PAGE WITH SEARCH ---

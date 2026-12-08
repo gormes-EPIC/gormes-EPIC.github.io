@@ -1,7 +1,7 @@
 # Light the LED Lab
 
 <video controls width="100%">
-  <source src="assets/light-the-led.mp4" type="video/mp4">
+  <source src="assets/shared/light-the-led.mp4" type="video/mp4">
   Your browser does not support the video tag.
 </video>
 
@@ -57,7 +57,7 @@ Ohm's law states **V = IR**. **V** represents voltage and is measured in volts(V
 
 ## Materials
 
-<img src="/assets/light-the-led-supplies.jpeg">
+<img src="/assets/rpp/light-the-led-supplies.jpeg">
 
 - Raspberry Pi
 - Breadboard and T-Cobbler
@@ -77,11 +77,11 @@ Ok now that you have all your supplies, we are ready to get started.
 
 1. Use the diagram below to wire your circuit. Remember that each horizontal rail of your breadboard is connected. If you want to connect the long prong of your LED and a jumper wire, they need to be plugged into the same rail.
 
-<img src="/assets/light-the-led-wiring.png">
+<img src="/assets/rpp/light-the-led-wiring.png">
 
 2. When you are all done, your circuit should look like this. 
 
-<img src="/assets/light-the-led-complete.png">
+<img src="/assets/rpp/light-the-led-complete.png">
 
 ## Getting Started - Programming
 

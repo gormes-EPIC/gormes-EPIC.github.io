@@ -17,5 +17,5 @@ Please be prepared to answer the following questions about your project:
 
 
 ## Resources
-1. <a href="assets/relational-database-design.pdf" download>Seven Principles of Good Relation Database Design</a>
+1. <a href="assets/swe/relational-database-design.pdf" download>Seven Principles of Good Relation Database Design</a>
 2. 

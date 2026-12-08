@@ -2,7 +2,7 @@
 
 > **The goal:** beat levels 0 through 5 of the **bandit** wargame by finding the password for each next level, up to the password for level 6, and document how you got through each one.
 
-<img src="assets/bandit-header.png">
+<img src="assets/rpp/bandit-header.png">
 
 ## Step 1: Get Ready
 

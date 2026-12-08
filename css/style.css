@@ -2277,7 +2277,7 @@ body.class-view #app {
 .list-item.type-optional { --type-color: var(--badge-optional-text); }
 .list-item.type-document { --type-color: var(--badge-document-text); }
 .list-item.type-wfr { --type-color: var(--badge-wfr-text); }
-/* The circle on each file row holds an icon for the file's type (assets/icons, light gray),
+/* The circle on each file row holds an icon for the file's type (assets/assignment-icons, light gray),
    so it uses a dark gray that the icon shows up on in every theme */
 .type-dot {
     flex-shrink: 0;

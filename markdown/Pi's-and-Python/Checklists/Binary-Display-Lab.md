@@ -48,7 +48,7 @@ Reading the remainders from the **bottom up** gives **1010**.
 - [ ] Shut down your Pi and unplug its power.
 - [ ] Wire your first LED and resistor to a GPIO pin, the same way you did in the [Light the LED Lab](#Pi's-and-Python/Light-the-LED-Lab).
 
-<img src="assets/light-the-led-wiring.png">
+<img src="assets/rpp/light-the-led-wiring.png">
 
 - [ ] Repeat for the other 7 LEDs, each on a **different** GPIO pin. Line them up in a row so they read like a binary number.
 - [ ] Write down which GPIO pin each LED is connected to, from left to right.

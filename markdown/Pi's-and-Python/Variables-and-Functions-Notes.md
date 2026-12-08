@@ -28,7 +28,7 @@
 
 3. Then flip back to your terminal and run the program with `python3 hello.py`. You should see `hello world` appear in your terminal!
 
-<img src="/assets/var-and-fun-notes-1.gif" alt="Animation: creating hello.py, adding print('hello world'), and running it with python3 hello.py.">
+<img src="/assets/rpp/var-and-fun-notes-1.gif" alt="Animation: creating hello.py, adding print('hello world'), and running it with python3 hello.py.">
 
 Congratulations, you just wrote your first Python program!
 
@@ -39,7 +39,7 @@ When you typed `python3 hello.py` in your terminal, you used the **Python interp
 In your program, you only had one line: `print("hello world")`.
 
 Let's break down what this statement means:
-<img src="/assets/var-and-fun-notes-2.png" alt="Diagram labeling the parts of print('hello world'): the function name print, the parentheses, and the string argument 'hello world'.">
+<img src="/assets/rpp/var-and-fun-notes-2.png" alt="Diagram labeling the parts of print('hello world'): the function name print, the parentheses, and the string argument 'hello world'.">
 
 `print()` is a function that prints out whatever is in the parentheses (the argument) to the console. A **function** is a named block of code that is executed when the function is called. An **argument** is a value passed to a function, inside the parentheses, that the function uses. *Note: when you are Googling you may come across the term parameter, which is extremely similar to argument. Technically there is a difference, but for the purposes of this class we will use the term argument.*
 
@@ -77,7 +77,7 @@ print("Hello name!")
 
 Before you run your program, guess what you think it will output.
 
-<img src="/assets/var-and-fun-notes-3.gif" alt="Animation: running greeting.py prints 'Hello name!' instead of 'Hello Steve!'.">
+<img src="/assets/rpp/var-and-fun-notes-3.gif" alt="Animation: running greeting.py prints 'Hello name!' instead of 'Hello Steve!'.">
 
 Hmm... what happened there? We wanted to print out `Hello Steve!`, but we got `Hello name!` instead. Since `name` is inside the quotes, it is part of the string. Let's try this instead:
 
@@ -86,7 +86,7 @@ name = "Steve"
 print("Hello " + name + "!")
 ```
 
-<img src="/assets/var-and-fun-notes-4.gif" alt="Animation: the fixed greeting.py prints 'Hello Steve!'.">
+<img src="/assets/rpp/var-and-fun-notes-4.gif" alt="Animation: the fixed greeting.py prints 'Hello Steve!'.">
 
 We did it! Instead of putting `name` inside the quotes, we added it to two other strings. Joining strings together with `+` is called **concatenation**.
 
@@ -129,7 +129,7 @@ c = a + b
 print(c)
 ```
 
-<img src="/assets/var-and-fun-notes-5.gif" alt="Animation: sum.py prints 22 instead of 4.">
+<img src="/assets/rpp/var-and-fun-notes-5.gif" alt="Animation: sum.py prints 22 instead of 4.">
 
 Hmmm, something weird happened: it printed `22`. Our interpreter treated the number 2 as a string. This makes sense because 2 is inside quotation marks, so `+` joined the two strings together instead of adding them. Let's try this instead:
 ```python
@@ -139,7 +139,7 @@ c = a + b
 print(c)
 ```
 
-<img src="/assets/var-and-fun-notes-6.gif" alt="Animation: the fixed sum.py prints 4.">
+<img src="/assets/rpp/var-and-fun-notes-6.gif" alt="Animation: the fixed sum.py prints 4.">
 
 Nice! We added the two numbers. Without the quotes, `a` and `b` are examples of **integers**. Integer, or int, is a data type that holds whole numbers, like 2.
 
@@ -263,7 +263,7 @@ print(username + ", you're in!")
 
 As you run the program, notice the prompt in the parentheses is printed to the terminal. Then whatever the user types in is saved to the variable `username`.
 
-<img src="/assets/var-and-fun-notes-7.gif" alt="Animation: running login.py, typing a username, and seeing ', you're in!' printed after it.">
+<img src="/assets/rpp/var-and-fun-notes-7.gif" alt="Animation: running login.py, typing a username, and seeing ', you're in!' printed after it.">
 
 Let's do another example in a new file `years.py`:
 

@@ -6,7 +6,7 @@
 1. Using the description above identify the three nouns that will make up our classes. *Think about which nouns have properties(instance variables) and actions(instance methods)*
 
 2. For each of the classes, list their properties and actions in the chart below:
-<img src="/assets/airline-chart.png">
+<img src="/assets/rpp/airline-chart.png">
 
 3. Label each property with a variable type (string, int, float, list, dictionary, etc.)
 

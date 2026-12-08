@@ -15,7 +15,7 @@ Take a minute to research the company and the position. What are there core valu
 
 Then, use the steps below to develop a response for your strengths:
 
-<img src="/assets/strengths.png">
+<img src="/assets/shared/strengths.png">
 
 1. **Identify genuine strengths:** choose up to three strengths that align with the job description
 2. **Provide evidence:** use specific examples to demonstrate how you've utlized these strengths in the past. This is a great time to use a STAR response!
@@ -23,7 +23,7 @@ Then, use the steps below to develop a response for your strengths:
 
 Then, use the steps below to develop a response for your weaknesses:
 
-<img src="/assets/weaknesses.png">
+<img src="/assets/shared/weaknesses.png">
 
 1. **Choose a genuine weaknesses:** select a real, but manageable weakness
 2. **Show self-awareness:** demonstrate your understanding of how this weakness will affect your work

@@ -1,6 +1,6 @@
 # PyPet Optional Lab
 
-<img src="/assets/tamagotchi.png" alt="A virtual pet on a keychain">
+<img src="/assets/rpp/tamagotchi.png" alt="A virtual pet on a keychain">
 
 ## Objective
 1. Design a class whose attributes and methods model a virtual pet.

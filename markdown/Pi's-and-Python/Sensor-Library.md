@@ -46,7 +46,7 @@ Most of these parts come from the [Keyestudio 37-in-1 Sensor Kit](https://www.ke
 
 **Wiring:** S → any GPIO, V → 5V, G → GND.
 
-<img src="assets/button-wiring.png" alt="Wiring diagram for the Push Button" width="300">
+<img src="assets/rpp/button-wiring.png" alt="Wiring diagram for the Push Button" width="300">
 
 ### Rotary Encoder
 
@@ -58,7 +58,7 @@ Most of these parts come from the [Keyestudio 37-in-1 Sensor Kit](https://www.ke
 
 **Wiring:** CLK → GPIO 20, DT → GPIO 16, VCC → power, GND → GND. SW isn't used.
 
-<img src="assets/dim-the-led-wiring.png" alt="Wiring diagram for the Rotary Encoder" width="300">
+<img src="assets/rpp/dim-the-led-wiring.png" alt="Wiring diagram for the Rotary Encoder" width="300">
 
 ### DHT11 Temperature and Humidity Sensor
 
@@ -70,7 +70,7 @@ Most of these parts come from the [Keyestudio 37-in-1 Sensor Kit](https://www.ke
 
 **Wiring:** S → GPIO 16, VCC → 5V, G → GND. **The two types of DHT11 have their pins in different orders.**
 
-<img src="assets/temperature-in-color-wiring.png" alt="Wiring diagram for the DHT11 Temperature and Humidity Sensor" width="300">
+<img src="assets/rpp/temperature-in-color-wiring.png" alt="Wiring diagram for the DHT11 Temperature and Humidity Sensor" width="300">
 
 ### Capacitive Touch Sensor
 
@@ -390,7 +390,7 @@ Some of these modules also have a **D** (digital) pin that just reads on or off.
 
 **Wiring:** Long leg → GPIO, short leg → resistor → GND. **Always use a resistor.**
 
-<img src="assets/light-the-led-wiring.png" alt="Wiring diagram for the 5mm LED" width="300">
+<img src="assets/rpp/light-the-led-wiring.png" alt="Wiring diagram for the 5mm LED" width="300">
 
 ### RGB LED
 
@@ -414,7 +414,7 @@ Some of these modules also have a **D** (digital) pin that just reads on or off.
 
 **Wiring:** CLK → GPIO, DIO → GPIO, VCC → 3.3V, GND → GND. **Swapping VCC and GND makes it burn.**
 
-<img src="assets/digital-slot-machine-wiring.png" alt="Wiring diagram for the 4-Digit 7-Segment Display (TM1637)" width="300">
+<img src="assets/rpp/digital-slot-machine-wiring.png" alt="Wiring diagram for the 4-Digit 7-Segment Display (TM1637)" width="300">
 
 ### 16x2 I2C LCD Screen
 

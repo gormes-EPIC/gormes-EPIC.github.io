@@ -26,7 +26,7 @@ head = p3;
 <details>
 <summary>Click here to view the answer</summary>
 
-<img src="/assets/list-ex-1.png">
+<img src="/assets/dsa/list-ex-1.png">
 
 </details>
 
@@ -54,7 +54,7 @@ list.set(2, list.get(0) + list.get(4));
 <details>
 <summary>Click here to view the answer</summary>
 
-<img src="/assets/list-ex-2.png">
+<img src="/assets/dsa/list-ex-2.png">
 
 </details>
 

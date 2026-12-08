@@ -52,7 +52,7 @@ There is often more than one reasonable K. Pick one and defend it.
 
 ## Your Task
 
-> **Start here:** Download the <a href="assets/K-Means-Clustering-Activity-Template.ipynb" download>K-Means Clustering notebook template</a>. It walks you through each step below.
+> **Start here:** Download the <a href="assets/fai/K-Means-Clustering-Activity-Template.ipynb" download>K-Means Clustering notebook template</a>. It walks you through each step below.
 
 You'll group California neighborhoods by location, then see if the groups have different house prices.
 

@@ -23,7 +23,7 @@
 
 ## Your Task
 
-> **Start here:** Download the <a href="assets/Images-Are-Just-Arrays-Lab-Template.ipynb" download>Images Are Just Arrays Lab notebook template</a>. It walks you through each step below.
+> **Start here:** Download the <a href="assets/fai/Images-Are-Just-Arrays-Lab-Template.ipynb" download>Images Are Just Arrays Lab notebook template</a>. It walks you through each step below.
 
 ### Research Question
 

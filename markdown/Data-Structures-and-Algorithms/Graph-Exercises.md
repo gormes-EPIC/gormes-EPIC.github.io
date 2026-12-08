@@ -4,13 +4,13 @@
 
 Draw three graphs associated with this adjacency matrix.
 
-<img src="/assets/graph-ex-1.png">
+<img src="/assets/dsa/graph-ex-1.png">
 
 
 <details>
 <summary>Click here to view the answer</summary>
 
-<img src="/assets/graph-ex-2.png">
+<img src="/assets/dsa/graph-ex-2.png">
 
 </details>
 
@@ -18,7 +18,7 @@ Draw three graphs associated with this adjacency matrix.
 
 Use this undirected graph for Exercises 2 through 8.
 
-<img src="/assets/graph-ex-3.png" alt="An undirected graph with vertices A to F. Edges: A–B, A–C, B–D, C–D, C–E, E–F.">
+<img src="/assets/dsa/graph-ex-3.png" alt="An undirected graph with vertices A to F. Edges: A–B, A–C, B–D, C–D, C–E, E–F.">
 
 Find the **degree** of each vertex. Which vertex is a **pendant**? Then add up all the degrees. How does the total compare to the number of edges, and why?
 
@@ -134,7 +134,7 @@ Removing any one edge of the cycle makes a tree: **A–B, A–C, B–D, or C–D
 
 Use this **directed** graph.
 
-<img src="/assets/graph-ex-4.png" alt="A directed graph. Edges: A to B, B to C, C to A, C to D, D to E.">
+<img src="/assets/dsa/graph-ex-4.png" alt="A directed graph. Edges: A to B, B to C, C to A, C to D, D to E.">
 
 1. Find the **in-degree** and **out-degree** of each vertex.
 2. Can you get from A to E? From E to A?
@@ -218,7 +218,7 @@ With n vertices: $\frac{n(n - 1)}{2}$. That's $O(n^2)$, which is why a graph wit
 
 This graph is **weighted**: each number is the cost of using that edge.
 
-<img src="/assets/graph-ex-5.png" alt="A weighted graph. Edges: A–B costs 4, A–C costs 1, C–B costs 2, B–D costs 1, C–D costs 5.">
+<img src="/assets/dsa/graph-ex-5.png" alt="A weighted graph. Edges: A–B costs 4, A–C costs 1, C–B costs 2, B–D costs 1, C–D costs 5.">
 
 1. What is the path from A to D with the **fewest edges**? What does it cost?
 2. What is the **cheapest** path from A to D?

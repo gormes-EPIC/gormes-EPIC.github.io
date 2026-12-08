@@ -23,11 +23,11 @@ A 3 MB photo might split into ~2,000 packets of ~1,500 bytes each, numbered so t
 
 **`ping`** says hi: sends a small ICMP packet and waits for a reply, confirming the machine is reachable and how long the round trip took.
 
-<img src="/assets/sockets-notes-1.gif">
+<img src="/assets/swe/sockets-notes-1.gif">
 
 **`nmap`** shows which ports are open on a machine.
 
-<img src="/assets/sockets-notes-2.gif">
+<img src="/assets/swe/sockets-notes-2.gif">
 
 <details>
 <summary>If you have a partner, try this exercise with Wireshark</summary>
@@ -36,11 +36,11 @@ A 3 MB photo might split into ~2,000 packets of ~1,500 bytes each, numbered so t
 1. Find your private IP with `hostname -I`. It should be in the form `192.168.100.*`. Make sure you are on the CS wifi!
 2. Open Wireshark and click on the fin the top left corner to start a packet capture.
 
-<img src="/assets/sockets-notes-3.png">
+<img src="/assets/swe/sockets-notes-3.png">
 
 3. Type `icmp` into the filter bar and wait for the pings to start coming through.
 
-<img src="/assets/sockets-notes-4.png">
+<img src="/assets/swe/sockets-notes-4.png">
 
 **Partner B**
 1. Open the terminal and use `ping` on Partner A's IP address.

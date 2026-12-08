@@ -10,7 +10,7 @@ The beginning of the sequence is: 0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144..
 <details>
 <summary>If you need an extra hint, click here to see the stack trace of `fibonacci(4)`</summary>
 
-<img src="/assets/fib4_call_stack.gif">
+<img src="/assets/rpp/fib4-call-stack.gif">
 
 </details>
 
@@ -20,6 +20,6 @@ The beginning of the sequence is: 0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144..
 <details>
 <summary>If you need an extra hint, click here to see the stack trace of `tribonacci(4)`</summary>
 
-<img src="/assets/trib4_call_stack.gif">
+<img src="/assets/rpp/trib4-call-stack.gif">
 
 </details>

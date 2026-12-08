@@ -4,7 +4,7 @@
 
 ## Step 1: Get Set Up
 
-- [ ] Create a new shared document for your API contract, and share it with your team. *Optional:* start from the <a href="assets/API-Contract-Template.md" download>fillable API contract template</a>.
+- [ ] Create a new shared document for your API contract, and share it with your team. *Optional:* start from the <a href="assets/swe/API-Contract-Template.md" download>fillable API contract template</a>.
 - [ ] Have your [Team Charter](#Software-Engineering/Team-Charter) open. You'll need your project goal and team roles.
 - [ ] Look at the optional endpoint template below, and decide as a team whether you'll use it.
 

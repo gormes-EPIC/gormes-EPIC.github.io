@@ -1,5 +1,5 @@
 # Over the Wire Lab
-<img src="/assets/bandit-header.png">
+<img src="/assets/rpp/bandit-header.png">
 
 ## Objective
 

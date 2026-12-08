@@ -7,7 +7,7 @@
 
 Create a new document for your API contract. Use the following questions to guide you. There is a template at the end for each endpoint if you choose to use it.
 
-You are welcome to use the <a href="assets/API-Contract-Template.md" download>fillable API contract template</a> in Markdown and upload it to your groups GitHub repo as well. 
+You are welcome to use the <a href="assets/swe/API-Contract-Template.md" download>fillable API contract template</a> in Markdown and upload it to your groups GitHub repo as well. 
 
 1. Start by listing the **use cases** of the program. 
 2. Create a list of **business rules** to define the interactions of our program.

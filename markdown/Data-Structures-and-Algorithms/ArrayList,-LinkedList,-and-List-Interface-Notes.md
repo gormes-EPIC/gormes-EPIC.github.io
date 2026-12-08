@@ -33,7 +33,7 @@ cars.add("Ferrari");
 
 After adding a new thing to our `ArrayList`, the memory of our program looks something like: 
 
-<img src="/assets/list-notes-figure-1.png">
+<img src="/assets/dsa/list-notes-figure-1.png">
 
 Let's add three more cars.
 
@@ -45,7 +45,7 @@ cars.add("Ford");
 cars.add("Mazda");
 ```
 
-<img src="/assets/list-notes-figure-2.png">
+<img src="/assets/dsa/list-notes-figure-2.png">
 
 Alternatively, we could add numbers with `add(int index, E element)`. With this add method, you can add elements at any index. 
 
@@ -59,7 +59,7 @@ cars.remove(0);
 ```
 
 Our memory diagram from above would now look like:
-<img src="/assets/list-notes-figure-3.png">
+<img src="/assets/dsa/list-notes-figure-3.png">
 
 
 ### Accessing an Element of an ArrayList
@@ -80,7 +80,7 @@ System.out.print(cars.set(0, "Toyota"));
 
 Our list now looks like:
 
-<img src="/assets/list-notes-figure-4.png">
+<img src="/assets/dsa/list-notes-figure-4.png">
 
 ### How ArrayList Works
 
@@ -88,7 +88,7 @@ Our list now looks like:
 
 A new `ArrayList` initializes an array with 10 slots.
 
-<img src="/assets/list-notes-figure-5.png">
+<img src="/assets/dsa/list-notes-figure-5.png">
 
 When you add the 11th item, the size of the array grows by 50%, so there will be 15 slots. As more items are added, the array will continue to grow by 50% as the capacity is exceeded. 
 
@@ -96,7 +96,7 @@ When you add the 11th item, the size of the array grows by 50%, so there will be
 
 An `LinkedList` is a collection of linked nodes. Each node contains a value and a link to the next node in the list. It is a type of `List` and part of the package `java.util`.
 
-<img src="/assets/list-notes-figure-6.png">
+<img src="/assets/dsa/list-notes-figure-6.png">
 
 ### Creating an LinkedList
 
@@ -117,7 +117,7 @@ numbers.add(10);
 
 After adding a new thing to our `LinkedList`, the memory of our program looks something like: 
 
-<img src="/assets/list-notes-figure-7.png">
+<img src="/assets/dsa/list-notes-figure-7.png">
 
 Let's add three more numbers.
 
@@ -129,7 +129,7 @@ numbers.add(40);
 numbers.add(50);
 ```
 
-<img src="/assets/list-notes-figure-8.png">
+<img src="/assets/dsa/list-notes-figure-8.png">
 
 Alternatively, we could add numbers with `add(int index, E element)`. With this add method, you can add elements at any index. 
 
@@ -144,7 +144,7 @@ numbers.remove(0);
 
 Our memory diagram from above would now look like:
 
-<img src="/assets/list-notes-figure-9.png">
+<img src="/assets/dsa/list-notes-figure-9.png">
 
 
 ### Accessing an Element of an LinkedList
@@ -166,7 +166,7 @@ System.out.print(cars.set(0, "15"));
 
 Our list now looks like:
 
-<img src="/assets/list-notes-figure-10.png"> 
+<img src="/assets/dsa/list-notes-figure-10.png"> 
 
 ## <a id="list-interface"></a>The List Interface
 

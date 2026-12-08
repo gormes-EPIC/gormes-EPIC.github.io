@@ -301,7 +301,7 @@ def view2():
 
 Use the previous examples to create a skeleton of your site. It doesn't have to look good; it just has to handle your use cases. 
 
-Use the <a href="assets/Flask_Quick_Reference.pdf" download>Quick Reference</a> to help you as you work.
+Use the <a href="assets/swe/Flask-Quick-Reference.pdf" download>Quick Reference</a> to help you as you work.
 
 ### Looking Ahead
 
@@ -327,7 +327,7 @@ Use the <a href="assets/Flask_Quick_Reference.pdf" download>Quick Reference</a> 
 
 1. Incorporate popup boxes with `dialog` elements embedded in your HTML
 2. Add an icon to your tab by adding `<link rel="icon" type="image/png" href="/static/favicon.png">` to each HTML view in the header and adding your image to the `static` folder with the name `favicon.png`. 
-3. Use CSS to make your site look nicer. Start by adding `<link rel="stylesheet" href="/static/samplestyle.css">` to each HTML view header then adding <a href="assets/samplestyle.css" download>this samplestyle.css</a> to your `static` folder. Edit your stylesheet as needed to fit your vision for your site.
+3. Use CSS to make your site look nicer. Start by adding `<link rel="stylesheet" href="/static/samplestyle.css">` to each HTML view header then adding <a href="assets/swe/samplestyle.css" download>this samplestyle.css</a> to your `static` folder. Edit your stylesheet as needed to fit your vision for your site.
 
 ## Reflection Questions
 

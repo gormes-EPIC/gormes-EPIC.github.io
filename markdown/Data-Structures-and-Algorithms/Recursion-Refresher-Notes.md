@@ -27,7 +27,7 @@ Every recursive method needs two things:
 
 For example, here's how `power(2, 3)` finds $2^3$. Each call waits for the call below it, then multiplies its answer by 2:
 
-<img src="/assets/recursion-refresher-power.png" alt="power(2, 3) calls power(2, 2), which calls power(2, 1), which calls power(2, 0) = 1, the base case. The answers come back up: 2, then 4, then 8.">
+<img src="/assets/dsa/recursion-refresher-power.png" alt="power(2, 3) calls power(2, 2), which calls power(2, 1), which calls power(2, 0) = 1, the base case. The answers come back up: 2, then 4, then 8.">
 
 ## Iteration vs. Recursion
 
@@ -146,7 +146,7 @@ What does that remind you of? Recursion! Merge sort and quick sort both work thi
 2. **Conquer:** recursively merge sort both halves.
 3. **Combine:** merge the two sorted halves into one sorted array.
 
-<img src="/assets/recursion-merge-sort-tree.png" alt="Merge sort splitting [38, 27, 43, 3, 9, 82, 10] down to single items, then merging them back into [3, 9, 10, 27, 38, 43, 82]">
+<img src="/assets/dsa/recursion-merge-sort-tree.png" alt="Merge sort splitting [38, 27, 43, 3, 9, 82, 10] down to single items, then merging them back into [3, 9, 10, 27, 38, 43, 82]">
 
 ### Quick Sort
 
@@ -154,7 +154,7 @@ What does that remind you of? Recursion! Merge sort and quick sort both work thi
 2. **Conquer:** recursively quick sort the left side and the right side.
 3. **Combine:** nothing to do! The pivot is already in its final spot, so once both sides are sorted, the whole array is sorted.
 
-<img src="/assets/recursion-quick-sort-tree.png" alt="Quick sort on [9, -3, 5, 2, 6, 8, -6, 1, 3], using the last item as the pivot each time">
+<img src="/assets/dsa/recursion-quick-sort-tree.png" alt="Quick sort on [9, -3, 5, 2, 6, 8, -6, 1, 3], using the last item as the pivot each time">
 
 ## Key Ideas
 

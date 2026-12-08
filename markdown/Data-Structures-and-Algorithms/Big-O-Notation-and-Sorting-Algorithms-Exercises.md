@@ -158,7 +158,7 @@ $O(n)$
 
 ## Exercise 6
 Consider the following partition algorithm:
-<img src="/assets/big-O-ex-1.png">
+<img src="/assets/dsa/big-O-ex-1.png">
 
 Suppose the array passed as `A` is `{2, 8, 7, 1, 3, 5, 6, 4}`. Show the final order of the array after completing `partition(A, 0, 7)`.
 

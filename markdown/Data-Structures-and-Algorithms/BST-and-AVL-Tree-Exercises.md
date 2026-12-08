@@ -7,7 +7,7 @@ Create a binary search tree with the letters: ALANTURING
 <details>
 <summary>Click here to view the answer</summary>
 
-<img src="/assets/bst-and-avl-ex-1.png">
+<img src="/assets/dsa/bst-and-avl-ex-1.png">
 
 </details>
 
@@ -20,7 +20,7 @@ Create a binary search tree with the numbers: 18, 23, 10, 5, 6, 10, 23, 45, 60
 <details>
 <summary>Click here to view the answer</summary>
 
-<img src="/assets/bst-and-avl-ex-2.png">
+<img src="/assets/dsa/bst-and-avl-ex-2.png">
 
 </details>
 
@@ -32,7 +32,7 @@ Create an AVL tree with the numbers: 50, 45, 20, 35, 38, 76, 65
 <details>
 <summary>Click here to view the answer</summary>
 
-<img src="/assets/bst-and-avl-ex-3.png">
+<img src="/assets/dsa/bst-and-avl-ex-3.png">
 
 </details>
 
@@ -43,7 +43,7 @@ Create an AVL tree with the numbers: COMPUTER
 <details>
 <summary>Click here to view the answer</summary>
 
-<img src="/assets/bst-and-avl-ex-4.png">
+<img src="/assets/dsa/bst-and-avl-ex-4.png">
 
 </details>
 
@@ -51,12 +51,12 @@ Create an AVL tree with the numbers: COMPUTER
 
 Delete the root node from this binary search tree and redraw the tree.
 
-<img src="/assets/bst-and-avl-ex-5.png">
+<img src="/assets/dsa/bst-and-avl-ex-5.png">
 
 <details>
 <summary>Click here to view the answer</summary>
 
-<img src="/assets/bst-and-avl-ex-5-answer.png">
+<img src="/assets/dsa/bst-and-avl-ex-5-answer.png">
 
 </details>
 
@@ -68,7 +68,7 @@ In Big O notation, what is the worst-case runtime to search each tree.
 <details>
 <summary>Click here to view the answer</summary>
 
-<img src="/assets/bst-and-avl-ex-6.png">
+<img src="/assets/dsa/bst-and-avl-ex-6.png">
 
 The one on the left is $O(log(n))$ in the worst-case. The one on the right is $O(n)$ in the worst case. 
 
@@ -78,7 +78,7 @@ The one on the left is $O(log(n))$ in the worst-case. The one on the right is $O
 
 Give the pre-order, in-order, and post-order traversals of the following tree.
 
-<img src="/assets/bst-and-avl-ex-7.png">
+<img src="/assets/dsa/bst-and-avl-ex-7.png">
 
 <details>
 <summary>Click here to view the answer</summary>
@@ -93,12 +93,12 @@ Give the pre-order, in-order, and post-order traversals of the following tree.
 
 Calculate the balance factor of each node in this AVL tree.
 
-<img src="/assets/bst-and-avl-ex-8.png">
+<img src="/assets/dsa/bst-and-avl-ex-8.png">
 
 <details>
 <summary>Click here to view the answer</summary>
 
-<img src="/assets/bst-and-avl-ex-8-answer.png">
+<img src="/assets/dsa/bst-and-avl-ex-8-answer.png">
 
 </details>
 
@@ -463,7 +463,7 @@ System.out.println(nums.size());
 <details>
 <summary>Click here to view the answer</summary>
 
-<img src="/assets/bst-and-avl-ex-9.png">
+<img src="/assets/dsa/bst-and-avl-ex-9.png">
 
 </details>
 
@@ -486,7 +486,7 @@ System.out.println(nums.size());
 <details>
 <summary>Click here to view the answer</summary>
 
-<img src="/assets/bst-and-avl-ex-10.png">
+<img src="/assets/dsa/bst-and-avl-ex-10.png">
 
 </details>
 
@@ -586,7 +586,7 @@ public E removeTail() {
 
 For the following tree, trace a breadth-first traversal and a depth-first traversal starting at the root node.
 
-<img src="/assets/tree-ex-figure-1.png">
+<img src="/assets/dsa/tree-ex-figure-1.png">
 
 <details>
 <summary>Click here to view the answer</summary>

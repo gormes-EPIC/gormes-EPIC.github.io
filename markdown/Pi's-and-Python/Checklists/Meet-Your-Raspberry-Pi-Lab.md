@@ -42,7 +42,7 @@
 - [ ] Take a clear photo of your Raspberry Pi from the top down.
 - [ ] In Google Drawings, Google Slides, or a similar program, label every component of your Pi. Make sure you include every part labeled in the image below.
 
-<img src="assets/meet-your-raspberry-pi-demo.png">
+<img src="assets/rpp/meet-your-raspberry-pi-demo.png">
 
 - [ ] For each component, write a short explanation of what it is and what it does. The [official Raspberry Pi documentation](https://www.raspberrypi.com/documentation/) can help.
 - [ ] Export your labeled diagram and explanations as a **PDF**.

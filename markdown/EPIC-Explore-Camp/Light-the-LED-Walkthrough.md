@@ -1,7 +1,7 @@
 # Light the LED Walkthrough
 
 <video controls width="100%">
-  <source src="assets/light-the-led.mp4" type="video/mp4">
+  <source src="assets/shared/light-the-led.mp4" type="video/mp4">
   Your browser does not support the video tag.
 </video>
 
@@ -13,8 +13,7 @@
 
 ## Materials 
 
-<img src="/assets/
-light-the-led-walkthrough-figure-1.png">
+<img src="/assets/camp/light-the-led-walkthrough-figure-1.png">
 
 - Raspberry Pi with T-cobbler and breadboard
 - 2 M-M jumper wires
@@ -23,22 +22,19 @@ light-the-led-walkthrough-figure-1.png">
 
 ## Overview and Vocabulary
 
-<img src="/assets/
-light-the-led-walkthrough-figure-2.png">
+<img src="/assets/camp/light-the-led-walkthrough-figure-2.png">
 
 In order to turn on our light using Python, we will need to take advantage of our Raspberry Pi's **GPIO pins** or general purpose input-output pins. Some of the pins can be turned on and off using Python, which is how we will power our light.
 
 Right now, your Pi already is connected to a **breadboard** using a **T-cobbler**. A breadboard allows us to quickly create circuits with M-M wires instead of soldering. The T-cobbler connects each of the Pi's pins to your breadboard . You can tell which pin you are using by reading the white text on the blue T-cobbler. 
 
-<img src="/assets/
-light-the-led-walkthrough-figure-3.png">
+<img src="/assets/camp/light-the-led-walkthrough-figure-3.png">
 
 To connect a wire to another wire using a breadboard, plug the two wires into the same **rail** or horizontal row on the board. _Note: the horizontal rails of the breadboard are not connected across the gap in the middle or to either of the colored vertical rails on each side._
 
 When our circuit is complete, we want it to look something like this: 
 
-<img src="/assets/
-light-the-led-walkthrough-figure-4.png">
+<img src="/assets/camp/light-the-led-walkthrough-figure-4.png">
 
 
 # Part 1: Wiring Your Pi
@@ -49,28 +45,24 @@ light-the-led-walkthrough-figure-4.png">
 
 1. Get one jumper wire and plug one end into the same row on your breadboard as pin 18 on your T-cobbler. _Use the numbering on the blue T-cobbler, not the breadboard._
 
-<img src="/assets/
-light-the-led-walkthrough-figure-5.png">
+<img src="/assets/camp/light-the-led-walkthrough-figure-5.png">
 
 ## Step 2: Plug the Other End into an Empty Rail 
 
 1. Connect the other end of the wire you just connected into an empty rail of the breadboard. **DO NOT** put it in the same row as any other piece of your T-cobbler.
 
-<img src="/assets/
-light-the-led-walkthrough-figure-6.png">
+<img src="/assets/camp/light-the-led-walkthrough-figure-6.png">
 
 ## Step 3: Connect Your Light
 
 1. Put the **long end of your light bulb** into the same row as the wire in step 2. If you connect the short end instead, your light will not turn on. 
 
 
-<img src="/assets/
-light-the-led-walkthrough-figure-7.png">
+<img src="/assets/camp/light-the-led-walkthrough-figure-7.png">
 
 2. **DO NOT** put the short end of the light bulb in the same row, **instead** put it in an adjacent row like the picture below. 
 
-<img src="/assets/
-light-the-led-walkthrough-figure-8.png">
+<img src="/assets/camp/light-the-led-walkthrough-figure-8.png">
 
 
 3. Push down on the light to make sure it is actually in the breadboard. You may need to apply a little bit of force. 
@@ -79,8 +71,7 @@ light-the-led-walkthrough-figure-8.png">
 
 1. Connect one end of the resistor to the same row as the short end of your light, as shown in green below.
 
-<img src="/assets/
-light-the-led-walkthrough-figure-9.png">
+<img src="/assets/camp/light-the-led-walkthrough-figure-9.png">
 
 2. Connect the other end to an empty rail. This can be any empty rail; it does not have to be on the other side of the breadboard.
 
@@ -90,13 +81,11 @@ light-the-led-walkthrough-figure-9.png">
 
 1. Put one end of your last jumper wire into the same rail as the end of the resistor that is in an empty row.
 
-<img src="/assets/
-light-the-led-walkthrough-figure-10.png">
+<img src="/assets/camp/light-the-led-walkthrough-figure-10.png">
 
 2. Then put the other end next to any pin in your T-cobbler labeled **GND** for Ground.
 
-<img src="/assets/
-light-the-led-walkthrough-figure-11.png">
+<img src="/assets/camp/light-the-led-walkthrough-figure-11.png">
 
 ## *Get your circuit checked before continuing!*
 
@@ -112,8 +101,7 @@ Now that your circuit is built, it is time to turn your Pi back on and get progr
 
 ## Step 1: Create a new file called `light.py`
 
-<img src="/assets/
-light-the-led-walkthrough-figure-12.png">
+<img src="/assets/camp/light-the-led-walkthrough-figure-12.png">
 
 1. Right click on the Desktop and select `New File`. 
 2. Create a new file called `light.py`. 

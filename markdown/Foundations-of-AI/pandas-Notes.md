@@ -13,7 +13,7 @@ A **Jupyter Notebook** (`.ipynb` file) lets you write Python in small chunks cal
 
 Press **Shift + Enter** to run a cell. Its output shows up right below it, so you can test one step, check the result, and keep going. Variables stay in memory between cells, so you only have to load your data once. Cells can also be **Markdown** instead of code, which is where you write notes and explanations. If things get confusing, use **Restart and Run All** to run every cell again from the top.
 
-![A Jupyter Notebook in VS Code with a Markdown cell that says "Welcome to Jupyter Notebooks!" and a Python cell that prints "hello world"](assets/jupyter-notebook-example.png)
+![A Jupyter Notebook in VS Code with a Markdown cell that says "Welcome to Jupyter Notebooks!" and a Python cell that prints "hello world"](assets/fai/jupyter-notebook-example.png)
 
 ## What is pandas?
 

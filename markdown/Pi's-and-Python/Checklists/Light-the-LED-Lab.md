@@ -17,7 +17,7 @@
 
 ## Step 2: Gather Your Materials
 
-<img src="assets/light-the-led-supplies.jpeg">
+<img src="assets/rpp/light-the-led-supplies.jpeg">
 
 - [ ] Raspberry Pi
 - [ ] Breadboard and T-Cobbler
@@ -37,12 +37,12 @@
 - [ ] Find the LED's **long prong** (positive) and **short prong** (negative).
 - [ ] Wire your circuit to match the diagram below. Each horizontal rail on the breadboard is connected, so anything that needs to connect has to be plugged into the same rail.
 
-<img src="assets/light-the-led-wiring.png">
+<img src="assets/rpp/light-the-led-wiring.png">
 
 - [ ] Double-check that the resistor is part of the circuit and that each wire and LED prong is in the right rail.
 - [ ] Compare your circuit to the finished circuit below.
 
-<img src="assets/light-the-led-complete.png">
+<img src="assets/rpp/light-the-led-complete.png">
 
 - [ ] Plug your Pi back in and turn it on.
 

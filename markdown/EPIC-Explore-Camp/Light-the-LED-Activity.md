@@ -1,7 +1,7 @@
 # Light the LED Activity
 
 <video controls width="100%">
-  <source src="assets/light-the-led.mp4" type="video/mp4">
+  <source src="assets/shared/light-the-led.mp4" type="video/mp4">
   Your browser does not support the video tag.
 </video>
 
@@ -13,7 +13,7 @@
 
 ## Materials 
 
-<img src="/assets/light-the-led-activity-figure-1.png">
+<img src="/assets/camp/light-the-led-activity-figure-1.png">
 
 Your box will contain:
 
@@ -29,12 +29,12 @@ Your box will contain:
 
 Remember 
 
-<img src="/assets/light-the-led-activity-figure-3.png">
+<img src="/assets/camp/light-the-led-activity-figure-3.png">
 
 
-<img src="/assets/light-the-led-walkthrough-figure-3.png">
+<img src="/assets/camp/light-the-led-walkthrough-figure-3.png">
 
-<img src="/assets/light-the-led-walkthrough-figure-4.png">
+<img src="/assets/camp/light-the-led-walkthrough-figure-4.png">
 ## Setting Up Your Pi
 
 1. Plug the power cord into an outlet and the other end into your Pi's USB-C port
@@ -43,6 +43,6 @@ Remember
 
 Your setup should look like this: 
 
-<img src="/assets/light-the-led-activity-figure-2.JPG">
+<img src="/assets/camp/light-the-led-activity-figure-2.JPG">
 
 

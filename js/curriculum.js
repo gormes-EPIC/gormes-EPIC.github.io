@@ -4,10 +4,10 @@
 // class name and the image's path. A class left out of this list just
 // shows its name, like before. Wide photos look best (they're cropped to 16:9).
 const classImages = {
-    "Pi's-and-Python": "assets/pisheader.jpg",
-    "Data-Structures-and-Algorithms": "assets/dataheader.jpg",
-    "Software-Engineering": "assets/sweheader.png",
-    "Foundations-of-AI": "assets/faiheader.jpg",
+    "Pi's-and-Python": "assets/rpp/rppheader.jpg",
+    "Data-Structures-and-Algorithms": "assets/dsa/dsaheader.jpg",
+    "Software-Engineering": "assets/swe/sweheader.png",
+    "Foundations-of-AI": "assets/fai/faiheader.jpg",
 };
 
 // --- Class Colors ---
@@ -28,28 +28,30 @@ const classColors = {
 //
 // Add `icon: "assets/unit-icons/<class>/unitN.png"` to show a picture above the
 // unit's name on the class page (white icons look best). Each class has its own
-// folder: pis, data, swe, fai. A unit without one shows a computer screen.
+// folder: rpp (Pi's and Python), dsa (Data Structures and Algorithms),
+// swe (Software Engineering), fai (Foundations of AI). A unit without one
+// shows a computer screen.
 //
 // Set `visible: false` on a unit to hide it (and every file in it) from
 // the whole site until it's ready. This is separate from the show/hide
 // checkboxes visitors see on the site, which only affect their own browser.
 const unitInfo = {
     "Pi's-and-Python": {
-        0: { name: "Linux and Operating Systems", icon: "assets/unit-icons/pis/unit0.png" },
-        1: { name: "Variables and Functions", icon: "assets/unit-icons/pis/unit1.png" },
-        2: { name: "If Statements", icon: "assets/unit-icons/pis/unit2.png" },
-        3: { name: "Loops and Data Collections", icon: "assets/unit-icons/pis/unit3.png" },
-        4: { name: "Objects", icon: "assets/unit-icons/pis/unit4.png" },
-        5: { name: "Recursion", icon: "assets/unit-icons/pis/unit5.png" },
-        6: { name: "Final Project", icon: "assets/unit-icons/pis/unit6.png" }
+        0: { name: "Linux and Operating Systems", icon: "assets/unit-icons/rpp/unit0.png" },
+        1: { name: "Variables and Functions", icon: "assets/unit-icons/rpp/unit1.png" },
+        2: { name: "If Statements", icon: "assets/unit-icons/rpp/unit2.png" },
+        3: { name: "Loops and Data Collections", icon: "assets/unit-icons/rpp/unit3.png" },
+        4: { name: "Objects", icon: "assets/unit-icons/rpp/unit4.png" },
+        5: { name: "Recursion", icon: "assets/unit-icons/rpp/unit5.png" },
+        6: { name: "Final Project", icon: "assets/unit-icons/rpp/unit6.png" }
     },
     "Data-Structures-and-Algorithms": {
-        0: { name: "Programming in Java", icon: "assets/unit-icons/data/unit0.png" },
-        1: { name: "Searching and Sorting", icon: "assets/unit-icons/data/unit1.png" },
-        2: { name: "Stacks and Queues", icon: "assets/unit-icons/data/unit2.png" },
-        3: { name: "Lists", icon: "assets/unit-icons/data/unit3.png" },
-        4: { name: "Trees and Heaps", icon: "assets/unit-icons/data/unit4.png" },
-        5: { name: "Graphs", icon: "assets/unit-icons/data/unit5.png" },
+        0: { name: "Programming in Java", icon: "assets/unit-icons/dsa/unit0.png" },
+        1: { name: "Searching and Sorting", icon: "assets/unit-icons/dsa/unit1.png" },
+        2: { name: "Stacks and Queues", icon: "assets/unit-icons/dsa/unit2.png" },
+        3: { name: "Lists", icon: "assets/unit-icons/dsa/unit3.png" },
+        4: { name: "Trees and Heaps", icon: "assets/unit-icons/dsa/unit4.png" },
+        5: { name: "Graphs", icon: "assets/unit-icons/dsa/unit5.png" },
         6: { name: "Final Project", visible: false},
         7: { name: "Optional"}
     },

@@ -8,13 +8,13 @@ A **heap** is a **complete binary tree** data structure that satisfies **the hea
 
 We have previously defined a **binary tree** as a **tree** where each node has 0, 1, or 2 children. A **complete binary tree** is a binary tree data structure where every level, except possibly the last, is completely filled with nodes, and all nodes in the last level are positioned as far left as possible.
 
-<img src="/assets/heap-notes-figure-2.png">
+<img src="/assets/dsa/heap-notes-figure-2.png">
 
 In addition to being complete binary trees, heaps also fulfill the **heap property**.
 - In a **max heap** the **heap property** states that every child must be smaller than its parent. 
 - In a **min heap** the **heap property** states that every child must be larger than its parent.
 
-<img src="/assets/heap-notes-figure-3.png">
+<img src="/assets/dsa/heap-notes-figure-3.png">
 
 Notice that heaps do not fulfill properties of **binary search trees**, just **binary trees**.
 
@@ -27,11 +27,11 @@ Let's see an example.
 
 If we want to add 1 to the heap on the left, we start by adding the new element at the next available spot to keep the tree complete. 
 
-<img src="/assets/heap-notes-figure-4.png">
+<img src="/assets/dsa/heap-notes-figure-4.png">
 
 Then, we notice that the heap property has been violated. To fix this, we will swap elements upward until it is a valid heap.
 
-<img src="/assets/heap-notes-figure-5.png">
+<img src="/assets/dsa/heap-notes-figure-5.png">
 
 ### Runtime
 
@@ -44,7 +44,7 @@ Typically when we are talking about removing from a heap, we are interested in r
 
 If we wanted to remove the head of this min heap, we would first replace it with the right-most node. Then we would compare the new head with its children. If either child is smaller than the head, then we replace the head with the smallest child. This continues down the tree until the heap property is fulfilled.
 
-<img src="/assets/heap-notes-figure-6.png">
+<img src="/assets/dsa/heap-notes-figure-6.png">
 
 ### Runtime
 
@@ -56,16 +56,16 @@ We can take advantage of quickly adding and removing the largest/smallest elemen
 
 Let's see an example. First, add 4, 6, 7, 8, 2, 3, 1 to a min heap.
 
-<img src="/assets/heap-notes-figure-8.png">
+<img src="/assets/dsa/heap-notes-figure-8.png">
 
 
 Then, we can remove the smallest element and record it in the output.
 
-<img src="/assets/heap-notes-figure-9.png">
+<img src="/assets/dsa/heap-notes-figure-9.png">
 
 Now, we can remove the smallest element again and record it in the output.
 
-<img src="/assets/heap-notes-figure-10.png">
+<img src="/assets/dsa/heap-notes-figure-10.png">
 
 This process will continue until there are no elements left.
 
@@ -77,7 +77,7 @@ The runtime of HeapSort is the sum of the runtime of adding all the elements int
 
 Since heaps are **complete trees**, they are able to be stored in an array. Look at the heap below and the array that holds it. Notice that you can redraw the original heap using just the array if you go layer by layer from left to right.
 
-<img src="/assets/heap-notes-figure-11.png">
+<img src="/assets/dsa/heap-notes-figure-11.png">
 
 It's easy to compute the array index of a node's parent, left child, or right child, given the array index `i` of the node:
 

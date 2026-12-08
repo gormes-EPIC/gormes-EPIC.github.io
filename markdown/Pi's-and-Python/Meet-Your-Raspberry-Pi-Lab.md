@@ -1,6 +1,6 @@
 # Meet Your Raspberry Pi Lab
 
-<img src="/assets/rpi_header.png" alt="A Raspberry Pi 5 on a wooden table, with power and HDMI cables plugged in and a microSD card beside it">
+<img src="/assets/rpp/rpi-header.png" alt="A Raspberry Pi 5 on a wooden table, with power and HDMI cables plugged in and a microSD card beside it">
 
 ## Objective
 
@@ -39,7 +39,7 @@ _Every day that you use your Raspberry Pi, you are responsible for cleaning up a
 
 1. Take a good quality picture of your Raspberry Pi from the top down
 2. Using Google Drawings or Google Slides or another similar program, label all of the components of your Pi. Make sure you label all of the parts in the image below.
-<img src="/assets/meet-your-raspberry-pi-demo.png">
+<img src="/assets/rpp/meet-your-raspberry-pi-demo.png">
 
 3. Create a PDF to elaborate on each component and its purpose
 4. You may want to consult the [official Raspberry Pi Documentation](https://www.raspberrypi.com/documentation/)

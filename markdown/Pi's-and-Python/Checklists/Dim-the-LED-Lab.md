@@ -31,7 +31,7 @@
 - [ ] Shut down your Pi and unplug its power.
 - [ ] Wire your rotary encoder using the diagram below. **DT** goes to GPIO 16 and **CLK** goes to GPIO 20. [This guide](https://thepihut.com/blogs/raspberry-pi-tutorials/how-to-use-a-rotary-encoder-with-the-raspberry-pi) explains the wiring and how rotary encoders work.
 
-<img src="assets/dim-the-led-wiring.png">
+<img src="assets/rpp/dim-the-led-wiring.png">
 
 - [ ] Double-check each wire against the diagram.
 - [ ] Plug your Pi back in and turn it on.

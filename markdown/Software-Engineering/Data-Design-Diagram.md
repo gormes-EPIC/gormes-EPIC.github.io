@@ -20,7 +20,7 @@ Both examples below are for a made-up **Book Club** app, where members join club
 
 Each box is a **screen**, drawn as a mockup of what the user sees. Each arrow shows how a user gets from one screen to another, labeled with the action that takes them there. These screens were mocked up in a design tool, and then connected with arrows.
 
-<img src="assets/book-club-ux-flow.png" alt="UX flow diagram for a Book Club app: mockups of the Log In, Sign Up, Home, Create Club, Club Page, Book Search, and Book Page screens, connected by arrows labeled with actions like Sign in, Click a club, Pick next book, and Post a comment.">
+<img src="assets/swe/book-club-ux-flow.png" alt="UX flow diagram for a Book Club app: mockups of the Log In, Sign Up, Home, Create Club, Club Page, Book Search, and Book Page screens, connected by arrows labeled with actions like Sign in, Click a club, Pick next book, and Post a comment.">
 
 A good UX diagram:
 - Includes **every** screen in your program, including log in, sign up, and error screens.

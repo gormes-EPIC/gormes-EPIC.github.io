@@ -4,7 +4,7 @@
 
 ## Step 1: Get Set Up
 
-- [ ] Download the <a href="assets/Data-Scavenger-Hunt-Activity-Template.ipynb" download>Data Scavenger Hunt notebook template</a>
+- [ ] Download the <a href="assets/fai/Data-Scavenger-Hunt-Activity-Template.ipynb" download>Data Scavenger Hunt notebook template</a>
 - [ ] Download `tournaments.csv` and `matches.csv` from the [FIFA Dataset](https://github.com/gormes-EPIC/fifa-dataset)
 - [ ] Save all three files in the same folder
 - [ ] Import `pandas`

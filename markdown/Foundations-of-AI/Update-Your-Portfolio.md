@@ -1,6 +1,6 @@
 # Update Your Portfolio
 
-<img src="/assets/portfolio-header.png">
+<img src="/assets/shared/portfolio-header.png">
 
 ## Why It Matters
 
@@ -61,6 +61,6 @@ Circle where you are in each category of [the portfolio rubric](https://docs.goo
 
 ## Rubric
 
-<img src="/assets/portfolio-rubric.png">
+<img src="/assets/shared/portfolio-rubric.png">
 
 [See Attached](https://docs.google.com/document/d/13dplZyEPZFKyoX3lDOXnQc8E9R4UTlDmR2PUlCWq_qs/edit?usp=sharing)

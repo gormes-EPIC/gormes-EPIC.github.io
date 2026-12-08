@@ -18,7 +18,7 @@
 
 In this lab, you will create a database representing the a sample store.
 
-<img src="/assets/store-schema.png">
+<img src="/assets/swe/store-schema.png">
 
 This database contains 3 tables:
 - `customers`

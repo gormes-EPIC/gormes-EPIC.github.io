@@ -76,7 +76,7 @@ dog1 = Dog("Buddy", "Golden Retriever", 3)
 Notice that we pass in three values, even though `__init__` has four parameters. Python fills in `self` automatically with the new object.
 
 In memory, our dog would look like:
-<img src="/assets/obj-notes-figure-1.png" alt="Memory diagram: the variable dog1 points to a Dog object holding name 'Buddy', breed 'Golden Retriever', and age 3.">
+<img src="/assets/rpp/obj-notes-figure-1.png" alt="Memory diagram: the variable dog1 points to a Dog object holding name 'Buddy', breed 'Golden Retriever', and age 3.">
 
 To create another dog, I can just call the constructor again:
 ```python
@@ -84,7 +84,7 @@ dog2 = Dog("Luna", "Husky", 5)
 ```
 
 Now, our memory diagram would look like:
-<img src="/assets/obj-notes-figure-2.png" alt="Memory diagram: dog1 points to the Buddy object, and dog2 points to a separate Dog object holding name 'Luna', breed 'Husky', and age 5.">
+<img src="/assets/rpp/obj-notes-figure-2.png" alt="Memory diagram: dog1 points to the Buddy object, and dog2 points to a separate Dog object holding name 'Luna', breed 'Husky', and age 5.">
 
 **Notice** how each instance of `Dog` has its own `name`, `breed`, and `age`, and they're different. This is what it means to be an **instance variable**.
 
@@ -270,11 +270,11 @@ book2 = book1
 
 You would think the memory diagram would look something like this, with two separate books:
 
-<img src="/assets/obj-notes-figure-3.png" alt="Memory diagram: book1 and book2 each point to their own separate Book object with the title '1984'.">
+<img src="/assets/rpp/obj-notes-figure-3.png" alt="Memory diagram: book1 and book2 each point to their own separate Book object with the title '1984'.">
 
 But in reality, it looks something like this. A variable holds a **reference** to an object, not the object itself. `book2 = book1` copies the reference, so both variables point to the **same** object. No copy of the book is made at all.
 
-<img src="/assets/obj-notes-figure-4.png" alt="Memory diagram: book1 and book2 both point to the same single Book object with the title '1984'.">
+<img src="/assets/rpp/obj-notes-figure-4.png" alt="Memory diagram: book1 and book2 both point to the same single Book object with the title '1984'.">
 
 Knowing that, what will the following code print out?
 
@@ -285,7 +285,7 @@ print(book1.title)
 
 The program will print out `Brave New World`, because there is only one book, and the memory diagram would look like:
 
-<img src="/assets/obj-notes-figure-5.png" alt="Memory diagram: book1 and book2 both point to the same Book object, whose title is now 'Brave New World'.">
+<img src="/assets/rpp/obj-notes-figure-5.png" alt="Memory diagram: book1 and book2 both point to the same Book object, whose title is now 'Brave New World'.">
 
 ### Shallow and Deep Copies
 
@@ -300,7 +300,7 @@ book3 = copy.deepcopy(book1)  # Deep copy
 
 Now our memory diagram would look like:
 
-<img src="/assets/obj-notes-figure-3.png" alt="Memory diagram: book1 and book2 each point to their own separate Book object with the title '1984'.">
+<img src="/assets/rpp/obj-notes-figure-3.png" alt="Memory diagram: book1 and book2 each point to their own separate Book object with the title '1984'.">
 
 For a simple object like `Book`, both work the same. The difference shows up when an object holds **other** objects, like a list:
 
@@ -398,7 +398,7 @@ dog2 = Dog("Luna", "Husky", 5)
 
 Each dog keeps its own information. Think of each one like a labeled box with its own stuff inside:
 
-<img src="/assets/obj-notes-figure-2.png" alt="Memory diagram: dog1 points to a Dog holding Buddy, Golden Retriever, 3. dog2 points to a separate Dog holding Luna, Husky, 5.">
+<img src="/assets/rpp/obj-notes-figure-2.png" alt="Memory diagram: dog1 points to a Dog holding Buddy, Golden Retriever, 3. dog2 points to a separate Dog holding Luna, Husky, 5.">
 
 To look inside a box, use a dot:
 
@@ -486,7 +486,7 @@ print(book1.title)
 
 It prints `Brave New World`! That's because `book2 = book1` **doesn't** make a second book. It just gives the same book a second name, like a nickname. When you change the book using one name, you see the change using the other name too, because there's only one book.
 
-<img src="/assets/obj-notes-figure-5.png" alt="Memory diagram: book1 and book2 both point to the same single Book object, titled 'Brave New World'.">
+<img src="/assets/rpp/obj-notes-figure-5.png" alt="Memory diagram: book1 and book2 both point to the same single Book object, titled 'Brave New World'.">
 
 To make a real, separate copy, use the `copy` module:
 
