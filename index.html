@@ -52,6 +52,15 @@
                             <div class="style-menu-label">Layout</div>
                             <button type="button" class="style-option" role="checkbox" id="seamless-option"><span class="style-swatch" style="background: transparent; border-style: dashed"></span>Seamless mode</button>
                             <p class="settings-hint">Removes the box behind the page, so it sits right on the background.</p>
+                            <div class="style-menu-label">Reading</div>
+                            <div class="text-size-setting">
+                                <label for="text-size-slider">Text size</label>
+                                <input type="range" id="text-size-slider" min="85" max="150" step="5" value="100" aria-describedby="text-size-value">
+                                <output id="text-size-value" for="text-size-slider">100%</output>
+                                <button type="button" id="text-size-reset" class="text-size-reset" title="Back to normal size">Reset</button>
+                            </div>
+                            <button type="button" class="style-option" role="checkbox" id="dyslexia-font-option"><span class="style-swatch style-icon">Aa</span>Dyslexia-friendly font</button>
+                            <p class="settings-hint">Uses OpenDyslexic, a font with heavier bottoms on letters so b, d, p, and q are easier to tell apart.</p>
                         </section>
                         <section class="settings-section" role="tabpanel" data-section="labs" hidden>
                             <div class="style-menu-label">Open Labs In</div>
@@ -586,6 +595,41 @@
             // Re-render the current view so Mermaid diagrams pick up the new theme.
             render();
         }));
+
+        // Reading settings: text size (a slider, saved as a percent in textSize) scales the root font
+        // size, so everything sized in rem grows with it. The dyslexia-friendly font (dyslexiaFont)
+        // swaps the page's text, headings and buttons to OpenDyslexic; code and banner titles keep theirs.
+        const textSizeSlider = document.getElementById('text-size-slider');
+        const textSizeValue = document.getElementById('text-size-value');
+        const dyslexiaFontOption = document.getElementById('dyslexia-font-option');
+
+        function applyTextSize(percent) {
+            percent = Math.min(150, Math.max(85, Number(percent) || 100));
+            document.documentElement.style.fontSize = percent === 100 ? '' : percent + '%';
+            textSizeSlider.value = percent;
+            textSizeValue.textContent = percent + '%';
+            window.dispatchEvent(new Event('resize')); // Re-fit banner titles and canvases
+        }
+        function applyDyslexiaFont(on) {
+            body.classList.toggle('dyslexia-font', on);
+            dyslexiaFontOption.setAttribute('aria-checked', String(on));
+            window.dispatchEvent(new Event('resize'));
+        }
+        textSizeSlider.addEventListener('input', () => {
+            applyTextSize(textSizeSlider.value);
+            localStorage.setItem('textSize', textSizeSlider.value);
+        });
+        document.getElementById('text-size-reset').addEventListener('click', () => {
+            applyTextSize(100);
+            localStorage.removeItem('textSize');
+        });
+        dyslexiaFontOption.addEventListener('click', () => {
+            const on = !body.classList.contains('dyslexia-font');
+            applyDyslexiaFont(on);
+            localStorage.setItem('dyslexiaFont', String(on));
+        });
+        applyTextSize(localStorage.getItem('textSize') || 100);
+        applyDyslexiaFont(localStorage.getItem('dyslexiaFont') === 'true');
 
         seamlessOption.addEventListener('click', () => {
             const on = !body.classList.contains('seamless');

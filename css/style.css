@@ -612,6 +612,47 @@ body {
 /* Buttons, text boxes, and drop-downs use the page's font instead of the browser's default */
 button, input, select, textarea { font-family: inherit; }
 
+/* OpenDyslexic (assets/font/opendyslexic, SIL Open Font License; see License.txt), for the
+   Dyslexia-friendly font setting. It loads only when that setting is on. */
+@font-face {
+    font-family: "OpenDyslexic";
+    src: url("../assets/font/opendyslexic/OpenDyslexic-Regular.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: "OpenDyslexic";
+    src: url("../assets/font/opendyslexic/OpenDyslexic-Italic.woff2") format("woff2");
+    font-weight: 400;
+    font-style: italic;
+    font-display: swap;
+}
+@font-face {
+    font-family: "OpenDyslexic";
+    src: url("../assets/font/opendyslexic/OpenDyslexic-Bold.woff2") format("woff2");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: "OpenDyslexic";
+    src: url("../assets/font/opendyslexic/OpenDyslexic-BoldItalic.woff2") format("woff2");
+    font-weight: 700;
+    font-style: italic;
+    font-display: swap;
+}
+/* !important so it wins over themes with their own fonts (Hacker, Pink, Star Wars, Halloween).
+   Code blocks keep their monospace font, and the big banner titles keep theirs. */
+body.dyslexia-font,
+body.dyslexia-font :is(h1, h2, h3, h4, h5, h6, .card-title, button, input, select, textarea):not(.class-banner-title) {
+    font-family: "OpenDyslexic", "Liberation Sans", sans-serif !important;
+    letter-spacing: normal;
+}
+
+/* Printed pages and PDFs use the normal text size, whatever the slider says */
+@media print { html { font-size: 100% !important; } }
+
 /* --- Settings (themes, layout, labs, pet): a button in the bottom-right corner menu opens a pop-up --- */
 #style-menu {
     display: flex;
@@ -702,6 +743,25 @@ body.settings-open #corner-tools { z-index: 1000; } /* Above the outline and pet
     text-transform: uppercase;
     opacity: 0.6;
 }
+/* Reading: the text size slider row */
+.text-size-setting {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.4rem 0.5rem;
+}
+.text-size-setting input[type="range"] { flex: 1; min-width: 6rem; accent-color: var(--primary); }
+.text-size-setting output { min-width: 3em; text-align: right; font-variant-numeric: tabular-nums; }
+.text-size-reset {
+    padding: 0.15rem 0.5rem;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text);
+    font-size: 0.8rem;
+    cursor: pointer;
+}
+.text-size-reset:hover { border-color: var(--primary); color: var(--primary); }
 .style-option[hidden] { display: none; } /* Themes left out of VISIBLE_THEMES in index.html */
 .style-option {
     display: flex;
