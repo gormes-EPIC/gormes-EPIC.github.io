@@ -1,5 +1,9 @@
 # Big O Notation and Sorting Algorithms Notes
 
+<pdf-viewer src="assets/presentations/Big-O-Notes.pdf" title="Big O Notation Slides"></pdf-viewer>
+
+Follow along with the <a href="assets/presentations/Big-O-Handout.pdf" target="_blank">Big O handout</a>.
+
 <tabs>
 <tab title="Grade Level">
 

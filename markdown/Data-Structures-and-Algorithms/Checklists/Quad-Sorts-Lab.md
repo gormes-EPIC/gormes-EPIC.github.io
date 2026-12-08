@@ -108,15 +108,32 @@ int[] firstTwo = Arrays.copyOfRange(nums, 0, 2); // [5, 2]
 - [ ] Add a title, axis labels, and a legend.
 - [ ] *Optional:* try a logarithmic scale on the x-axis. n grows by 10 times each row, so this spreads the points out.
 
-## Step 8: Reflect and Submit
+## Step 8: Fit Your Data
+
+- [ ] Make a scatter plot of n vs time for selection sort, with a regular x-axis. Add more sizes if you only have a few points.
+- [ ] Add a linear trendline and a quadratic (polynomial, degree 2) trendline. Show the equation and R² for each, and decide which fits better.
+- [ ] Explain what the $a$ in $t = an^2 + bn + c$ means, with units.
+- [ ] Use your equation to predict the time for n = 1,000,000 and n = 10,000,000.
+- [ ] Fit bubble and insertion sort too, and compare the three $a$ values.
+- [ ] Try a quadratic trendline on merge sort. Does the $n^2$ term matter?
+
+<details>
+<summary>Stuck on trendlines?</summary>
+
+In Google Sheets, click the chart, then Customize → Series → Trendline. Change the type to Polynomial, set the degree to 2, and turn on "Use equation" and "Show R²." Very small numbers show up like `1.2E-06`, which means $1.2 \times 10^{-6}$.
+
+</details>
+
+## Step 9: Reflect and Submit
 
 - [ ] Answer the reflection questions:
   - [ ] What is the runtime of each of the 4 sorting algorithms you programmed in this lab?
   - [ ] Why is considering the runtime of your programs important?
   - [ ] Why do we use Big O notation instead of just measuring how many seconds an algorithm takes to run on a computer?
   - [ ] Bubble, Insertion, and Selection sort all have the same worst-case runtimes. However, Insertion sort is actually incredibly fast if the array is already mostly sorted. Why does Insertion sort adapt so well to nearly-sorted data, while Selection sort does not?
+  - [ ] In Step 7, your trendline predicted how long a sort would take for a much bigger n. How much would you trust that prediction? What could make the real time different?
 - [ ] Make sure all your code is pushed to your GitHub repository.
-- [ ] Attach your GitHub repository and your graph to Google Classroom.
+- [ ] Attach your GitHub repository, your graph, and your trendlines and answers to Google Classroom.
 - [ ] ✋ Show your instructor your GitHub repository and demonstrate your working program.
 
 ## Extensions (Optional)

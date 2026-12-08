@@ -30,6 +30,7 @@ Following the steps below, you will create the following:
 4. A [`mergeSort` method](#merge)
 5. A [`SortingTester` class](#tester) that times each sort
 6. A [graph](#graph) that compares the four sorts
+7. A [trendline](#fit) that fits your data, and what it tells you
 
 Put all four sorting methods in a class called `QuadSorts`. Each one is `public static`, takes an `int[]`, and returns the sorted `int[]`.
 
@@ -90,8 +91,20 @@ Use Google Sheets or a similar program to make a line graph of your table:
 
 *Tip: n grows by 10 times each row, so try a logarithmic scale on the x-axis to spread the points out.*
 
+### <a id="fit"></a>Step 7: Fit Your Data
+
+Big O says bubble, selection, and insertion sort are $O(n^2)$. Check it with your own data.
+
+1. Make a **scatter plot** of n vs time for selection sort (use the regular x-axis, not the logarithmic one). Use every row that finished. If you can, time a few more sizes between 10,000 and 100,000 so you have more points.
+2. Add a **linear** trendline, then a **polynomial trendline of degree 2** (quadratic). In Google Sheets: Customize → Series → Trendline, then pick the type, and turn on "Use equation" and "Show R²." Write down both equations and both $R^2$ values. Which model fits better?
+3. Your quadratic equation looks like $t = an^2 + bn + c$. What does $a$ mean? (Hint: what are its units?)
+4. Use your equation to **predict** how long selection sort would take for n = 1,000,000. If it was "too long" in your table, does that make sense? How about n = 10,000,000, in hours?
+5. Do the same fit for bubble and insertion sort. Compare the three $a$ values. Which sort is fastest, even though all three are $O(n^2)$?
+6. Try a quadratic trendline on merge sort. Does the $n^2$ term matter? What does that tell you?
+
+
 ## Tips, Tricks, and Resources
-- [VisualAlgo](https://visualgo.net/en/sorting)
+- [VisuAlgo](https://visualgo.net/en/sorting)
 - [Other Algorithm Visualizer](https://www.cs.usfca.edu/~galles/visualization/ComparisonSort.html)
 - [Another Visualizer](https://algorithm-visualizer.seancoughlin.me/sorting/bubbleSort)
 - [W3 Schools](https://www.w3schools.com/dsa/dsa_algo_bubblesort.php)
@@ -104,11 +117,12 @@ Use Google Sheets or a similar program to make a line graph of your table:
 2. Why is considering the runtime of your programs important?
 3. Why do we use Big O notation instead of just measuring how many seconds an algorithm takes to run on a computer?
 4. Bubble, Insertion, and Selection sort all have the same worst-case runtimes. However, Insertion sort is actually incredibly fast if the array is already mostly sorted. Why does Insertion sort adapt so well to nearly-sorted data, while Selection sort does not?
+5. In Step 7, your trendline predicted how long a sort would take for a much bigger n. How much would you trust that prediction? What could make the real time different?
 
 
 ## How to Submit
 
-Attach your GitHub repository and your graph to Google Classroom. Then, show your instructor your GitHub repository and demonstrate your working program in class. You will also need to answer the reflection questions, either written or in person.
+Attach your GitHub repository, your graph, and your trendlines and answers from Step 7 to Google Classroom. Then, show your instructor your GitHub repository and demonstrate your working program in class. You will also need to answer the reflection questions, either written or in person.
 
 ## Rubric
 - **30 points** - All required items are present.

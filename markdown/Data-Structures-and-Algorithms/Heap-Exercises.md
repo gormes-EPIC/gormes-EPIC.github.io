@@ -30,10 +30,10 @@ Given the following Max-Heap represented as an array: `[50, 30, 40, 10, 20, 35, 
 2.  Replace the root with the last element in the heap ($15$): `[15, 30, 40, 10, 20, 35]`
 3.  Sift down the new root ($15$). Compare it with its children ($30$ and $40$).
 4.  Since this is a Max-Heap, swap $15$ with its largest child ($40$). Array becomes: `[40, 30, 15, 10, 20, 35]`
-5.  Continue sifting down $15$. Compare it with its new children (only $35$ in this case, as it's at index 3, and its left child is at index $2(3) = 6$, which holds $35$).
-6.  Swap $15$ with $35$.
+5.  Continue sifting down $15$. It is now at index $2$, so its children are at indexes $2(2) + 1 = 5$ and $2(2) + 2 = 6$. Index $5$ holds $35$, and index $6$ is past the end of the heap, so $35$ is its only child.
+6.  Since $15 < 35$, swap them. $15$ is now at index $5$ and has no children, so the sift down stops.
 
-The final 1-indexed array representation is `[40, 30, 35, 10, 20, 15]`.
+The final array representation is `[40, 30, 35, 10, 20, 15]`.
 
 </details>
 

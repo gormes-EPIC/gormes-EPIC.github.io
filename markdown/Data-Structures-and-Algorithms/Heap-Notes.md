@@ -1,5 +1,9 @@
 # Heap Notes
 
+<pdf-viewer src="assets/presentations/Heaps-Notes.pdf" title="Heaps Slides"></pdf-viewer>
+
+Follow along with the <a href="assets/presentations/Heaps-Handout.pdf" target="_blank">Heaps handout</a>.
+
 A **heap** is a **complete binary tree** data structure that satisfies **the heap property**. Let's break that down.
 
 We have previously defined a **binary tree** as a **tree** where each node has 0, 1, or 2 children. A **complete binary tree** is a binary tree data structure where every level, except possibly the last, is completely filled with nodes, and all nodes in the last level are positioned as far left as possible.

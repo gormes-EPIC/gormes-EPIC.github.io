@@ -165,6 +165,7 @@ Please create JUnit tests with 85% coverage for your program. You do not need JU
 Add Javadoc comments and generate a Javadoc HTML reference for your program.
 
 ## Tips, Tricks, and Resources
+- [JUnit notes](#Data-Structures-and-Algorithms/ArrayList,-LinkedList,-and-List-Interface-Notes)
 - [Learn Binary Search Trees Video](https://www.youtube.com/watch?v=Gt2yBZAhsGM)
 - [Geeks for Geeks Trees](https://www.geeksforgeeks.org/dsa/tree-data-structure/) and [Binary Search Trees](https://www.geeksforgeeks.org/dsa/introduction-to-binary-search-tree/)
 

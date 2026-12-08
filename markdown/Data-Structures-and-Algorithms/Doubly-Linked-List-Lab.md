@@ -177,6 +177,8 @@ System.out.println(list.toString()); // [5, 10, 40]
 
 From now on, you will write JUnit tests for all of your projects. For this lab, put your tests in a class called `DoublyLinkedListTest`.
 
+New to JUnit? Read the [JUnit notes](#Data-Structures-and-Algorithms/ArrayList,-LinkedList,-and-List-Interface-Notes) first: how to make a test class, write assertions, and check your coverage.
+
 > **IntelliJ tip:** click on your class header, press **Alt+Enter**, and pick **Create test**. Check the methods you want to test, and IntelliJ makes the test class for you. If JUnit is underlined in red, press **Alt+Enter** again to add it to your project.
 
 The quality of your tests matters more than how many you write:
@@ -216,6 +218,7 @@ If a method is $O(1)$, calling it n times is $O(n)$, so the time should grow abo
 *Note: "get every item" can take a long time at 100,000. If a test takes more than a few minutes, stop it and write "too long."*
 
 ## Tips, Tricks, and Resources
+- [JUnit notes](#Data-Structures-and-Algorithms/ArrayList,-LinkedList,-and-List-Interface-Notes)
 - [Getting Started with JUnit 5](https://www.jetbrains.com/help/idea/junit.html)
 - [Creating Tests](https://www.jetbrains.com/help/idea/create-tests.html)
 - [Running Tests with Coverage](https://www.jetbrains.com/help/idea/running-test-with-coverage.html#run-config-with-coverage)

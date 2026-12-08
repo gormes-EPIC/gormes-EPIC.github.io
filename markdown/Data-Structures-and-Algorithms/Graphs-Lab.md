@@ -73,6 +73,7 @@ Time `breadthFirstTraversal("0")` and `depthFirstTraversal("0")` on each graph:
 Make sure your code has a Javadoc file and a tester with 85% coverage. 
 
 ## Tips, Tricks, and Resources
+- [JUnit notes](#Data-Structures-and-Algorithms/ArrayList,-LinkedList,-and-List-Interface-Notes)
 - [Geeks for Geeks](https://www.geeksforgeeks.org/dsa/graph-data-structure-and-algorithms/)
 - [W3 Schools](https://www.w3schools.com/dsa/dsa_theory_graphs.php)
 

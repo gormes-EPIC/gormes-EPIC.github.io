@@ -183,6 +183,7 @@ Please create JUnit tests with 85% coverage for your program.
 Fill in the Javadoc comments and generate a Javadoc HTML reference for your program.
 
 ## Tips, Tricks, and Resources
+- [JUnit notes](#Data-Structures-and-Algorithms/ArrayList,-LinkedList,-and-List-Interface-Notes)
 - [Priority Queue in 5 Minutes](https://www.youtube.com/watch?v=7z_HXFZqXqc)
 - [Geeks for Geeks](https://www.geeksforgeeks.org/java/priority-queue-in-java/)
 

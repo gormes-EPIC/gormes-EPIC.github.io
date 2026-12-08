@@ -104,7 +104,7 @@ Time both kinds of arrays again, and add two columns to your table:
 > The two `partition` tests use the last item as the pivot. Run them before you add the random pivot.
 
 ## Tips, Tricks, and Resources
-- [VisualAlgo](https://visualgo.net/en/sorting): pick **QUI** for quick sort
+- [VisuAlgo](https://visualgo.net/en/sorting): pick **QUI** for quick sort
 - [Recursion Refresher Notes](#Data-Structures-and-Algorithms/Recursion-Refresher-Notes)
 
 ## Extensions

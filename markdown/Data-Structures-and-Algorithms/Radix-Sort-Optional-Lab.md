@@ -111,6 +111,7 @@ Write JUnit tests with at least **85% code coverage**. Make several word list fi
 Keep your test files in a testing directory in your project, and mark it as your testing folder in the project settings.
 
 ## Tips, Tricks, and Resources
+- [JUnit notes](#Data-Structures-and-Algorithms/ArrayList,-LinkedList,-and-List-Interface-Notes)
 - [Radix Sort on the Playground](https://www.youtube.com/watch?v=ibtN8rY7V5k)
 - [Big O Notation and Sorting Algorithms Notes](#Data-Structures-and-Algorithms/Big-O-Notation-and-Sorting-Algorithms-Notes)
 - In IntelliJ, run your tests with **Run with Coverage** to see your code coverage.
