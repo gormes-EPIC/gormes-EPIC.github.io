@@ -91,6 +91,8 @@
                             <button type="button" class="style-option" role="radio" data-pet="ferret"><span class="style-swatch pet-swatch"></span>Ferret</button>
                             <button type="button" class="style-option" role="radio" data-pet="rat"><span class="style-swatch pet-swatch"></span>Rat</button>
                             <button type="button" class="style-option" role="radio" data-pet="nate"><span class="style-swatch pet-swatch"></span>Nate</button>
+                            <button type="button" class="style-option" role="radio" data-pet="alien-cat"><span class="style-swatch pet-swatch"></span>Alien Cat</button>
+                            <button type="button" class="style-option" role="radio" data-pet="code-spirit"><span class="style-swatch pet-swatch"></span>Code Spirit</button>
                             </div>
                             <p class="settings-hint">Your pet walks along the bottom of the page. Drag it to pick it up.</p>
                         </section>
@@ -1205,6 +1207,18 @@
                 width: 90, height: 90, // The art is 45 by 45, shown at 2x so the pixels stay sharp.
                 speed: 40,
                 noFlip: true, // He faces the front, so he isn't mirrored when walking right.
+            },
+            'alien-cat': {
+                files: ['assets/sprites/alien-cat/alien-cat-walk-0.png', 'assets/sprites/alien-cat/alien-cat-walk-1.png'],
+                heldFile: 'assets/sprites/alien-cat/alien-cat-hold.png',
+                width: 50, height: 50, // The art is 25 by 25, shown at 2x so the pixels stay sharp.
+                speed: 40,
+            },
+            'code-spirit': {
+                files: ['assets/sprites/code-spirit/code-spirit-walk-0.png', 'assets/sprites/code-spirit/code-spirit-walk-1.png'],
+                heldFile: 'assets/sprites/code-spirit/code-spirit-hold.png',
+                width: 50, height: 50, // The art is 25 by 25, shown at 2x so the pixels stay sharp.
+                speed: 45,
             },
         };
 
