@@ -55,7 +55,5 @@ const warmups = {
         // { file: "Status-Codes", date: "2026-10-09", unit: 2 },
     ],
     "Foundations-of-AI": [
-    ],
-    "Workforce-Readiness": [
     ]
 };
