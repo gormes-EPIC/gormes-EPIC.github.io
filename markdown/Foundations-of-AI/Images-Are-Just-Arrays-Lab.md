@@ -1,5 +1,7 @@
 # Images Are Just Arrays Lab
 
+![A photo of a mallard duck next to three copies of it showing only the red, green, and blue color channels](assets/fai/ducks_rgb.png)
+
 ## Objectives
 1. Explain how a digital image is stored as an array of pixel values with a height, width, and color channels.
 2. Crop and flip an image using array slicing.

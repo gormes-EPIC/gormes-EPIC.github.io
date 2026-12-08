@@ -1,5 +1,7 @@
 # Answering a Research Question with Data Lab
 
+![A line graph of US national park visitors from 2000 to 2022, titled "Visitation to US national parks has bounced back since 2020 and is now approaching pre-pandemic attendance levels." Visits drop to 386 million in 2020 and climb back to 475 million in 2022.](assets/fai/example_graph.png)
+
 ## Objectives
 1. Choose a dataset on a topic that interests you, and write a testable research question it can answer.
 2. Clean a dataset by handling missing values, wrong data types, duplicates, and outliers, and keep a cleaning log.

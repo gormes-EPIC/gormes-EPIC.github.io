@@ -3625,6 +3625,39 @@
             });
             if (!sections.length) { toggleBtn.remove(); return; }
 
+            // A quiz that opens in Quiz Mode keeps its intro (anything before the first question, like
+            // instructions) by showing it at the top of the first question.
+            if (startInQuiz) {
+                const intro = [...fullView.children].filter(el => el.tagName !== 'H1' && !el.classList.contains('quiz-section')
+                    && (el.compareDocumentPosition(sections[0]) & Node.DOCUMENT_POSITION_FOLLOWING));
+                if (intro.length) {
+                    const introBox = document.createElement('div');
+                    introBox.className = 'quiz-intro';
+                    introBox.append(...intro);
+                    sections[0].prepend(introBox);
+                }
+            }
+
+            // Topics: <quiz-topic>Name</quiz-topic> in a question starts a topic that carries on to the
+            // questions after it. Each question shows its topic, and the end screen scores each topic.
+            let currentTopic = null;
+            sections.forEach(section => {
+                const topicEl = section.querySelector('quiz-topic');
+                if (topicEl) {
+                    currentTopic = topicEl.textContent.trim();
+                    const parent = topicEl.parentElement;
+                    topicEl.remove();
+                    if (parent.tagName === 'P' && !parent.textContent.trim()) parent.remove();
+                }
+                section.topic = currentTopic;
+                if (currentTopic) {
+                    const label = document.createElement('p');
+                    label.className = 'quiz-topic-label';
+                    label.textContent = currentTopic;
+                    section.querySelector('h2').after(label);
+                }
+            });
+
             const nav = document.createElement('div');
             nav.className = 'quiz-nav';
             nav.innerHTML = `
@@ -3639,6 +3672,10 @@
                 <p>You got</p>
                 <p class="quiz-score"></p>
                 <p>right on the first try.</p>
+                <table class="quiz-topic-table" hidden>
+                    <thead><tr><th>Topic</th><th>Right on the first try</th></tr></thead>
+                    <tbody></tbody>
+                </table>
                 <div class="quiz-review" hidden>
                     <p>Questions to review:</p>
                     <ul></ul>
@@ -3821,6 +3858,22 @@
                 if (done) {
                     const right = sections.filter(section => section.firstTry === true).length;
                     summary.querySelector('.quiz-score').textContent = `${right} out of ${sections.length}`;
+                    // How each topic went, if the quiz has topics.
+                    const topicTable = summary.querySelector('.quiz-topic-table');
+                    const topics = [...new Set(sections.map(section => section.topic).filter(Boolean))];
+                    topicTable.hidden = !topics.length;
+                    topicTable.querySelector('tbody').innerHTML = '';
+                    topics.forEach(topic => {
+                        const inTopic = sections.filter(section => section.topic === topic);
+                        const topicRight = inTopic.filter(section => section.firstTry === true).length;
+                        const row = document.createElement('tr');
+                        const name = document.createElement('td');
+                        name.textContent = topic;
+                        const score = document.createElement('td');
+                        score.innerHTML = `<span class="quiz-topic-bar"><span style="width: ${Math.round(100 * topicRight / inTopic.length)}%"></span></span> ${topicRight} / ${inTopic.length}`;
+                        row.append(name, score);
+                        topicTable.querySelector('tbody').append(row);
+                    });
                     // List the questions that weren't right on the first try, each a button back to it.
                     const review = summary.querySelector('.quiz-review');
                     const list = review.querySelector('ul');

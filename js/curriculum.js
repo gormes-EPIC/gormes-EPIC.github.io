@@ -261,7 +261,7 @@ const curriculum = {
                 // Comment out a line to hide it.
 
                 // Unit 0: Data Foundations (Labs 1–2)
-                { file: "Math-Background-Pre-assessment", displayName: "Math Background Pre-assessment",  type: "assignment", unit: 0 },
+                { file: "Math-Background-Pre-assessment", displayName: "Math Background Pre-assessment", type: "quiz", unit: 0 },
                 { file: "Statistics-and-Matrices-Notes", type: "notes", unit: 0 },
                 { file: "Statistics-and-Matrices-Math-Practice", type: "exercise", unit: 0, template: true, standards: ["CS.HS.1.1", "CS.HS.1.6", "CS.HS.3.1", "MA.HS.N-VM.B", "MA.HS.N-VM.C", "MA.HS.S-ID.A", "LINALG.II", "AP.STAT.1.7"] },
                 { file: "pandas-Notes", type: "notes", unit: 0 },

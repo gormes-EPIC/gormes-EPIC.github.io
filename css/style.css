@@ -1283,6 +1283,30 @@ quiz-answer { display: none; }
 }
 .quiz-summary { text-align: center; padding: 2rem 1rem; }
 .quiz-score { font-size: 1.5rem; font-weight: 700; color: var(--primary); }
+.quiz-topic-label {
+    display: inline-block;
+    margin: -0.5rem 0 0.75rem;
+    padding: 0.1rem 0.6rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    background: var(--badge-quiz-bg);
+    color: var(--badge-quiz-text);
+}
+.quiz-intro { margin-bottom: 1.5rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--border); }
+.quiz-topic-table { margin: 1rem auto; text-align: left; }
+.quiz-topic-table[hidden] { display: none; }
+.quiz-topic-bar {
+    display: inline-block;
+    width: 6rem;
+    height: 0.6rem;
+    margin-right: 0.5rem;
+    border-radius: 999px;
+    background: var(--border);
+    overflow: hidden;
+    vertical-align: middle;
+}
+.quiz-topic-bar span { display: block; height: 100%; background: var(--primary); }
 .quiz-review { max-width: 32rem; margin: 1rem auto; text-align: left; }
 .quiz-review[hidden] { display: none; }
 .quiz-review p { font-weight: 700; margin-bottom: 0.25rem; }

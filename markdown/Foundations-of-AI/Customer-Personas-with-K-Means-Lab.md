@@ -1,5 +1,7 @@
 # Customer Personas with K-Means Lab
 
+![Two scatter plots side by side. "Before K-Means" shows scattered blue points. "After K-Means" shows the same points grouped into four colored clusters, each circled.](assets/fai/kmeans_clustering.png)
+
 ## Objectives
 1. Choose and scale features, and group data with K-Means in a scikit-learn `Pipeline`.
 2. Choose the number of clusters with the elbow method and silhouette score.
