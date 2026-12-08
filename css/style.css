@@ -3339,3 +3339,102 @@ body.oldschool-mode .banner-due { color: #000000; font-family: "Times New Roman"
     .markdown-body .fill-in-choice input { accent-color: #000000; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     .markdown-body .fill-in-choice:hover { background: none; }
 }
+
+/* =====================================================================
+   Halloween theme: tiny bats flapping across (drawn by batFlock in index.html, in #batflock) over a
+   night-purple gradient. Pumpkin-orange accents, titles in Magnificent Serif (an all-capitals font),
+   and class photos tinted purple.
+   ===================================================================== */
+@font-face {
+    font-family: "Magnificent Serif";
+    src: url("../assets/font/Magnificent%20Serif.ttf") format("truetype");
+    font-display: swap;
+}
+body.halloween-mode {
+    --primary: #ff8a1f;
+    --bg: #1d0833;
+    --surface: rgba(30, 10, 52, 0.86);
+    --text: #f1e6ff;
+    --border: #4a2470;
+
+    --badge-note-bg: rgba(167, 139, 250, 0.2);
+    --badge-note-text: #c4b5fd;
+    --badge-assign-bg: rgba(255, 138, 31, 0.18);
+    --badge-assign-text: #ffb066;
+    --badge-exercise-bg: rgba(132, 204, 22, 0.18);
+    --badge-exercise-text: #bef264;
+    --badge-optional-bg: rgba(203, 190, 220, 0.16);
+    --badge-optional-text: #d8cce8;
+    --badge-document-bg: rgba(244, 63, 94, 0.18);
+    --badge-document-text: #fda4af;
+    --badge-wfr-bg: rgba(250, 204, 21, 0.16);
+    --badge-wfr-text: #fde047;
+
+    background-color: #1d0833;
+    background-image: linear-gradient(180deg, #12031f 0%, #2e0c4f 40%, #5a1f86 80%, #7a2e8f 100%);
+    background-attachment: fixed;
+}
+#batflock { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+
+body.halloween-mode h1,
+body.halloween-mode h2,
+body.halloween-mode h3,
+body.halloween-mode .card-title,
+body.halloween-mode .class-banner-title,
+body.halloween-mode .class-tile-title {
+    font-family: "Magnificent Serif", "Liberation Sans", serif;
+    font-weight: normal;
+    letter-spacing: 0.03em;
+}
+body.halloween-mode h1,
+body.halloween-mode h2,
+body.halloween-mode h3 { color: #ffa040; }
+body.halloween-mode .class-banner-title,
+body.halloween-mode .class-tile-title {
+    color: #ffffff;
+    text-shadow: 0 0 14px rgba(255, 138, 31, 0.45);
+}
+
+/* Cards are see-through enough for the bats to show faintly behind them */
+body.halloween-mode .unit-box,
+body.halloween-mode .file-card,
+body.halloween-mode .markdown-body table {
+    -webkit-backdrop-filter: blur(3px);
+    backdrop-filter: blur(3px);
+}
+body.halloween-mode .markdown-body a { color: #ffb066; }
+body.halloween-mode .markdown-body blockquote { border-left-color: #ff8a1f; }
+body.halloween-mode .markdown-body pre {
+    background: #170626; /* Near-black purple code blocks */
+    border-color: #4a2470;
+}
+body.halloween-mode .checklist-body li.task-item input[type="checkbox"] { accent-color: #ff8a1f; }
+
+/* Class photos tinted night purple instead of plain dark gray */
+body.halloween-mode .class-banner.has-image::before,
+body.halloween-mode .class-tile.has-image::before {
+    background: linear-gradient(to top, rgba(26, 4, 46, 0.85), rgba(70, 20, 110, 0.5));
+}
+body.halloween-mode .class-banner { border-bottom: 1px solid #4a2470; }
+body.halloween-mode .class-tile { border-color: #4a2470; }
+body.halloween-mode .class-tile:hover,
+body.halloween-mode .class-tile:focus-visible {
+    border-color: #ff8a1f;
+    box-shadow: 0 0 10px rgba(255, 138, 31, 0.6);
+}
+
+/* Deep purple unit panels; today's agenda is pumpkin orange so it stands out */
+body.halloween-mode .unit-section .unit-heading.unit-panel,
+body.halloween-mode .unit-section .unit-heading.unit-panel:hover {
+    background: #6a2c9a;
+    color: #ffffff;
+}
+body.halloween-mode .unit-section .agenda-header.unit-panel,
+body.halloween-mode .unit-section .agenda-header.unit-panel:hover {
+    background: #e8700f;
+    color: #ffffff;
+}
+body.halloween-mode .agenda-box .unit-box {
+    background: rgba(60, 20, 30, 0.8);
+    border-color: #e8700f;
+}

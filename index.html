@@ -47,6 +47,7 @@
                             <button type="button" class="style-option" role="radio" data-theme="hotdog"><span class="style-swatch" style="background: linear-gradient(135deg, #ffff00 50%, #ff0000 50%)"></span>Hot Dog Stand</button>
                             <button type="button" class="style-option" role="radio" data-theme="starwars"><span class="style-swatch" style="background: linear-gradient(135deg, #05060d 50%, #ffe81f 50%)"></span>Star Wars</button>
                             <button type="button" class="style-option" role="radio" data-theme="snowy"><span class="style-swatch" style="background: radial-gradient(circle at 30% 35%, #ffffff 0 2px, transparent 3px), radial-gradient(circle at 70% 60%, #ffffff 0 1.5px, transparent 2.5px), linear-gradient(180deg, #aeb6c2, #e9ecf0)"></span>Snowy Day</button>
+                            <button type="button" class="style-option" role="radio" data-theme="halloween"><span class="style-swatch" style="background: linear-gradient(160deg, #1a0630, #5b1f8a 60%, #ff7a1a)"></span>Halloween</button>
                             </div>
                             <div class="style-menu-label">Layout</div>
                             <button type="button" class="style-option" role="checkbox" id="seamless-option"><span class="style-swatch" style="background: transparent; border-style: dashed"></span>Seamless mode</button>
@@ -153,7 +154,7 @@
 
         // --- 0. STYLE MENU (THEMES + SEAMLESS MODE) ---
         const body = document.body;
-        const themeClasses = ['light-mode', 'ocean-mode', 'forest-mode', 'sunset-mode', 'hacker-mode', 'pink-mode', 'oldschool-mode', 'hotdog-mode', 'starwars-mode', 'snowy-mode'];
+        const themeClasses = ['light-mode', 'ocean-mode', 'forest-mode', 'sunset-mode', 'hacker-mode', 'pink-mode', 'oldschool-mode', 'hotdog-mode', 'starwars-mode', 'snowy-mode', 'halloween-mode'];
         const styleMenuBtn = document.getElementById('style-menu-btn');
         const styleMenuPanel = document.getElementById('style-menu-panel');
         const themeOptions = [...styleMenuPanel.querySelectorAll('[data-theme]')];
@@ -405,9 +406,130 @@
             return { start, stop };
         })();
 
+        // --- Halloween theme: tiny bats flapping across the page (a canvas under all the content) ---
+        // Each bat flies left or right with a gentle up-and-down bob, flapping as it goes, and comes
+        // back in from the side once it's gone off the screen. With reduced motion on, the bats are
+        // drawn once and hold still.
+        const batFlock = (() => {
+            let canvas = null, ctx = null, rafId = null, lastTime = 0, bats = [];
+            const W = () => window.innerWidth, H = () => window.innerHeight;
+            const reduceMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+            function makeBat(anywhere) {
+                const span = 10 + Math.random() ** 2 * 16; // Wingspan in pixels: mostly tiny, a few bigger
+                const dir = Math.random() < 0.5 ? 1 : -1;
+                return {
+                    x: anywhere ? Math.random() * W() : (dir === 1 ? -span : W() + span),
+                    baseY: 20 + Math.random() * (H() - 40),
+                    span,
+                    dir,
+                    speed: 30 + span * 2.5 + Math.random() * 30, // Pixels per second
+                    bob: 8 + Math.random() * 22,
+                    bobPhase: Math.random() * Math.PI * 2,
+                    bobRate: 0.6 + Math.random() * 0.8,
+                    flap: Math.random() * Math.PI * 2,
+                    flapRate: 9 + Math.random() * 6, // Wingbeats (radians per second)
+                    alpha: 0.6 + Math.random() * 0.35,
+                };
+            }
+
+            function resize() {
+                if (!canvas) return;
+                const ratio = window.devicePixelRatio || 1;
+                canvas.width = W() * ratio;
+                canvas.height = H() * ratio;
+                ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+                const target = Math.max(6, Math.round(W() * H() / 70000)); // About one bat per 70,000 square pixels
+                while (bats.length < target) bats.push(makeBat(true));
+                bats.length = Math.min(bats.length, target);
+                if (reduceMotionQuery.matches) draw();
+            }
+
+            // One bat, centered on (x, y). flap goes from -1 (wings down) to 1 (wings up).
+            function drawBat(x, y, s, dir, flap, alpha) {
+                const tipY = -flap * s * 0.32;
+                ctx.save();
+                ctx.translate(x, y);
+                ctx.scale(dir, 1);
+                ctx.fillStyle = `rgba(16, 4, 28, ${alpha})`;
+                ctx.shadowColor = 'rgba(210, 160, 255, 0.45)'; // A faint glow, so bats show against the dark sky at the top
+                ctx.shadowBlur = 5;
+                ctx.beginPath();
+                for (const side of [-1, 1]) {
+                    // Wing: leading edge out to the tip, then a scalloped trailing edge back to the body
+                    ctx.moveTo(side * s * 0.06, -s * 0.04);
+                    ctx.quadraticCurveTo(side * s * 0.25, tipY - s * 0.08, side * s * 0.5, tipY);
+                    ctx.quadraticCurveTo(side * s * 0.4, tipY * 0.5 + s * 0.02, side * s * 0.36, tipY * 0.45 + s * 0.12);
+                    ctx.quadraticCurveTo(side * s * 0.29, tipY * 0.3 + s * 0.04, side * s * 0.22, tipY * 0.2 + s * 0.13);
+                    ctx.quadraticCurveTo(side * s * 0.14, s * 0.06, side * s * 0.06, s * 0.12);
+                    ctx.closePath();
+                }
+                // Body and head with two pointy ears
+                ctx.ellipse(0, s * 0.04, s * 0.08, s * 0.13, 0, 0, Math.PI * 2);
+                ctx.moveTo(-s * 0.07, -s * 0.08);
+                ctx.lineTo(-s * 0.06, -s * 0.2);
+                ctx.lineTo(-s * 0.01, -s * 0.1);
+                ctx.lineTo(s * 0.01, -s * 0.1);
+                ctx.lineTo(s * 0.06, -s * 0.2);
+                ctx.lineTo(s * 0.07, -s * 0.08);
+                ctx.closePath();
+                ctx.fill();
+                ctx.restore();
+            }
+
+            function draw() {
+                ctx.clearRect(0, 0, W(), H());
+                for (const b of bats) {
+                    drawBat(b.x, b.baseY + Math.sin(b.bobPhase) * b.bob, b.span, b.dir, Math.sin(b.flap), b.alpha);
+                }
+            }
+
+            function step(time) {
+                const dt = Math.min((time - lastTime) / 1000, 0.1);
+                lastTime = time;
+                for (const b of bats) {
+                    b.x += b.dir * b.speed * dt;
+                    b.bobPhase += b.bobRate * dt;
+                    b.flap += b.flapRate * dt;
+                    if (b.x < -b.span * 2 || b.x > W() + b.span * 2) Object.assign(b, makeBat(false));
+                }
+                draw();
+                rafId = requestAnimationFrame(step);
+            }
+
+            function start() {
+                if (canvas) return;
+                canvas = document.createElement('canvas');
+                canvas.id = 'batflock';
+                canvas.setAttribute('aria-hidden', 'true');
+                body.prepend(canvas);
+                ctx = canvas.getContext('2d');
+                bats = [];
+                resize();
+                if (reduceMotionQuery.matches) return; // Still bats, no flying
+                lastTime = performance.now();
+                rafId = requestAnimationFrame(step);
+            }
+
+            function stop() {
+                cancelAnimationFrame(rafId);
+                canvas?.remove();
+                canvas = ctx = null;
+            }
+
+            window.addEventListener('resize', resize);
+            reduceMotionQuery.addEventListener?.('change', () => {
+                if (!body.classList.contains('halloween-mode')) return;
+                stop();
+                start();
+            });
+            return { start, stop };
+        })();
+
         function applyTheme(theme) {
             if (theme === 'starwars') spaceBattle.start(); else spaceBattle.stop();
             if (theme === 'snowy') snowfall.start(); else snowfall.stop();
+            if (theme === 'halloween') batFlock.start(); else batFlock.stop();
             body.classList.remove(...themeClasses);
             if (theme !== 'dark') body.classList.add(theme + '-mode');
             themeOptions.forEach(option => option.setAttribute('aria-checked', String(option.dataset.theme === theme)));
@@ -423,7 +545,7 @@
         if (localStorage.getItem('theme') === 'goth') localStorage.setItem('theme', 'hacker');
         // Themes offered in Settings for now. The others are hidden; a visitor who had one saved
         // sees Dark, and their choice is kept so it comes back if that theme is shown again.
-        const VISIBLE_THEMES = ['dark', 'starwars', 'snowy', 'pink', 'hacker'];
+        const VISIBLE_THEMES = ['dark', 'starwars', 'snowy', 'halloween', 'pink', 'hacker'];
         themeOptions.forEach(option => { option.hidden = !VISIBLE_THEMES.includes(option.dataset.theme); });
         const savedTheme = localStorage.getItem('theme') || 'dark';
         applyTheme(VISIBLE_THEMES.includes(savedTheme) ? savedTheme : 'dark');
