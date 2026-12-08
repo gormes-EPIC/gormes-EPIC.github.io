@@ -44,7 +44,7 @@ To add to a binary tree, you place the node so that it is to the left of nodes i
 
 As an example, add the following items **in order** to a binary search tree: 10, 17, 19, 8, 9, 2
 
-<img src="/assets/dsa/tree-notes-figure-10.png">
+<code-stepper example="bst-insert"></code-stepper>
 
 ### Removing from a Binary Tree
 
@@ -55,7 +55,7 @@ There are three different ways to remove a node based on how many children it ha
 
 In the following tree, we will delete 2, then 8, then 10.
 
-<img src="/assets/dsa/tree-notes-figure-11.png">
+<code-stepper example="bst-remove"></code-stepper>
 
 ### Three Ways to Traverse a Binary Tree
 

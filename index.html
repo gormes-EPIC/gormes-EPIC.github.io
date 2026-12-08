@@ -2717,6 +2717,8 @@
 
             // --- Sort Stepper --- (see setUpSortSteppers() for the markdown to use)
             setUpSortSteppers(appDiv);
+            // --- Recursion Stepper --- (see setUpRecursionSteppers() for the markdown to use)
+            setUpRecursionSteppers(appDiv);
 
             // --- Flashcards --- (see setUpFlashcards() for the markdown to use)
             setUpFlashcards(appDiv);
@@ -2976,6 +2978,583 @@
                     bar.classList.toggle('is-swap', frame.kind === 'swap' && frame.active.includes(id));
                     bar.classList.toggle('is-sorted', frame.sorted.includes(id));
                 });
+                message.textContent = frame.msg;
+                count.textContent = `Step ${step + 1} of ${frames.length}`;
+                slider.value = step;
+                prevBtn.disabled = firstBtn.disabled = step === 0;
+                nextBtn.disabled = lastBtn.disabled = step === last;
+            }
+
+            slider.addEventListener('input', () => show(Number(slider.value)));
+            prevBtn.addEventListener('click', () => show(step - 1));
+            nextBtn.addEventListener('click', () => show(step + 1));
+            firstBtn.addEventListener('click', () => show(0));
+            lastBtn.addEventListener('click', () => show(last));
+            stepper.addEventListener('keydown', e => {
+                if (e.target === slider) return; // The slider handles its own arrow keys
+                const moves = { ArrowLeft: step - 1, ArrowRight: step + 1, Home: 0, End: last };
+                if (!(e.key in moves)) return;
+                e.preventDefault();
+                show(moves[e.key]);
+            });
+            show(0);
+            return stepper;
+        }
+
+        // --- CODE STEPPERS (recursion and data structures) ---
+        // Each shows code with the running line highlighted, next to a panel that shows what the code
+        // is doing, one step at a time. STEPPER_EXAMPLES holds every example: its code lines, a panel
+        // ('frames' = the call stack, 'stack', 'queue', or 'array'), and steps(n), which returns frames.
+        //   - Recursion: <recursion-stepper example="factorial" n="4"> (factorial, fibonacci). Built with
+        //     recursionTracer(); frames are { line, msg, stack: [{ label, vars, note, line, kind }] }.
+        //   - Data structures: <code-stepper example="stack-basics"> (stack-basics, queue-basics,
+        //     circular-queue, postfix). Frames are { line, msg, items or slots, vars, mark, output, ... }.
+        //   language: null shows plain-English steps instead of highlighted Java.
+        function recursionTracer(firstNote) {
+            const frames = [];
+            const stack = [{ label: 'main', vars: '', note: firstNote, line: null, kind: 'waiting' }];
+            const top = () => stack[stack.length - 1];
+            return {
+                frames,
+                snap(msg) {
+                    frames.push({ line: top().line, msg, stack: stack.map(frame => ({ ...frame })) });
+                },
+                push(label, vars) {
+                    top().kind = 'waiting';
+                    const frame = { label, vars, note: '', line: 0, kind: 'active' };
+                    stack.push(frame);
+                    return frame;
+                },
+                pop() {
+                    stack.pop();
+                    top().kind = top().label === 'main' ? 'waiting' : 'active';
+                },
+                main: stack[0]
+            };
+        }
+
+        const STEPPER_EXAMPLES = {
+            factorial: {
+                name: 'factorial',
+                maxN: 6,
+                code: [
+                    'public static int factorial(int n) {',
+                    '    if (n == 0) {',
+                    '        return 1;                    // base case',
+                    '    } else {',
+                    '        return n * factorial(n - 1); // recursive case',
+                    '    }',
+                    '}'
+                ],
+                steps(n) {
+                    const t = recursionTracer(`calls factorial(${n})`);
+                    t.frames.push({ line: null, msg: `main calls factorial(${n}).`, stack: [{ ...t.main }] });
+                    function call(k) {
+                        const f = t.push(`factorial(${k})`, `n = ${k}`);
+                        t.snap(`factorial(${k}) is called. Java pushes a new frame on top of the stack, with its own n = ${k}.`);
+                        f.line = 1;
+                        t.snap(k === 0 ? 'Line 2: is n == 0? Yes!' : `Line 2: is n == 0? No, n is ${k}, so go to the else.`);
+                        let result;
+                        if (k === 0) {
+                            f.line = 2; result = 1; f.kind = 'return'; f.note = 'returns 1';
+                            t.snap('Line 3: the base case. factorial(0) returns 1 without calling anything else.');
+                        } else {
+                            f.line = 4; f.note = `waiting for factorial(${k - 1})`;
+                            t.snap(`Line 5: factorial(${k}) needs factorial(${k - 1}) before it can multiply, so it pauses here and calls it.`);
+                            const value = call(k - 1);
+                            result = k * value;
+                            f.kind = 'return'; f.note = `returns ${k} * ${value} = ${result}`;
+                            t.snap(`factorial(${k - 1}) returned ${value} and was popped off. factorial(${k}) picks up where it paused on line 5: ${k} * ${value} = ${result}.`);
+                        }
+                        t.pop();
+                        return result;
+                    }
+                    const answer = call(n);
+                    t.main.note = `got ${answer}`;
+                    t.snap(`factorial(${n}) returned ${answer} and was popped off. The stack is back to just main.`);
+                    return t.frames;
+                }
+            },
+            fibonacci: {
+                name: 'fibonacci',
+                maxN: 5,
+                code: [
+                    'public static int fibonacci(int n) {',
+                    '    if (n == 0) {        // f(0) = 0',
+                    '        return 0;',
+                    '    } else if (n == 1) { // f(1) = 1',
+                    '        return 1;',
+                    '    }',
+                    '    return fibonacci(n - 1) + fibonacci(n - 2);',
+                    '}'
+                ],
+                steps(n) {
+                    const t = recursionTracer(`calls fibonacci(${n})`);
+                    t.frames.push({ line: null, msg: `main calls fibonacci(${n}).`, stack: [{ ...t.main }] });
+                    function call(k) {
+                        const f = t.push(`fibonacci(${k})`, `n = ${k}`);
+                        t.snap(`fibonacci(${k}) is called. Java pushes a new frame on top of the stack, with its own n = ${k}.`);
+                        f.line = 1;
+                        t.snap(k === 0 ? 'Line 2: is n == 0? Yes!' : `Line 2: is n == 0? No, n is ${k}.`);
+                        if (k === 0) {
+                            f.line = 2; f.kind = 'return'; f.note = 'returns 0';
+                            t.snap('Line 3: a base case. fibonacci(0) returns 0.');
+                            t.pop();
+                            return 0;
+                        }
+                        f.line = 3;
+                        t.snap(k === 1 ? 'Line 4: is n == 1? Yes!' : `Line 4: is n == 1? No, n is ${k}.`);
+                        if (k === 1) {
+                            f.line = 4; f.kind = 'return'; f.note = 'returns 1';
+                            t.snap('Line 5: a base case. fibonacci(1) returns 1.');
+                            t.pop();
+                            return 1;
+                        }
+                        f.line = 6; f.note = `waiting for fibonacci(${k - 1})`;
+                        t.snap(`Line 7: fibonacci(${k}) needs two answers. It pauses and calls fibonacci(${k - 1}) first.`);
+                        const a = call(k - 1);
+                        f.note = `${a} + waiting for fibonacci(${k - 2})`;
+                        t.snap(`fibonacci(${k - 1}) returned ${a} and was popped off. Still on line 7, fibonacci(${k}) now calls fibonacci(${k - 2}).`);
+                        const b = call(k - 2);
+                        f.kind = 'return'; f.note = `returns ${a} + ${b} = ${a + b}`;
+                        t.snap(`fibonacci(${k - 2}) returned ${b} and was popped off. fibonacci(${k}) adds them on line 7: ${a} + ${b} = ${a + b}.`);
+                        t.pop();
+                        return a + b;
+                    }
+                    const answer = call(n);
+                    t.main.note = `got ${answer}`;
+                    t.snap(`fibonacci(${n}) returned ${answer} and was popped off. The stack is back to just main.`);
+                    return t.frames;
+                }
+            },
+            // --- Data structure examples (Stack and Queue Notes) ---
+            'stack-basics': {
+                name: 'Stack basics',
+                panel: 'stack',
+                panelTitle: 'The stack',
+                code: [
+                    'Stack<Integer> stack = new Stack<>();',
+                    'stack.push(5);',
+                    'stack.push(8);',
+                    'stack.push(2);',
+                    'int top = stack.pop();',
+                    'stack.push(7);',
+                    'int look = stack.peek();',
+                    'System.out.println(stack);'
+                ],
+                steps() {
+                    const f = [];
+                    const vars = {};
+                    const add = (line, items, msg, extra = {}) => f.push({ line, msg, items: [...items], vars: { ...vars }, ...extra });
+                    add(null, [], 'Press Next to run the code one line at a time.');
+                    add(0, [], 'Line 1 makes an empty stack.');
+                    add(1, [5], 'Line 2: push puts 5 on the top. It\'s the only item, so it\'s also the bottom.', { mark: 'new' });
+                    add(2, [5, 8], 'Line 3: push puts 8 on top of the 5.', { mark: 'new' });
+                    add(3, [5, 8, 2], 'Line 4: push puts 2 on top. Only the top is easy to reach.', { mark: 'new' });
+                    vars.top = 2;
+                    add(4, [5, 8], 'Line 5: pop takes the top item, 2, off the stack and gives it back. Last in, first out!');
+                    add(5, [5, 8, 7], 'Line 6: push puts 7 on top, where the 2 used to be.', { mark: 'new' });
+                    vars.look = 7;
+                    add(6, [5, 8, 7], 'Line 7: peek gives back the top item, 7, but leaves it on the stack.', { mark: 'peek' });
+                    add(7, [5, 8, 7], 'Line 8 prints the stack from the bottom to the top.', { output: '[5, 8, 7]' });
+                    return f;
+                }
+            },
+            'queue-basics': {
+                name: 'Queue basics',
+                panel: 'queue',
+                panelTitle: 'The queue',
+                code: [
+                    'Queue<String> line = new LinkedList<>();',
+                    'line.add("Ana");',
+                    'line.add("Ben");',
+                    'line.add("Cy");',
+                    'String next = line.remove();',
+                    'line.add("Dee");',
+                    'String first = line.peek();',
+                    'System.out.println(line);'
+                ],
+                steps() {
+                    const f = [];
+                    const vars = {};
+                    const add = (line, items, msg, extra = {}) => f.push({ line, msg, items: [...items], vars: { ...vars }, ...extra });
+                    add(null, [], 'Press Next to run the code one line at a time.');
+                    add(0, [], 'Line 1 makes an empty queue. Queue is an interface, so LinkedList does the work.');
+                    add(1, ['Ana'], 'Line 2: add puts "Ana" at the back of the line. She\'s also at the front, since she\'s alone.', { mark: 'back' });
+                    add(2, ['Ana', 'Ben'], 'Line 3: "Ben" joins at the back.', { mark: 'back' });
+                    add(3, ['Ana', 'Ben', 'Cy'], 'Line 4: "Cy" joins at the back.', { mark: 'back' });
+                    vars.next = '"Ana"';
+                    add(4, ['Ben', 'Cy'], 'Line 5: remove takes "Ana" from the front. She got there first, so she leaves first. First in, first out!');
+                    add(5, ['Ben', 'Cy', 'Dee'], 'Line 6: "Dee" joins at the back.', { mark: 'back' });
+                    vars.first = '"Ben"';
+                    add(6, ['Ben', 'Cy', 'Dee'], 'Line 7: peek gives back the front item, "Ben", but leaves him in line.', { mark: 'front' });
+                    add(7, ['Ben', 'Cy', 'Dee'], 'Line 8 prints the queue from the front to the back.', { output: '[Ben, Cy, Dee]' });
+                    return f;
+                }
+            },
+            'circular-queue': {
+                name: 'A queue in a circular array',
+                panel: 'array',
+                panelTitle: 'The array inside the queue',
+                code: [
+                    'Queue q = new Queue();   // an array with room for 4',
+                    'q.add(3);',
+                    'q.add(6);',
+                    'q.add(9);',
+                    'q.remove();',
+                    'q.remove();',
+                    'q.add(4);',
+                    'q.add(1);',
+                    'q.add(8);'
+                ],
+                steps() {
+                    const f = [];
+                    const data = [null, null, null, null];
+                    const used = [false, false, false, false];
+                    let front = 0, count = 0;
+                    const add = (line, msg, extra = {}) => f.push({ line, msg, slots: [...data], used: [...used], front, count, vars: { front, count }, ...extra });
+                    add(null, 'Press Next. Watch front and count: nothing ever shifts over.');
+                    add(0, 'Line 1 makes the queue: an empty array with room for 4, front = 0, and count = 0.');
+                    const enqueue = (line, value, note = '') => {
+                        const index = (front + count) % data.length;
+                        data[index] = value; used[index] = true; count++;
+                        add(line, `add(${value}) goes in the spot after the back: (front + count) % 4 = (${front} + ${count - 1}) % 4 = ${index}.${note}`, { mark: index });
+                    };
+                    const dequeue = (line) => {
+                        const value = data[front];
+                        used[front] = false;
+                        const old = front;
+                        front = (front + 1) % data.length; count--;
+                        add(line, `remove() returns ${value} from index ${old}, the front. Nothing shifts: front just moves to ${front}. (The old ${value} stays in the array, but it doesn't count anymore.)`, { removed: old });
+                    };
+                    enqueue(1, 3); enqueue(2, 6); enqueue(3, 9);
+                    dequeue(4); dequeue(5);
+                    enqueue(6, 4, ' That\'s the last spot in the array.');
+                    enqueue(7, 1, ' The % wraps it around to the start!');
+                    enqueue(8, 8, ' Now the array is full. The next add would have to make a bigger array.');
+                    return f;
+                }
+            },
+            'postfix': {
+                name: 'Evaluating postfix',
+                panel: 'stack',
+                panelTitle: 'The stack',
+                language: null,
+                code: [
+                    'for each token, left to right:',
+                    '    if the token is a number:',
+                    '        push it',
+                    '    otherwise (it\'s an operator):',
+                    '        pop the right side, then pop the left side',
+                    '        push (left operator right)',
+                    'at the end, pop the answer'
+                ],
+                steps() {
+                    const tokens = '7 2 + 9 / 3 5 * -'.split(' ');
+                    const f = [];
+                    const stack = [];
+                    const add = (line, msg, tokenIndex, extra = {}) => f.push({ line, msg, items: [...stack], vars: extra.vars || {}, tokens, tokenIndex, ...extra });
+                    add(null, 'Evaluate 7 2 + 9 / 3 5 * - with a stack. Press Next.', -1);
+                    const ops = { '+': (a, b) => a + b, '-': (a, b) => a - b, '*': (a, b) => a * b, '/': (a, b) => Math.trunc(a / b) };
+                    tokens.forEach((token, i) => {
+                        if (!(token in ops)) {
+                            stack.push(Number(token));
+                            add(2, `Read ${token}. It's a number, so push it.`, i, { mark: 'new' });
+                            return;
+                        }
+                        const right = stack.pop();
+                        const left = stack.pop();
+                        add(4, `Read ${token}. It's an operator, so pop two numbers. The first one popped, ${right}, is the RIGHT side. Then ${left} is the left side.`, i, { vars: { left, right } });
+                        const result = ops[token](left, right);
+                        stack.push(result);
+                        add(5, `Push ${left} ${token} ${right} = ${result}.`, i, { mark: 'new', vars: { left, right } });
+                    });
+                    const answer = stack.pop();
+                    add(6, `No tokens left. Pop the last number: the answer is ${answer}.`, tokens.length, { vars: { answer } });
+                    return f;
+                }
+            },
+            'bst-insert': {
+                name: 'Adding to a binary search tree',
+                panel: 'tree',
+                panelTitle: 'The tree',
+                language: null,
+                hideCode: true, // just the tree, no steps panel on the left
+                code: [
+                    'for each value, in order:',
+                    '    if the tree is empty:',
+                    '        the value becomes the root',
+                    '    otherwise, start at the root:',
+                    '        if value <= this node, look left',
+                    '        otherwise, look right',
+                    '        if that spot is empty, put the value there',
+                    '        if not, move down to that node and repeat'
+                ],
+                steps() {
+                    const values = [10, 17, 19, 8, 9, 2];
+                    // Build the finished tree first, so every node has a fixed spot: x from its
+                    // in-order position, y from its depth. Nodes don't jump around as the tree grows.
+                    const kids = {};
+                    let root = null;
+                    const depthOf = {};
+                    values.forEach(v => {
+                        kids[v] = { left: null, right: null };
+                        if (root === null) { root = v; depthOf[v] = 0; return; }
+                        let node = root;
+                        for (;;) {
+                            const side = v <= node ? 'left' : 'right';
+                            if (kids[node][side] === null) { kids[node][side] = v; depthOf[v] = depthOf[node] + 1; break; }
+                            node = kids[node][side];
+                        }
+                    });
+                    const order = [];
+                    const walk = v => { if (v === null) return; walk(kids[v].left); order.push(v); walk(kids[v].right); };
+                    walk(root);
+                    const layout = {};
+                    order.forEach((v, i) => { layout[v] = { x: i, depth: depthOf[v] }; });
+
+                    const f = [];
+                    const placed = []; // { value, parent }
+                    const add = (line, msg, tokenIndex, extra = {}) => f.push({
+                        line, msg, tokens: values.map(String), tokenIndex,
+                        nodes: placed.map(n => ({ ...n, ...layout[n.value] })), columns: order.length, ...extra
+                    });
+                    add(null, `Add ${values.join(', ')} to an empty binary search tree, in that order. Press Next.`, -1);
+                    const tree = {};
+                    let top = null;
+                    values.forEach((v, i) => {
+                        if (top === null) {
+                            add(1, `Next value: ${v}. The tree is empty...`, i);
+                            top = v; tree[v] = { left: null, right: null }; placed.push({ value: v, parent: null });
+                            add(2, `...so ${v} becomes the root.`, i, { mark: v });
+                            return;
+                        }
+                        const path = [top];
+                        let node = top;
+                        add(3, `Next value: ${v}. Start at the root, ${top}.`, i, { current: node, path: [...path] });
+                        for (;;) {
+                            const goLeft = v <= node;
+                            const side = goLeft ? 'left' : 'right';
+                            add(goLeft ? 4 : 5, goLeft ? `${v} ≤ ${node}, so look left.` : `${v} > ${node}, so look right.`, i, { current: node, path: [...path] });
+                            const child = tree[node][side];
+                            if (child === null) {
+                                tree[node][side] = v; tree[v] = { left: null, right: null }; placed.push({ value: v, parent: node });
+                                add(6, `The ${side} spot under ${node} is empty, so ${v} goes there.`, i, { mark: v, path: [...path] });
+                                break;
+                            }
+                            add(7, `${child} is already there, so move down to ${child} and compare again.`, i, { current: child, path: [...path, child] });
+                            node = child;
+                            path.push(child);
+                        }
+                    });
+                    add(null, `Done! Reading it in order (left, root, right) gives ${order.join(', ')}: sorted.`, values.length);
+                    return f;
+                }
+            },
+            'bst-remove': {
+                name: 'Removing from a binary search tree',
+                panel: 'tree',
+                panelTitle: 'The tree',
+                language: null,
+                hideCode: true,
+                code: [],
+                steps() {
+                    // The tree from the bst-insert example. Each node keeps its x (its in-order spot),
+                    // which never changes when you remove, since the order stays the same.
+                    const tree = { 10: [8, 17], 8: [2, 9], 17: [null, 19], 2: [null, null], 9: [null, null], 19: [null, null] };
+                    const column = { 2: 0, 8: 1, 9: 2, 10: 3, 17: 4, 19: 5 };
+                    let root = 10;
+                    let loose = null; // a cut-off subtree waiting to be put back: { value, depth }
+                    const removals = [2, 8, 10];
+                    const f = [];
+                    const snapshot = () => {
+                        const nodes = [];
+                        const walk = (v, parent, depth) => {
+                            if (v === null) return;
+                            nodes.push({ value: v, parent, x: column[v], depth });
+                            walk(tree[v][0], v, depth + 1);
+                            walk(tree[v][1], v, depth + 1);
+                        };
+                        walk(root, null, 0);
+                        if (loose) walk(loose.value, null, loose.depth);
+                        return nodes;
+                    };
+                    const add = (msg, tokenIndex, extra = {}) => f.push({
+                        line: null, msg, tokens: removals.map(v => `remove ${v}`), tokenIndex, nodes: snapshot(), columns: 6, ...extra
+                    });
+                    add('Start with the tree from above. Remove 2, then 8, then 10. Press Next.', -1);
+
+                    add('2 has no children...', 0, { remove: 2 });
+                    tree[8][0] = null; delete tree[2];
+                    add('...so just delete it.', 0);
+
+                    add('8 has one child, 9...', 1, { remove: 8 });
+                    tree[10][0] = 9; delete tree[8];
+                    add('...so delete 8 and move 9 up into its spot. 9 is still less than 10, so it\'s still on the correct side.', 1, { mark: 9 });
+
+                    add('10 has two children, 9 and 17...', 2, { remove: 10 });
+                    root = 9; loose = { value: 17, depth: 1 }; delete tree[10];
+                    add('...so delete 10. Its left subtree (just 9) moves up to become the root. The right subtree (17 and 19) is cut off for now.', 2, { mark: 9 });
+                    add('Put the right subtree back in, the same way you add a value: 17 > 9, so look right. That spot is empty...', 2, { current: 9, path: [9] });
+                    tree[9][1] = 17; loose = null;
+                    add('...so 17 goes there, and 19 comes along with it.', 2, { mark: 17, path: [9] });
+                    add('Done! It\'s still a binary search tree: in order, it gives 9, 17, 19.', removals.length);
+                    return f;
+                }
+            }
+        };
+
+
+        // <recursion-stepper example="factorial" n="4"> and <code-stepper example="stack-basics"> both
+        // make a code stepper (own line, blank lines around). See STEPPER_EXAMPLES for the examples.
+        function setUpRecursionSteppers(root) {
+            root.querySelectorAll('.markdown-body recursion-stepper, .markdown-body code-stepper').forEach(placeholder => {
+                const example = STEPPER_EXAMPLES[(placeholder.getAttribute('example') || '').trim().toLowerCase()];
+                if (!example) return;
+                const n = Math.max(0, Math.min(example.maxN ?? 0, parseInt(placeholder.getAttribute('n'), 10) || 3));
+                // marked wraps the tag in a <p>. Replace that too, since a <div> can't go inside a <p>.
+                const parent = placeholder.parentElement;
+                const target = parent?.tagName === 'P' && parent.childNodes.length === 1 ? parent : placeholder;
+                target.replaceWith(createRecursionStepper(example, n));
+            });
+        }
+
+        const escapeStepperText = text => String(text).replace(/[&<>]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[ch]));
+
+        function stepperVarsHTML(vars) {
+            const entries = Object.entries(vars || {});
+            if (!entries.length) return '';
+            return `<div class="rec-vars">${entries.map(([name, value]) =>
+                `<span class="rec-var"><code>${escapeStepperText(name)} = ${escapeStepperText(value)}</code></span>`).join('')}</div>`;
+        }
+
+        // The right-hand panel for each kind of example.
+        const STEPPER_PANELS = {
+            // The call stack: one frame per method call, newest on top.
+            frames: (frame) => [...frame.stack].reverse().map(f => `
+                <div class="rec-frame is-${f.kind}">
+                    <div class="rec-frame-head"><strong>${escapeStepperText(f.label)}</strong>${f.vars ? `<span class="rec-frame-vars">${escapeStepperText(f.vars)}</span>` : ''}</div>
+                    <div class="rec-frame-note">${f.line !== null && f.line !== undefined ? `line ${f.line + 1}` : ''}${f.line !== null && f.line !== undefined && f.note ? ' · ' : ''}${escapeStepperText(f.note || '')}</div>
+                </div>`).join(''),
+            // A stack of values, top first.
+            stack: (frame) => {
+                const tokens = frame.tokens ? `<div class="ds-tokens">${frame.tokens.map((token, i) =>
+                    `<span class="ds-token${i === frame.tokenIndex ? ' is-current' : i < frame.tokenIndex ? ' is-done' : ''}">${escapeStepperText(token)}</span>`).join('')}</div>` : '';
+                const items = frame.items.length
+                    ? [...frame.items].reverse().map((item, i) => `
+                        <div class="ds-item${i === 0 && frame.mark ? ` is-${frame.mark}` : ''}">${escapeStepperText(item)}${i === 0 ? '<span class="ds-tag">top</span>' : ''}</div>`).join('')
+                    : '<div class="ds-empty">(empty)</div>';
+                return `${tokens}<div class="ds-stack">${items}</div>${stepperVarsHTML(frame.vars)}${frame.output ? `<div class="ds-output">Prints: <code>${escapeStepperText(frame.output)}</code></div>` : ''}`;
+            },
+            // A queue of values, front on the left.
+            queue: (frame) => {
+                const last = frame.items.length - 1;
+                const items = frame.items.length
+                    ? frame.items.map((item, i) => `
+                        <div class="ds-item${(frame.mark === 'back' && i === last) || (frame.mark === 'front' && i === 0) ? ` is-${frame.mark === 'back' ? 'new' : 'peek'}` : ''}">${escapeStepperText(item)}${i === 0 ? '<span class="ds-tag ds-tag-front">front</span>' : ''}${i === last ? '<span class="ds-tag ds-tag-back">back</span>' : ''}</div>`).join('')
+                    : '<div class="ds-empty">(empty)</div>';
+                return `<div class="ds-queue">${items}</div>${stepperVarsHTML(frame.vars)}${frame.output ? `<div class="ds-output">Prints: <code>${escapeStepperText(frame.output)}</code></div>` : ''}`;
+            },
+            // A binary tree drawn as an SVG. Each node has a fixed x (column) and depth.
+            tree: (frame) => {
+                const gapX = 46, gapY = 58, r = 17, pad = 22;
+                const pos = n => ({ x: pad + n.x * gapX, y: pad + n.depth * gapY });
+                const byValue = Object.fromEntries(frame.nodes.map(n => [n.value, n]));
+                const onPath = new Set(frame.path || []);
+                const depth = Math.max(0, ...frame.nodes.map(n => n.depth));
+                const width = pad * 2 + (frame.columns - 1) * gapX;
+                const height = pad * 2 + Math.max(depth, 2) * gapY;
+                const edges = frame.nodes.filter(n => n.parent !== null).map(n => {
+                    const a = pos(byValue[n.parent]), b = pos(n);
+                    const lit = onPath.has(n.parent) && (onPath.has(n.value) || frame.mark === n.value);
+                    return `<line class="tree-edge${lit ? ' is-path' : ''}" x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}"></line>`;
+                }).join('');
+                const nodes = frame.nodes.map(n => {
+                    const p = pos(n);
+                    const state = n.value === frame.remove ? ' is-remove' : n.value === frame.mark ? ' is-new' : n.value === frame.current ? ' is-current' : onPath.has(n.value) ? ' is-path' : '';
+                    return `<g class="tree-node${state}"><circle cx="${p.x}" cy="${p.y}" r="${r}"></circle><text x="${p.x}" y="${p.y}">${escapeStepperText(n.value)}</text></g>`;
+                }).join('');
+                const tokens = `<div class="ds-tokens">${frame.tokens.map((token, i) =>
+                    `<span class="ds-token${i === frame.tokenIndex ? ' is-current' : i < frame.tokenIndex ? ' is-done' : ''}">${escapeStepperText(token)}</span>`).join('')}</div>`;
+                return `${tokens}<div class="ds-tree">${frame.nodes.length ? '' : '<div class="ds-empty">(empty tree)</div>'}<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="The tree so far">${edges}${nodes}</svg></div>`;
+            },
+            // The array inside a circular queue, with front and back marked.
+            array: (frame) => {
+                const back = frame.count ? (frame.front + frame.count - 1) % frame.slots.length : -1;
+                return `<div class="ds-array">${frame.slots.map((value, i) => `
+                    <div class="ds-slot${frame.used[i] ? ' is-used' : ''}${frame.mark === i ? ' is-new' : ''}${frame.removed === i ? ' is-removed' : ''}">
+                        <div class="ds-slot-value">${value === null ? '&nbsp;' : escapeStepperText(value)}</div>
+                        <div class="ds-slot-index">${i}</div>
+                        <div class="ds-slot-tags">${i === frame.front && frame.count ? '<span class="ds-tag">front</span>' : ''}${i === back ? '<span class="ds-tag">back</span>' : ''}</div>
+                    </div>`).join('')}</div>${stepperVarsHTML(frame.vars)}`;
+            }
+        };
+
+        function createRecursionStepper(example, n) {
+            const frames = example.steps(n);
+            const last = frames.length - 1;
+            const panel = example.panel || 'frames';
+            const minHeight = panel === 'frames' ? `${Math.max(...frames.map(frame => frame.stack.length)) * 3.6}rem`
+                : panel === 'stack' ? `${Math.max(1, ...frames.map(frame => frame.items.length)) * 2.6 + (frames[0].tokens ? 3 : 0) + 3}rem` : 'auto';
+            const legend = panel === 'frames'
+                ? '<span><i class="rec-key-active"></i>Running</span><span><i class="rec-key-waiting"></i>Paused, waiting</span><span><i class="rec-key-return"></i>Returning</span>'
+                : '';
+            const title = example.panelTitle || 'Call stack <span class="rec-top-hint">(top is running)</span>';
+            const stepper = document.createElement('div');
+            stepper.className = `sort-stepper rec-stepper rec-panel-${panel}${example.hideCode ? ' rec-no-code' : ''}`;
+            stepper.tabIndex = 0; // So the arrow keys work after clicking on it
+            stepper.setAttribute('role', 'region');
+            stepper.setAttribute('aria-label', `${example.panel ? example.name : `${example.name}(${n})`}, step by step`);
+            stepper.innerHTML = `
+                <div class="rec-panels">
+                    <div class="rec-code-panel"${example.hideCode ? ' hidden' : ''}>
+                        <div class="rec-panel-title">${example.language === null ? 'Steps' : 'Code'}</div>
+                        <pre class="rec-code"><code>${example.code.map((line, i) =>
+                            `<span class="rec-line" data-line="${i}"><span class="rec-line-number">${i + 1}</span><span class="rec-line-text">${escapeStepperText(line)}</span></span>`).join('')}</code></pre>
+                    </div>
+                    <div class="rec-stack-panel">
+                        <div class="rec-panel-title">${example.panelTitle ? escapeStepperText(example.panelTitle) : title}</div>
+                        <div class="rec-stack" style="min-height: ${minHeight}"></div>
+                    </div>
+                </div>
+                <p class="sort-message" aria-live="polite"></p>
+                <div class="sort-controls">
+                    <button type="button" class="btn sort-first" aria-label="First step">⏮</button>
+                    <button type="button" class="btn sort-prev">← Back</button>
+                    <input type="range" class="sort-slider" min="0" max="${last}" value="0" aria-label="Step">
+                    <button type="button" class="btn sort-next">Next →</button>
+                    <button type="button" class="btn sort-last" aria-label="Last step">⏭</button>
+                </div>
+                <div class="sort-footer">
+                    <span class="sort-step-count"></span>
+                    <span class="sort-legend">${legend}</span>
+                </div>`;
+
+            // Color the code once highlight.js is loaded (the page has Java code, so it usually is).
+            if (example.language !== null && !example.hideCode) {
+                loadHighlightJs().then(hljs => {
+                    stepper.querySelectorAll('.rec-line-text').forEach(el => {
+                        el.innerHTML = hljs.highlight(el.textContent, { language: example.language || 'java' }).value;
+                    });
+                }).catch(() => {});
+            }
+
+            const lines = [...stepper.querySelectorAll('.rec-line')];
+            const stackEl = stepper.querySelector('.rec-stack');
+            const slider = stepper.querySelector('.sort-slider');
+            const message = stepper.querySelector('.sort-message');
+            const count = stepper.querySelector('.sort-step-count');
+            const prevBtn = stepper.querySelector('.sort-prev');
+            const nextBtn = stepper.querySelector('.sort-next');
+            const firstBtn = stepper.querySelector('.sort-first');
+            const lastBtn = stepper.querySelector('.sort-last');
+            let step = 0;
+
+            function show(i) {
+                step = Math.max(0, Math.min(last, i));
+                const frame = frames[step];
+                lines.forEach((line, index) => line.classList.toggle('is-current', index === frame.line));
+                stackEl.innerHTML = STEPPER_PANELS[panel](frame);
                 message.textContent = frame.msg;
                 count.textContent = `Step ${step + 1} of ${frames.length}`;
                 slider.value = step;

@@ -47,7 +47,7 @@ const lastUpdated = {
     "Data-Structures-and-Algorithms/Reverse-Polish-Notation-Lab": "2026-11-19",
     "Data-Structures-and-Algorithms/Stack-and-Queue-Exercises": "2026-12-08",
     "Data-Structures-and-Algorithms/Stack-and-Queue-Lab": "2026-11-30",
-    "Data-Structures-and-Algorithms/Stack-and-Queue-Notes": "2026-11-19",
+    "Data-Structures-and-Algorithms/Stack-and-Queue-Notes": "2026-12-08",
     "Data-Structures-and-Algorithms/State-of-the-Art": "2026-12-02",
     "Data-Structures-and-Algorithms/Theme-Park-Line-Simulator-Optional-Lab": "2026-12-01",
     "Data-Structures-and-Algorithms/Theme-Park-Simulation": "2026-05-19",

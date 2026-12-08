@@ -3807,3 +3807,97 @@ body.no-glossary .glossary-term { text-decoration: none; cursor: inherit; backgr
     .glossary-term { text-decoration: none; background: none; }
     #glossary-tip { display: none !important; }
 }
+
+/* --- Recursion Stepper (<recursion-stepper example="factorial" n="4">; createRecursionStepper()) --- */
+.rec-panels { display: grid; grid-template-columns: minmax(0, 1fr) minmax(13rem, 18rem); gap: 1rem; align-items: start; }
+@media (max-width: 700px) { .rec-panels { grid-template-columns: 1fr; } }
+.rec-panel-title { font-weight: 700; font-size: 0.85rem; margin-bottom: 0.4rem; opacity: 0.85; }
+.rec-top-hint { font-weight: 400; opacity: 0.75; }
+.markdown-body pre.rec-code { margin: 0; padding: 0.6rem 0; overflow-x: auto; font-size: 0.85rem; }
+.rec-code code { display: block; padding: 0; }
+.rec-line { display: block; padding: 0 0.75rem 0 0; border-left: 3px solid transparent; white-space: pre; }
+.rec-line-number { display: inline-block; width: 2.2em; padding-right: 0.8em; text-align: right; opacity: 0.45; user-select: none; }
+.rec-line.is-current { background: color-mix(in srgb, var(--primary) 28%, transparent); border-left-color: var(--primary); }
+.rec-line.is-current .rec-line-number { opacity: 1; }
+.rec-stack { display: flex; flex-direction: column; justify-content: flex-end; gap: 0.35rem; }
+.rec-frame {
+    padding: 0.35rem 0.6rem;
+    border: 1px solid var(--border);
+    border-left-width: 4px;
+    border-radius: 6px;
+    background: var(--surface);
+    font-size: 0.85rem;
+}
+.rec-frame-head { display: flex; justify-content: space-between; gap: 0.5rem; font-family: monospace; font-size: 0.9rem; }
+.rec-frame-vars { opacity: 0.8; }
+.rec-frame-note { opacity: 0.85; min-height: 1.2em; }
+.rec-frame.is-active, .rec-legend .rec-key-active { border-color: var(--primary); }
+.rec-frame.is-active { box-shadow: 0 0 0 1px var(--primary); }
+.rec-frame.is-waiting { opacity: 0.7; }
+.rec-frame.is-return { border-color: var(--badge-exercise-text); box-shadow: 0 0 0 1px var(--badge-exercise-text); }
+.sort-legend .rec-key-active { background: var(--primary); }
+.sort-legend .rec-key-waiting { background: var(--border); }
+.sort-legend .rec-key-return { background: var(--badge-exercise-text); }
+
+/* Data structure panels for code steppers (<code-stepper example="stack-basics">) */
+.ds-stack { display: flex; flex-direction: column; align-items: center; gap: 0.3rem; }
+.ds-queue { display: flex; gap: 0.3rem; align-items: flex-start; padding: 1.2rem 0; overflow-x: auto; }
+.ds-queue .ds-item { min-width: 3.6rem; padding: 0.4rem 0.5rem; flex: 0 0 auto; }
+.ds-item {
+    position: relative;
+    min-width: 4.5rem;
+    padding: 0.4rem 0.8rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--surface);
+    font-family: monospace;
+    font-size: 1rem;
+    text-align: center;
+}
+.ds-stack .ds-item { width: 70%; }
+.ds-item.is-new { border-color: var(--badge-exercise-text); box-shadow: 0 0 0 1px var(--badge-exercise-text); }
+.ds-item.is-peek { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary); }
+.ds-tag { font-family: inherit; font-size: 0.7rem; font-weight: 700; opacity: 0.75; text-transform: uppercase; letter-spacing: 0.03em; }
+.ds-stack .ds-tag { position: absolute; right: 0.5rem; top: 50%; transform: translateY(-50%); }
+.ds-queue .ds-tag { position: absolute; left: 0; right: 0; }
+.ds-queue .ds-tag-front { top: -1.15rem; }
+.ds-queue .ds-tag-back { bottom: -1.15rem; }
+.ds-empty { opacity: 0.6; font-style: italic; text-align: center; padding: 0.5rem; }
+.ds-vars, .rec-vars { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.75rem; justify-content: center; }
+.rec-var code { font-size: 0.85rem; }
+.ds-output { margin-top: 0.5rem; text-align: center; font-size: 0.9rem; }
+.ds-tokens { display: flex; flex-wrap: wrap; gap: 0.25rem; justify-content: center; margin-bottom: 0.75rem; }
+.ds-token { min-width: 1.8rem; padding: 0.15rem 0.4rem; border: 1px solid var(--border); border-radius: 4px; font-family: monospace; text-align: center; }
+.ds-token.is-done { opacity: 0.45; }
+.ds-token.is-current { border-color: var(--primary); background: color-mix(in srgb, var(--primary) 28%, transparent); font-weight: 700; }
+.ds-array { display: flex; justify-content: center; gap: 0; padding-top: 0.5rem; }
+.ds-slot { width: 3.4rem; text-align: center; }
+.ds-slot-value {
+    margin-right: -1px;
+    padding: 0.5rem 0;
+    border: 1px solid var(--border);
+    font-family: monospace;
+    font-size: 1rem;
+    opacity: 0.35;
+}
+.ds-slot.is-used .ds-slot-value { opacity: 1; background: var(--surface); }
+.ds-slot.is-new .ds-slot-value { box-shadow: inset 0 0 0 2px var(--badge-exercise-text); }
+.ds-slot.is-removed .ds-slot-value { text-decoration: line-through; }
+.ds-slot-index { font-size: 0.75rem; opacity: 0.6; margin-top: 0.2rem; }
+.ds-slot-tags { display: flex; flex-direction: column; min-height: 2.2rem; }
+
+/* Tree panel in code steppers (bst-insert) */
+.ds-tree { position: relative; display: flex; justify-content: center; }
+.ds-tree svg { width: 100%; max-width: 20rem; height: auto; overflow: visible; }
+.ds-tree .ds-empty { position: absolute; top: 1rem; left: 0; right: 0; }
+.tree-edge { stroke: var(--border); stroke-width: 2; }
+.tree-edge.is-path { stroke: var(--primary); stroke-width: 3; }
+.tree-node circle { fill: var(--surface); stroke: var(--border); stroke-width: 2; }
+.tree-node text { fill: var(--text); font-family: monospace; font-size: 14px; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
+.tree-node.is-path circle { stroke: var(--primary); }
+.tree-node.is-current circle { stroke: var(--primary); stroke-width: 3; fill: color-mix(in srgb, var(--primary) 28%, var(--surface)); }
+.tree-node.is-new circle { stroke: var(--badge-exercise-text); stroke-width: 3; fill: color-mix(in srgb, var(--badge-exercise-text) 22%, var(--surface)); }
+.rec-no-code .rec-panels { grid-template-columns: minmax(0, 1fr); }
+.rec-no-code .ds-tree svg { max-width: 26rem; }
+.tree-node.is-remove circle { stroke: #e5534b; stroke-width: 3; fill: color-mix(in srgb, #e5534b 22%, var(--surface)); }
+.ds-token { white-space: nowrap; }

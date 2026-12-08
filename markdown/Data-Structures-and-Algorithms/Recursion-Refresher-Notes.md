@@ -85,6 +85,10 @@ public static int factorial(int n) {
 </div>
 </div>
 
+Step through `factorial(4)` to watch the **call stack**. Each call gets its own frame and its own `n`. The frames pile up until the base case, then each one is popped off as it returns.
+
+<recursion-stepper example="factorial" n="4"></recursion-stepper>
+
 ## What Happens Without a Base Case?
 
 ```java
@@ -116,19 +120,13 @@ public static int fibonacci(int n) {
 
 Each call makes **two** more calls, so the recursion tree branches:
 
-```mermaid
-graph TD
-    A["fib(4)"] --> B["fib(3)"]
-    A --> C["fib(2)"]
-    B --> D["fib(2)"]
-    B --> E["fib(1) = 1"]
-    C --> F["fib(1) = 1"]
-    C --> G["fib(0) = 0"]
-    D --> H["fib(1) = 1"]
-    D --> I["fib(0) = 0"]
-```
+<img src="/assets/dsa/recursion-fibonacci-tree.png" alt="The recursion tree for fib(4). fib(4) calls fib(3) and fib(2). fib(3) calls fib(2) and fib(1). Each fib(2) calls fib(1) and fib(0), the base cases, which return 1 and 0. The answers add back up: fib(2) = 1, fib(3) = 2, and fib(4) = 3. Both fib(2) calls are highlighted, because the same call is solved twice.">
 
 Notice `fib(2)` gets solved twice. As $n$ grows, this repeats a *lot* of work.
+
+Step through `fibonacci(4)` to see the same calls on the stack. A frame finishes its first call, `fibonacci(n - 1)`, before it starts the second one, `fibonacci(n - 2)`.
+
+<recursion-stepper example="fibonacci" n="4"></recursion-stepper>
 
 ## Divide and Conquer
 
