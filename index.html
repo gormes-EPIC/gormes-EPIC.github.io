@@ -61,6 +61,8 @@
                             </div>
                             <button type="button" class="style-option" role="checkbox" id="dyslexia-font-option"><span class="style-swatch style-icon">Aa</span>Dyslexia-friendly font</button>
                             <p class="settings-hint">Uses OpenDyslexic, a font with heavier bottoms on letters so b, d, p, and q are easier to tell apart.</p>
+                            <button type="button" class="style-option" role="checkbox" id="glossary-option"><span class="style-swatch style-icon">?</span>Vocabulary hints</button>
+                            <p class="settings-hint">Underlines vocabulary words. Point at one, or tap it, to see what it means.</p>
                         </section>
                         <section class="settings-section" role="tabpanel" data-section="labs" hidden>
                             <div class="style-menu-label">Open Labs In</div>
@@ -158,6 +160,7 @@
     <script src="js/tutorials.js"></script>
     <script src="js/whatsnew.js"></script>
     <script src="js/lastupdated.js"></script>
+    <script src="js/glossary.js"></script>
     <script src="assets/hex-error/hex-error.js"></script>
 
     <script>
@@ -619,6 +622,20 @@
             dyslexiaFontOption.setAttribute('aria-checked', String(on));
             window.dispatchEvent(new Event('resize'));
         }
+        // Vocabulary hints (glossary hover): on unless turned off. See setUpGlossary().
+        const glossaryOption = document.getElementById('glossary-option');
+        function glossaryHintsOn() {
+            return localStorage.getItem('glossaryHints') !== 'false';
+        }
+        function applyGlossaryHints() {
+            body.classList.toggle('no-glossary', !glossaryHintsOn());
+            glossaryOption.setAttribute('aria-checked', String(glossaryHintsOn()));
+            if (!glossaryHintsOn()) hideGlossaryTip();
+        }
+        glossaryOption.addEventListener('click', () => {
+            localStorage.setItem('glossaryHints', String(!glossaryHintsOn()));
+            applyGlossaryHints();
+        });
         textSizeSlider.addEventListener('input', () => {
             applyTextSize(textSizeSlider.value);
             localStorage.setItem('textSize', textSizeSlider.value);
@@ -4069,6 +4086,153 @@
             }
         }
 
+        // --- GLOSSARY HOVER (vocabulary hints) ---
+        // js/glossary.js (built by teacher-notes/glossary.py from each class's flashcards) lists every
+        // vocabulary word. The first time each word shows up on a page, it gets a dotted underline
+        // (.glossary-term), and pointing at it, focusing it, or tapping it shows the definition in
+        // #glossary-tip. Plain words match the page's text (plurals too); code words, like `ArrayList`,
+        // match inline code with exactly that text. A page only uses its own unit's words. Skipped on
+        // quiz pages so it doesn't give answers away.
+        const GLOSSARY_SKIP = '.glossary-skip, pre, code, a, h1, h2, h3, h4, h5, h6, button, summary, label, input, textarea, select, .flashcards, .drag-sort, .drag-order, .sort-stepper, .katex, .glossary-term, .standards-row, .last-updated, .tab-list';
+        const glossaryCache = {};
+
+        // Only the page's own unit's words, since a word can mean something else in another unit.
+        function getGlossaryMatchers(className, unit) {
+            const cacheKey = `${className}/${unit}`;
+            if (glossaryCache[cacheKey] !== undefined) return glossaryCache[cacheKey];
+            const entries = ((typeof glossary !== 'undefined' && glossary[className]) || []).filter(entry => entry.unit === unit);
+            const byWord = new Map();
+            const byCode = new Map();
+            entries.forEach(entry => {
+                entry.words.forEach(word => { if (!byWord.has(word.toLowerCase())) byWord.set(word.toLowerCase(), entry); });
+                entry.code.forEach(code => { if (!byCode.has(code)) byCode.set(code, entry); });
+            });
+            const words = [...byWord.keys()].sort((a, b) => b.length - a.length)
+                .map(word => word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+            const pattern = words.length ? new RegExp(`(?<![\\w-])(${words.join('|')})(?:s|es)?(?![\\w-])`, 'gi') : null;
+            return (glossaryCache[cacheKey] = entries.length ? { pattern, byWord, byCode } : null);
+        }
+
+        function makeGlossaryTerm(entry) {
+            const span = document.createElement('span');
+            span.className = 'glossary-term';
+            span.tabIndex = 0;
+            span.glossaryEntry = entry;
+            return span;
+        }
+
+        function setUpGlossary(className, unit, root) {
+            const matchers = getGlossaryMatchers(className, unit);
+            if (!matchers) return;
+            root.querySelectorAll('#full-view, #checklist-view').forEach(view => {
+                // A page's own "Vocabulary" or "Words to Know" section already defines its words, so
+                // skip it, and underline each word where the lesson first uses it instead.
+                view.querySelectorAll('.markdown-body h2, .markdown-body h3').forEach(heading => {
+                    if (!/^(vocabulary|words to know|key words)\b/i.test(heading.textContent.trim())) return;
+                    for (let node = heading.nextElementSibling; node && !/^H[1-3]$/.test(node.tagName); node = node.nextElementSibling) {
+                        node.classList.add('glossary-skip');
+                    }
+                });
+                const used = new Set(); // Only the first time each entry appears in this view
+                // Code words: inline code (not code blocks) with exactly that text.
+                view.querySelectorAll('code').forEach(codeEl => {
+                    if (codeEl.closest('pre') || codeEl.parentElement.closest(GLOSSARY_SKIP)) return;
+                    const entry = matchers.byCode.get(codeEl.textContent.trim());
+                    if (!entry || used.has(entry)) return;
+                    used.add(entry);
+                    const span = makeGlossaryTerm(entry);
+                    codeEl.replaceWith(span);
+                    span.append(codeEl);
+                });
+                if (!matchers.pattern) return;
+                // Plain words in the text.
+                const walker = document.createTreeWalker(view, NodeFilter.SHOW_TEXT, {
+                    acceptNode: node => node.parentElement.closest(GLOSSARY_SKIP) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT
+                });
+                const textNodes = [];
+                for (let node = walker.nextNode(); node; node = walker.nextNode()) textNodes.push(node);
+                textNodes.forEach(node => {
+                    const text = node.nodeValue;
+                    matchers.pattern.lastIndex = 0;
+                    const pieces = [];
+                    let last = 0;
+                    for (let match; (match = matchers.pattern.exec(text));) {
+                        const entry = matchers.byWord.get(match[1].toLowerCase());
+                        if (!entry || used.has(entry)) continue;
+                        used.add(entry);
+                        pieces.push(text.slice(last, match.index));
+                        const span = makeGlossaryTerm(entry);
+                        span.textContent = match[0];
+                        pieces.push(span);
+                        last = match.index + match[0].length;
+                    }
+                    if (!pieces.length) return;
+                    pieces.push(text.slice(last));
+                    node.replaceWith(...pieces.filter(piece => piece !== ''));
+                });
+            });
+        }
+
+        const glossaryTip = document.createElement('div');
+        glossaryTip.id = 'glossary-tip';
+        glossaryTip.setAttribute('role', 'tooltip');
+        glossaryTip.hidden = true;
+        document.body.append(glossaryTip);
+        let glossaryTipFor = null;
+
+        function showGlossaryTip(term) {
+            if (body.classList.contains('no-glossary')) return;
+            const entry = term.glossaryEntry;
+            glossaryTip.innerHTML = '';
+            const title = document.createElement('div');
+            title.className = 'glossary-tip-term';
+            title.innerHTML = entry.term.replace(/[&<>]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[ch]))
+                .replace(/`([^`]+)`/g, '<code>$1</code>');
+            const definition = document.createElement('div');
+            definition.innerHTML = entry.definition;
+            glossaryTip.append(title, definition);
+            glossaryTip.hidden = false;
+            glossaryTipFor = term;
+            term.setAttribute('aria-describedby', 'glossary-tip');
+            // Below the word, or above it if there's no room; kept inside the window.
+            const box = term.getBoundingClientRect();
+            const tipWidth = glossaryTip.offsetWidth;
+            const tipHeight = glossaryTip.offsetHeight;
+            const left = Math.max(8, Math.min(box.left, window.innerWidth - tipWidth - 8));
+            const top = box.bottom + 8 + tipHeight > window.innerHeight ? box.top - tipHeight - 8 : box.bottom + 8;
+            glossaryTip.style.left = `${left}px`;
+            glossaryTip.style.top = `${Math.max(8, top)}px`;
+        }
+
+        function hideGlossaryTip() {
+            glossaryTipFor?.removeAttribute('aria-describedby');
+            glossaryTipFor = null;
+            glossaryTip.hidden = true;
+        }
+
+        document.addEventListener('mouseover', (event) => {
+            const term = event.target.closest?.('.glossary-term');
+            if (term && term !== glossaryTipFor) showGlossaryTip(term);
+            else if (!term && glossaryTipFor && !event.target.closest?.('#glossary-tip')) hideGlossaryTip();
+        });
+        document.addEventListener('focusin', (event) => {
+            const term = event.target.closest?.('.glossary-term');
+            if (term) showGlossaryTip(term);
+        });
+        document.addEventListener('focusout', (event) => {
+            if (event.target.closest?.('.glossary-term')) hideGlossaryTip();
+        });
+        // Tapping a word (touch screens) opens its definition; tapping anywhere else closes it.
+        document.addEventListener('click', (event) => {
+            const term = event.target.closest('.glossary-term');
+            if (term) showGlossaryTip(term);
+            else if (!event.target.closest('#glossary-tip')) hideGlossaryTip();
+        });
+        document.addEventListener('keydown', (event) => { if (event.key === 'Escape') hideGlossaryTip(); });
+        window.addEventListener('scroll', hideGlossaryTip, { passive: true });
+        window.addEventListener('hashchange', hideGlossaryTip);
+        applyGlossaryHints();
+
         function setUpChecklist(className, assignmentName) {
             const view = document.getElementById('checklist-view');
             const storageKey = `checklist-${className}/${assignmentName}`;
@@ -4195,7 +4359,7 @@
             // Clicking anywhere on a step's line checks it off, including inline code and images.
             // Links, buttons, code blocks (so code can be copied), and dropdowns still work normally.
             view.addEventListener('click', (event) => {
-                if (event.target.closest('input, a, button, pre, summary, details')) return;
+                if (event.target.closest('input, a, button, pre, summary, details, .glossary-term')) return;
                 if (String(window.getSelection())) return; // Dragging to select text shouldn't check the box.
                 const li = event.target.closest('li.task-item');
                 if (!li) return;
@@ -4373,6 +4537,8 @@
                 document.fonts?.ready.then(fitBannerTitle);
                 await enhanceMarkdown(assignmentName.split('/').pop().replace(/-/g, ' '));
 
+                // Vocabulary hints, except on quiz pages, where a definition could give an answer away.
+                if (exerciseListing && !markdownText.includes('<quiz-mode>')) setUpGlossary(className, exerciseListing.unit ?? 0, appDiv);
                 if (hasQuiz) setUpQuiz(isPracticeQuiz);
                 if (hasFillIns) setUpFillIns(className, assignmentName);
                 if (offersTemplate) {

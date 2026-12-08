@@ -3,6 +3,8 @@
 <tabs>
 <tab title="Grade Level">
 
+## Vocabulary
+
 Let's review some basic vocabulary.
 
 | Vocabulary| Description |

@@ -10,6 +10,8 @@ Graphs can also be categorized into **weighted graphs** and **unweighted graphs*
 
 <img src="/assets/dsa/graph-notes-figure-8.png">
 
+## Vocabulary
+
 Here is some more vocabulary about graphs.
 
 | Vocabulary    | Description                                              |
@@ -22,6 +24,8 @@ Here is some more vocabulary about graphs.
 | pendant | a vertex with degree 1 |
 | isolated | a vertext with degree 0 |
 | path | ordered edges that connect any two vertices in a graph |
+
+## Subgraphs
 
 A **subgraph** of a graph *G* is a subset verticies and their corresponding edges. The graph on the right is a subgraph of the graph on the left.
 

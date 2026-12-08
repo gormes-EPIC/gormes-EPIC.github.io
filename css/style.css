@@ -3749,3 +3749,37 @@ body.halloween-mode .agenda-box .unit-box {
 
 /* --- Hide optional content (Settings → Labs) --- */
 body.hide-optional .optional-content { display: none !important; }
+
+/* --- Glossary hover (vocabulary hints; setUpGlossary() in index.html) --- */
+.glossary-term {
+    text-decoration: underline dotted;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 3px;
+    text-decoration-color: color-mix(in srgb, var(--primary) 70%, transparent);
+    cursor: help;
+    border-radius: 3px;
+}
+.glossary-term:hover, .glossary-term:focus-visible { background: color-mix(in srgb, var(--primary) 15%, transparent); outline: none; }
+.glossary-term code { text-decoration: inherit; }
+body.no-glossary .glossary-term { text-decoration: none; cursor: inherit; background: none; }
+#glossary-tip {
+    position: fixed;
+    z-index: 2000;
+    max-width: min(22rem, calc(100vw - 16px));
+    padding: 0.6rem 0.8rem;
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--primary);
+    border-radius: 8px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    font-size: 0.9rem;
+    line-height: 1.4;
+    pointer-events: none;
+}
+#glossary-tip[hidden] { display: none; }
+.glossary-tip-term { font-weight: 700; margin-bottom: 0.2rem; color: var(--primary); }
+@media print {
+    .glossary-term { text-decoration: none; background: none; }
+    #glossary-tip { display: none !important; }
+}
