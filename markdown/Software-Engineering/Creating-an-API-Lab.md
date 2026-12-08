@@ -321,5 +321,34 @@ We will create a `github.io` site to host the documentation for your program. Th
 1. Install the **Live Server** VSCode extension by Ritwick Dey to view your site while it is in development
 2. In order for your site to be visible, your website's repo must be called `<your username>.github.io`. (You are only allowed on github.io site for free. Eventually we will modify this to make your full portfolio, not just a site for this project.)
 
+## API Demo Day
+
+At the end of this lab, you will give a **2-minute live demo** of your API to the class. Pick **one endpoint** and show:
+
+1. **The request.** What URL and method (`GET`, `POST`, ...) are you calling? What data are you sending?
+2. **The response.** Run it live and show the JSON that comes back. Explain what it means for your user.
+3. **One error it handles.** Send a bad request on purpose. This could be a missing field, a wrong id, or calling a protected route without logging in. Show the status code and message your API sends back.
+
+<details>
+<summary>Tips for a good demo</summary>
+
+- Have your server running and your requests ready **before** it's your turn.
+- Make your terminal font big so the back row can read it.
+- Practice once and time it. Two minutes goes fast!
+- If something breaks live, explain what you think went wrong. That counts too.
+
+</details>
+
+## Rubric
+
+**20 points total**
+
+| Category | Points | Full credit | Partial credit | No credit |
+| --- | --- | --- | --- | --- |
+| Endpoints | 8 | There is an endpoint for every use case, and each returns the right JSON. | Some use cases are missing, or some endpoints return errors or wrong data. | The API doesn't run. |
+| Logins | 4 | Users can log in and out, and protected routes return `401` or `403` when they should. | Logins work, but some routes aren't protected correctly. | There are no logins. |
+| Documentation | 4 | Your `github.io` site explains your database and every endpoint. | The site is missing some endpoints or sections. | There is no documentation site. |
+| Demo | 4 | You demo one endpoint live in about 2 minutes: its request, its response, and one error it handles. | Part of the demo is missing, or you can't explain it. | You didn't demo. |
+
 ## Tips, Tricks, and Resources
 - Here is an [example repo](https://github.com/gormes-EPIC/expense_sample/tree/main) and it's associated [explain github.io site](https://github.com/gormes-EPIC/expense_sample.github.io)

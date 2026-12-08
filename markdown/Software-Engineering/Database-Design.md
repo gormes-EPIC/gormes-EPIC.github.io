@@ -152,10 +152,38 @@ Constraints can identify things like the column being a primary key, non-null, e
 
 10. Please proofread your work! Pretend like you are going to hand a client this data documentation for their business. You want others to be able to read and understand how your database functions easily. 
 
+## Share-Out
+
+Your group will present your design to the class. You get **3 minutes**.
+
+11. Show your ERD and your data dictionary. Walk the class through your tables and how they connect.
+
+12. Pick **one design choice** and defend it. Explain what you chose, what else you could have done, and why your way is better for the shelter. For example:
+    - Why is `status` in this table and not that one?
+    - Why did you split adopters into their own table?
+    - What happens to your tables when a pet is returned?
+
+13. When another group presents, **ask them one question** about their design. Listen to their answer. Did they solve a problem in a different way than you did?
+
+<details>
+<summary>Tips for a good share-out</summary>
+
+- Practice once with your group and time it.
+- Decide who says what before you start.
+- Make your diagram big enough for the back row to read.
+- Questions that start with "Why did you…" or "What happens when…" get the best answers.
+
+</details>
+
 ## How to Submit
 
 Show your instructor your business rules, use cases, and data dictionary. Then, attach them to Google Classroom. 
 
 ## Rubric
-- **20 points** - All required items are present.
-- **0 points** - Task was not attempted or student should reattempt.
+
+**10 points total**
+
+| Category | Points | Full credit | Partial credit | No credit |
+| --- | --- | --- | --- | --- |
+| Design documents | 7 | Business rules, use cases, ERD, and data dictionary are all present, proofread, and match each other. | Some items are missing, or they don't match each other. | Task was not attempted or should be reattempted. |
+| Share-out | 3 | Your group presents its ERD and data dictionary in about 3 minutes, defends one design choice, and you ask another group one question. | The design choice isn't explained, or you don't ask a question. | Your group didn't present. |
