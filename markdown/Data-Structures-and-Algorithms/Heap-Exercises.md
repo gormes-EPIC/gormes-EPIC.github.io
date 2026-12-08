@@ -1,5 +1,16 @@
 # Heap Exercises
 
+<flash-cards title="Heap Vocabulary">
+<flash-card term="heap">A complete binary tree that satisfies the heap property</flash-card>
+<flash-card term="complete binary tree">A binary tree where every level is full, except maybe the last, and the last level's nodes are as far left as possible</flash-card>
+<flash-card term="heap property">The rule about how each node compares with its children (see max heap and min heap)</flash-card>
+<flash-card term="max heap">A heap where every child is smaller than its parent, so the biggest value is at the root</flash-card>
+<flash-card term="min heap">A heap where every child is larger than its parent, so the smallest value is at the root</flash-card>
+<flash-card term="priority queue">A queue where the item with the highest priority is always at the front</flash-card>
+<flash-card term="heapsort">A sort that adds every item to a heap, then removes them one at a time in order</flash-card>
+<flash-card term="`Comparable`">An interface with the <code>compareTo</code> method, so objects can be compared and sorted</flash-card>
+</flash-cards>
+
 ## Exercise 1
 
 Trace the insertion of the following sequence of elements into an initially empty Min-Heap: `[15, 8, 20, 5, 12]`. What is the final array representation of the heap?

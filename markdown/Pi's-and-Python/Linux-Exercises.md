@@ -1,5 +1,31 @@
 # Linux Exercises
 
+<flash-cards title="Unit 0 Vocabulary">
+<flash-card term="terminal">A window where you type commands to your computer instead of clicking on things</flash-card>
+<flash-card term="command">One instruction, like <code>ls</code>. Type it, press Enter, and the computer runs it.</flash-card>
+<flash-card term="folder (directory)">A container that holds files and other folders</flash-card>
+<flash-card term="path">Directions to a file or folder, written as folder names separated by slashes, like <code>/home/epic_cs/Desktop</code></flash-card>
+<flash-card term="home folder (`~`)">Your own folder, where your Desktop, Documents, and Downloads live</flash-card>
+<flash-card term="`cd <directory>`">Changes the working directory</flash-card>
+<flash-card term="`ls`">Lists all the files in the current directory</flash-card>
+<flash-card term="`pwd`">Prints the current working directory of the user</flash-card>
+<flash-card term="`cat <filename>`">Shows the contents of a file</flash-card>
+<flash-card term="`man <command>`">Opens the manual entry for a given command</flash-card>
+<flash-card term="`file`">Determines and displays the type of a given file's content</flash-card>
+<flash-card term="`find`">Recursively locates files and directories based on criteria</flash-card>
+<flash-card term="`du`">Reports the amount of disk space used by files and directories</flash-card>
+<flash-card term="`grep <pattern>`">Searches its input for lines containing a specific pattern defined by the user</flash-card>
+<flash-card term="in-line text editor">A program that edits text files from within the terminal</flash-card>
+<flash-card term="`nano <filename>`">A simple program to edit files from the terminal</flash-card>
+<flash-card term="`vi <filename>`">Another program to edit files from the terminal</flash-card>
+<flash-card term="`wget <link>`">A program that downloads files</flash-card>
+<flash-card term="`cron`">A time-based job scheduler built into Linux</flash-card>
+<flash-card term="`crontab`">The file that stores a user's scheduled cron jobs</flash-card>
+<flash-card term="`* * * * *`">The five-field cron time syntax: minute, hour, day of month, month, day of week</flash-card>
+<flash-card term="`@reboot`">A special cron schedule that runs a job once at startup</flash-card>
+<flash-card term="`>>`">Appends output to a file instead of overwriting it</flash-card>
+</flash-cards>
+
 ## Exercise 1
 
 What command do you use to display your current location (the path of the directory you are currently in) within the filesystem?

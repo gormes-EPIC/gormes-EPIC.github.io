@@ -1745,6 +1745,14 @@
                     + seededShuffle(items, inner).map(item => `- ${item} →`).join('\n') + '\n';
             });
 
+            // Flashcards become a vocabulary table with the words filled in and the descriptions left
+            // blank, for students to write in themselves.
+            text = text.replace(/<flash-cards[^>]*>([\s\S]*?)<\/flash-cards>/g, (block, inner) => {
+                const rows = [...inner.matchAll(/<flash-card\s+term="([^"]*)"[^>]*>[\s\S]*?<\/flash-card>/g)]
+                    .map(match => `| ${match[1].replace(/\|/g, '\\|')} |  |`);
+                return `Write a description for each word in your own words.\n\n| Vocabulary | Description |\n| --- | --- |\n${rows.join('\n')}\n`;
+            });
+
             // "Put the lines in order" becomes a shuffled, unindented code block to rearrange.
             text = text.replace(/<drag-order>\s*(```[^\n]*)\n([\s\S]*?)\n```\s*<\/drag-order>/g, (block, fence, code) => {
                 const lines = code.split('\n').map(line => line.trim()).filter(Boolean);
@@ -2613,6 +2621,9 @@
             // --- Sort Stepper --- (see setUpSortSteppers() for the markdown to use)
             setUpSortSteppers(appDiv);
 
+            // --- Flashcards --- (see setUpFlashcards() for the markdown to use)
+            setUpFlashcards(appDiv);
+
             // We wrap this in a setTimeout of 0 to ensure the DOM has updated
             // and the KaTeX script has fully loaded before it tries to run.
             setTimeout(() => {
@@ -3028,6 +3039,159 @@
                     status.innerHTML = 'This PDF couldn\'t be shown here. Use <strong>Open PDF</strong> to view it.';
                 });
             return viewer;
+        }
+
+        // --- Flashcards ---
+        // In a markdown file (no blank lines inside; backticks in a term become code; plain HTML in definitions):
+        //     <flash-cards title="Unit 0 Vocabulary">
+        //     <flash-card term="`main` method">The method where every Java program starts running</flash-card>
+        //     <flash-card term="class">The template for an object</flash-card>
+        //     </flash-cards>
+        // Students click the card (or press Space) to flip it, then mark it "Got it" or "Still learning".
+        // Shuffle puts the cards in a random order. At the end, they can practice only the ones they
+        // were still learning. "Show the definition first" swaps the sides. Printing shows a table instead.
+        function setUpFlashcards(root) {
+            root.querySelectorAll('.markdown-body flash-cards').forEach(placeholder => {
+                const escapeHtml = text => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+                const cards = [...placeholder.querySelectorAll('flash-card')].map(card => ({
+                    term: escapeHtml((card.getAttribute('term') || '').trim()).replace(/`([^`]+)`/g, '<code>$1</code>'),
+                    definition: card.innerHTML.trim().replace(/`([^`]+)`/g, '<code>$1</code>'),
+                })).filter(card => card.term && card.definition);
+                if (!cards.length) return;
+                const title = (placeholder.getAttribute('title') || 'Flashcards').trim();
+                const parent = placeholder.parentElement;
+                const target = parent?.tagName === 'P' && parent.childNodes.length === 1 ? parent : placeholder;
+                target.replaceWith(createFlashcards(title, cards));
+            });
+        }
+
+        function createFlashcards(title, cards) {
+            const widget = document.createElement('div');
+            widget.className = 'flashcards';
+            widget.tabIndex = 0; // So the arrow keys work after clicking on it
+            widget.setAttribute('role', 'region');
+            widget.setAttribute('aria-label', `${title} flashcards`);
+            widget.innerHTML = `
+                <div class="flashcards-header">
+                    <span class="flashcards-title"></span>
+                    <span class="flashcards-count" aria-live="polite"></span>
+                </div>
+                <div class="flashcards-progress" aria-hidden="true"><span></span></div>
+                <div class="flashcards-study">
+                    <button type="button" class="flashcard" aria-label="Flip card">
+                        <span class="flashcard-inner">
+                            <span class="flashcard-face flashcard-front"><span class="flashcard-side"></span><span class="flashcard-text"></span></span>
+                            <span class="flashcard-face flashcard-back"><span class="flashcard-side"></span><span class="flashcard-text"></span></span>
+                        </span>
+                    </button>
+                    <p class="flashcards-hint">Click the card or press Space to flip it. Press Shuffle to mix up the cards.</p>
+                    <div class="flashcards-grade">
+                        <button type="button" class="btn flashcards-learning">↻ Still learning</button>
+                        <button type="button" class="btn flashcards-known">✓ Got it</button>
+                    </div>
+                    <div class="flashcards-controls">
+                        <button type="button" class="btn flashcards-prev">← Back</button>
+                        <button type="button" class="btn flashcards-shuffle">🔀 Shuffle</button>
+                        <button type="button" class="btn flashcards-next">Next →</button>
+                    </div>
+                </div>
+                <div class="flashcards-done" hidden>
+                    <p class="flashcards-summary" aria-live="polite"></p>
+                    <div class="flashcards-controls">
+                        <button type="button" class="btn flashcards-again">Practice the ones I'm still learning</button>
+                        <button type="button" class="btn flashcards-restart">Start over with all cards</button>
+                    </div>
+                </div>
+                <label class="flashcards-reverse-label"><input type="checkbox" class="flashcards-reverse"> Show the definition first</label>
+                <table class="flashcards-print"><thead><tr><th>Vocabulary</th><th>Description</th></tr></thead><tbody></tbody></table>`;
+            const $ = selector => widget.querySelector(selector);
+            $('.flashcards-title').textContent = title;
+            $('.flashcards-print tbody').innerHTML = cards.map(card => `<tr><td>${card.term}</td><td>${card.definition}</td></tr>`).join('');
+
+            const cardButton = $('.flashcard');
+            const study = $('.flashcards-study');
+            const done = $('.flashcards-done');
+            let deck = cards.map((_, i) => i); // Card numbers in the order they're shown this round
+            let pos = 0;
+            let flipped = false;
+            let marks = {}; // Card number → 'known' or 'learning', for this round
+
+            function show() {
+                const finished = pos >= deck.length;
+                study.hidden = finished;
+                done.hidden = !finished;
+                const known = deck.filter(i => marks[i] === 'known').length;
+                const learning = deck.filter(i => marks[i] === 'learning').length;
+                $('.flashcards-progress span').style.width = `${(Object.keys(marks).length / deck.length) * 100}%`;
+                if (finished) {
+                    if (study.contains(document.activeElement)) widget.focus({ preventScroll: true });
+                    $('.flashcards-count').textContent = `✓ ${known}   ↻ ${learning}`;
+                    $('.flashcards-summary').textContent = learning
+                        ? `You got ${known} of ${deck.length}. Let's practice the ${learning} you're still learning!`
+                        : known === deck.length
+                            ? `You got all ${deck.length}! Nice work!`
+                            : `You got ${known} of ${deck.length}.`;
+                    $('.flashcards-again').hidden = !learning;
+                    return;
+                }
+                const card = cards[deck[pos]];
+                const definitionFirst = $('.flashcards-reverse').checked;
+                const [front, back] = definitionFirst ? [card.definition, card.term] : [card.term, card.definition];
+                const [frontLabel, backLabel] = definitionFirst ? ['Description', 'Vocabulary'] : ['Vocabulary', 'Description'];
+                $('.flashcard-front .flashcard-side').textContent = frontLabel;
+                $('.flashcard-front .flashcard-text').innerHTML = front;
+                $('.flashcard-back .flashcard-side').textContent = backLabel;
+                $('.flashcard-back .flashcard-text').innerHTML = back;
+                cardButton.classList.toggle('flipped', flipped);
+                cardButton.classList.toggle('is-term', !definitionFirst);
+                cardButton.dataset.mark = marks[deck[pos]] || '';
+                cardButton.setAttribute('aria-label', flipped ? `${backLabel}: ${cardButton.querySelector('.flashcard-back .flashcard-text').textContent}. Click to flip back.`
+                    : `${frontLabel}: ${cardButton.querySelector('.flashcard-front .flashcard-text').textContent}. Click to flip.`);
+                $('.flashcards-count').textContent = `Card ${pos + 1} of ${deck.length}   ✓ ${known}   ↻ ${learning}`;
+                $('.flashcards-prev').disabled = pos === 0;
+            }
+            function goTo(newPos) {
+                pos = Math.max(0, Math.min(deck.length, newPos));
+                flipped = false;
+                show();
+            }
+            function flip() {
+                if (pos >= deck.length) return;
+                flipped = !flipped;
+                show();
+            }
+            function grade(mark) {
+                if (pos >= deck.length) return;
+                marks[deck[pos]] = mark;
+                goTo(pos + 1);
+            }
+            function startRound(newDeck) {
+                const fromDone = done.contains(document.activeElement);
+                deck = newDeck;
+                marks = {};
+                goTo(0);
+                if (fromDone) cardButton.focus({ preventScroll: true });
+            }
+
+            cardButton.addEventListener('click', flip);
+            $('.flashcards-known').addEventListener('click', () => grade('known'));
+            $('.flashcards-learning').addEventListener('click', () => grade('learning'));
+            $('.flashcards-prev').addEventListener('click', () => goTo(pos - 1));
+            $('.flashcards-next').addEventListener('click', () => goTo(pos + 1));
+            $('.flashcards-shuffle').addEventListener('click', () => startRound(shuffle([...deck])));
+            $('.flashcards-again').addEventListener('click', () => startRound(shuffle(deck.filter(i => marks[i] === 'learning'))));
+            $('.flashcards-restart').addEventListener('click', () => startRound(cards.map((_, i) => i)));
+            $('.flashcards-reverse').addEventListener('change', () => { flipped = false; show(); });
+            widget.addEventListener('keydown', event => {
+                if (event.target.closest('input, label')) return;
+                if (event.key === 'ArrowRight') goTo(pos + 1);
+                else if (event.key === 'ArrowLeft') goTo(pos - 1);
+                else if ((event.key === ' ' || event.key === 'Enter') && event.target === widget) flip();
+                else return;
+                event.preventDefault();
+            });
+            show();
+            return widget;
         }
 
         // --- Drag-and-drop sorting questions ---

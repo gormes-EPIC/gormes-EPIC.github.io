@@ -1,5 +1,24 @@
 # List Exercises
 
+<flash-cards title="Unit 3 Vocabulary">
+<flash-card term="`ArrayList`">A class that implements the <code>List</code> interface by creating and resizing arrays</flash-card>
+<flash-card term="capacity">How many items the array can hold before it has to grow</flash-card>
+<flash-card term="size">How many items are actually in the list</flash-card>
+<flash-card term="shift">Move items over one spot to make room, or to fill a gap</flash-card>
+<flash-card term="amortized">The average cost per operation over many operations. Growing is slow, but it happens so rarely that adding to the end is still O(1) on average.</flash-card>
+<flash-card term="linked list">An ordered collection of nodes that each point to the next node in the list</flash-card>
+<flash-card term="doubly linked list">A linked list where each node also points to the node before it</flash-card>
+<flash-card term="node">A single element of a linked list</flash-card>
+<flash-card term="interface">A blueprint for a class: it lists the method headers that every class that implements it must have, without the code inside them</flash-card>
+<flash-card term="generics">A programming feature that lets classes, interfaces, and methods work with many data types, like the <code>E</code> in <code>List&lt;E&gt;</code></flash-card>
+<flash-card term="JUnit">A framework for writing and running test cases in Java</flash-card>
+<flash-card term="test case">One small check: call some code, then compare what happened with what you expected</flash-card>
+<flash-card term="test class">A class full of test cases, usually named after the class it tests, like <code>DoublyLinkedListTest</code></flash-card>
+<flash-card term="assertion">A line that says what <em>should</em> be true. If it isn't, the test fails.</flash-card>
+<flash-card term="edge case">Unusual input at the edges, like an empty list, index <code>0</code>, the last index, or an invalid index</flash-card>
+<flash-card term="code coverage">The percentage of your program's lines that your tests run</flash-card>
+</flash-cards>
+
 ## Exercise 1
 
 Trace the following program and draw a memory diagram of the resulting `LinkedList`. 

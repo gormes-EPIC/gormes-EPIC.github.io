@@ -1,5 +1,27 @@
 # Stack and Queue Exercises
 
+<flash-cards title="Unit 2 Vocabulary">
+<flash-card term="stack">An abstract data structure that follows the "last in, first out" property</flash-card>
+<flash-card term="queue">An abstract data structure that follows the "first in, first out" property</flash-card>
+<flash-card term="LIFO">Last in, first out: the last item added is the first one removed, like a stack of plates</flash-card>
+<flash-card term="FIFO">First in, first out: the first item added is the first one removed, like a line at the store</flash-card>
+<flash-card term="call stack">The stack of method calls that are still running. Each recursive call is pushed on top.</flash-card>
+<flash-card term="`push` / `pop` / `peek`">Stack methods: add to the top, remove from the top, and look at the top without removing it</flash-card>
+<flash-card term="Javadoc">Special <code>/** ... */</code> comments that Java can turn into a web page describing your class</flash-card>
+<flash-card term="infix notation">Notation where the operator goes between the two operands, like <code>3 + 4</code></flash-card>
+<flash-card term="Reverse Polish Notation">Also called postfix. Notation where you write the two operands then the operator, like <code>3 4 +</code></flash-card>
+<flash-card term="prefix notation">Notation where the operator goes before the two operands, like <code>+ 3 4</code></flash-card>
+<flash-card term="operand">A value the operator works on, like the <code>3</code> and <code>4</code> in <code>3 + 4</code></flash-card>
+<flash-card term="precedence">Which operators go first: <code>*</code> and <code>/</code> before <code>+</code> and <code>-</code></flash-card>
+<flash-card term="opening bracket"><code>(</code>, <code>[</code>, or <code>{</code></flash-card>
+<flash-card term="closing bracket"><code>)</code>, <code>]</code>, or <code>}</code></flash-card>
+<flash-card term="balanced">Every opening bracket has a matching closing bracket, in the right order</flash-card>
+<flash-card term="string literal">Text in double quotes in code, like <code>"Hi :)"</code></flash-card>
+<flash-card term="simulation">A program that models a real system over time, so you can test changes without building anything</flash-card>
+<flash-card term="wait time">How many minutes a rider spends in line, from arriving to boarding</flash-card>
+<flash-card term="throughput">How many riders a ride can handle per minute</flash-card>
+</flash-cards>
+
 ## Exercise 1
 
 Trace the following code and give the output of the program for the stack s.

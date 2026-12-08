@@ -2,6 +2,36 @@
 
 <quiz-mode></quiz-mode>
 
+<flash-cards title="Unit 1 Vocabulary">
+<flash-card term="run-time">The time it takes for an algorithm to complete a task</flash-card>
+<flash-card term="function">A relation between a set of inputs and a set of outputs</flash-card>
+<flash-card term="limit">What a function's output gets close to as its input approaches a value</flash-card>
+<flash-card term="Big O notation">A way to describe how an algorithm's run-time or memory grows as the input size grows</flash-card>
+<flash-card term="time complexity">How the number of steps an algorithm takes grows with the input size</flash-card>
+<flash-card term="memory complexity">How the amount of memory an algorithm uses grows with the input size</flash-card>
+<flash-card term="logarithm">The inverse of an exponent: log base <i>b</i> of <i>x</i> asks "what power of <i>b</i> gives <i>x</i>?"</flash-card>
+<flash-card term="recursion">When a method calls itself to solve a smaller version of the same problem</flash-card>
+<flash-card term="base case">A problem so small you already know the answer; it stops the recursion</flash-card>
+<flash-card term="recursive case">The part where the method calls itself on a smaller problem</flash-card>
+<flash-card term="iteration">Repeating code with a loop until a condition is met</flash-card>
+<flash-card term="stack overflow">An error when too many method calls pile up on the call stack</flash-card>
+<flash-card term="divide and conquer">Split a problem into smaller pieces, solve each piece, then combine the answers</flash-card>
+<flash-card term="bubble sort">Sorts an array by continuously swapping adjacent elements</flash-card>
+<flash-card term="selection sort">Sorts an array by selecting the smallest element and swapping it to the front</flash-card>
+<flash-card term="insertion sort">Sorts an array by separating the array into a sorted and non-sorted section and moving elements one by one into the sorted section</flash-card>
+<flash-card term="merge sort">Sorts an array by recursively separating the array into smaller arrays and merge sorting them</flash-card>
+<flash-card term="quick sort">Sorts an array by splitting it around a pivot, then recursively quick sorting each side</flash-card>
+<flash-card term="pivot">In quick sort, the item that the array is split around</flash-card>
+<flash-card term="partition">Rearrange part of an array so everything less than or equal to the pivot is on its left, and everything bigger is on its right</flash-card>
+<flash-card term="in place">Sorting inside the original array instead of copying items into new arrays</flash-card>
+<flash-card term="worst case">The input that makes an algorithm take the longest</flash-card>
+<flash-card term="radix sort">A sorting algorithm that sorts by one position at a time, starting with the last one. For words, that means sorting by the last letter, then the second to last, and so on.</flash-card>
+<flash-card term="bucket">A list that holds every item with the same value at the current position, like every word whose third letter is <code>e</code></flash-card>
+<flash-card term="stable sort">A sort that keeps items with the same value in the order they started in. Radix sort only works if each pass is stable.</flash-card>
+<flash-card term="padding">Adding characters, like spaces, to the end of shorter words so every word is the same length</flash-card>
+<flash-card term="code coverage">The percent of your code that your tests run</flash-card>
+</flash-cards>
+
 ## Exercise 1
 
 Solve these logarithmic equations:

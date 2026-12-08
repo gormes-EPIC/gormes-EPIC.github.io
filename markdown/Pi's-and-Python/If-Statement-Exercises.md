@@ -1,5 +1,19 @@
 # If Statement Exercises
 
+<flash-cards title="Unit 2 Vocabulary">
+<flash-card term="if statement">Runs a block of code only if a condition is true</flash-card>
+<flash-card term="condition">An expression that evaluates to either <code>True</code> or <code>False</code></flash-card>
+<flash-card term="comparison operator">A symbol that compares two values, like <code>==</code>, <code>&lt;</code>, or <code>!=</code></flash-card>
+<flash-card term="boolean">A data type that can only be <code>True</code> or <code>False</code></flash-card>
+<flash-card term="logical operator"><code>and</code>, <code>or</code>, and <code>not</code>, which combine or flip conditions</flash-card>
+<flash-card term="`elif` / `else`">Extra branches of an if statement that run when the earlier conditions are false</flash-card>
+<flash-card term="match case">A statement that compares one variable against a list of possible values</flash-card>
+<flash-card term="casting">Converting a value from one type to another</flash-card>
+<flash-card term="return type">The type of value a function returns</flash-card>
+<flash-card term="rotary encoder">A device you turn that converts motion into signals the Pi can read</flash-card>
+<flash-card term="PWM (pulse-width modulation)">Controlling power with digital signals by rapidly switching it on and off, like dimming an LED</flash-card>
+</flash-cards>
+
 ## Exercise 1
 Which of the following is a valid `boolean` value in Python? (Choose all that apply)
 

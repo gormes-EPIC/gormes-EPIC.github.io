@@ -1,5 +1,22 @@
 # Loops and Data Collections Exercises
 
+<flash-cards title="Unit 3 Vocabulary">
+<flash-card term="list">An ordered collection of values, written in square brackets</flash-card>
+<flash-card term="element">One value inside a list</flash-card>
+<flash-card term="index">The position of an element in a list or a character in a string, starting at 0</flash-card>
+<flash-card term="zero indexing">Numbering positions starting from 0 instead of 1</flash-card>
+<flash-card term="slicing">Taking a section of a list or string, like <code>word[1:3]</code></flash-card>
+<flash-card term="immutable">Can't be changed after it's created. Strings are immutable.</flash-card>
+<flash-card term="while loop">Repeats a block of code as long as a condition is true</flash-card>
+<flash-card term="for loop">Repeats a block of code once for each item in a collection</flash-card>
+<flash-card term="infinite loop">A loop whose condition never becomes false, so it never stops</flash-card>
+<flash-card term="dictionary">A collection of key-value pairs, written in curly braces</flash-card>
+<flash-card term="key">The label used to look up a value in a dictionary</flash-card>
+<flash-card term="DHT11">A humidity and temperature sensor</flash-card>
+<flash-card term="`try` / `except`">A code block that keeps expected errors from ending the program</flash-card>
+<flash-card term="regular expression">A sequence of characters that defines a search pattern, used for matching, checking, and pulling out text</flash-card>
+</flash-cards>
+
 ## Exercise 1
 
 What is an **index** as it relates to lists and how are they assigned? How can elements be accessed using their index?

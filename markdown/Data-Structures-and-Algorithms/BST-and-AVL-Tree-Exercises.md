@@ -1,5 +1,25 @@
 # BST and AVL Tree Exercises
 
+<flash-cards title="Tree Vocabulary">
+<flash-card term="tree">A graph of connected nodes with no cycles</flash-card>
+<flash-card term="cycle">When a node can be reached again by following the edges, forming a loop</flash-card>
+<flash-card term="tree node">An element of a tree that holds a value and points to its children</flash-card>
+<flash-card term="parent / child">A parent node points to its child nodes</flash-card>
+<flash-card term="level (depth)">How far down a node is, counting from the top of the tree</flash-card>
+<flash-card term="height">How far up a node is, counting from the bottom of the tree. The height of the tree is the height of the root.</flash-card>
+<flash-card term="binary tree">A tree where each node can have 0, 1, or 2 children</flash-card>
+<flash-card term="binary search tree">A binary tree where values less than or equal to a node go on its left, and larger values go on its right</flash-card>
+<flash-card term="balanced tree">A tree with log(<i>n</i>) levels</flash-card>
+<flash-card term="unbalanced tree">A tree with <i>n</i> levels</flash-card>
+<flash-card term="AVL tree">A self-balancing binary search tree. Every node's balance factor must be 0, -1, or 1.</flash-card>
+<flash-card term="balance factor">The height of the left subtree minus the height of the right subtree</flash-card>
+<flash-card term="pre-order traversal">Visit the root first, then the left child, then the right child</flash-card>
+<flash-card term="in-order traversal">Visit the left child first, then the root, then the right child</flash-card>
+<flash-card term="post-order traversal">Visit the left child first, then the right child, then the root</flash-card>
+<flash-card term="depth-first traversal">Follow each branch all the way down before moving on to the next branch</flash-card>
+<flash-card term="breadth-first traversal">Go level by level, moving down the tree</flash-card>
+</flash-cards>
+
 ## Exercise 1
 
 Create a binary search tree with the letters: ALANTURING

@@ -1,5 +1,27 @@
 # Object Exercises
 
+<flash-cards title="Unit 4 Vocabulary">
+<flash-card term="class">The template, or blueprint, for an object</flash-card>
+<flash-card term="object">A variable of a custom type, as defined by the class. Also called an <strong>instance</strong>.</flash-card>
+<flash-card term="instance variable">A variable that belongs to one specific object. Each object has its own copy.</flash-card>
+<flash-card term="class attribute">A variable that belongs to the class itself, and is shared by every object of that type</flash-card>
+<flash-card term="constructor">A special method, <code>__init__()</code>, that sets up an object's instance variables when the object is created</flash-card>
+<flash-card term="instance method">A function that belongs to a class and is called on a specific object</flash-card>
+<flash-card term="`self`">The first parameter of every instance method. It refers to the object the method was called on.</flash-card>
+<flash-card term="reference">A variable that points to an object in memory, instead of holding the object itself</flash-card>
+<flash-card term="state">The current values of an object's attributes, which decide how it looks and acts</flash-card>
+<flash-card term="7-segment display">A display that uses 7 segments to show numbers and some letters</flash-card>
+<flash-card term="window">The screen your program draws on, also called the display</flash-card>
+<flash-card term="surface">Anything you can draw on or draw with: the window, a loaded image, or rendered text</flash-card>
+<flash-card term="blit">Copy one surface onto another at a position, like stamping an image onto the window</flash-card>
+<flash-card term="game loop">A <code>while</code> loop that runs many times per second: handle input, update, then draw</flash-card>
+<flash-card term="event">Something that happened, like a key press, a mouse click, or closing the window</flash-card>
+<flash-card term="frame">One trip through the game loop, ending with one new picture on the screen</flash-card>
+<flash-card term="FPS">Frames per second: how many times the game loop runs each second</flash-card>
+<flash-card term="`Rect`">A rectangle with a position and size, used to place things and check clicks and collisions</flash-card>
+<flash-card term="sprite">A small image of a character or object in a game</flash-card>
+</flash-cards>
+
 ## Exercise 1
 
 What is the difference between a **class** and an **object**? Give a real-world analogy to support your answer.

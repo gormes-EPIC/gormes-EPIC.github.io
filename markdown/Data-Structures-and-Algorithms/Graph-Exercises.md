@@ -1,5 +1,28 @@
 # Graph Exercises
 
+<flash-cards title="Unit 5 Vocabulary">
+<flash-card term="graph">A set of connected nodes</flash-card>
+<flash-card term="vertex">A node of a graph. It's connected to other vertices by edges.</flash-card>
+<flash-card term="edge">The connection between two vertices</flash-card>
+<flash-card term="undirected graph">A graph where each edge goes both ways</flash-card>
+<flash-card term="directed graph">A graph where each edge goes only one way</flash-card>
+<flash-card term="weighted graph">A graph where each edge has a value, or weight</flash-card>
+<flash-card term="unweighted graph">A graph where the edges don't have weights</flash-card>
+<flash-card term="subgraph">Some of a graph's vertices and the edges between them</flash-card>
+<flash-card term="degree">The number of edges involving a vertex</flash-card>
+<flash-card term="in-degree">The number of edges pointing to the vertex in a directed graph</flash-card>
+<flash-card term="out-degree">The number of edges pointing away from the vertex in a directed graph</flash-card>
+<flash-card term="adjacent (neighbors)">Two vertices are adjacent if an edge connects them</flash-card>
+<flash-card term="neighborhood">The set of all vertices adjacent to a particular vertex</flash-card>
+<flash-card term="pendant">A vertex with degree 1</flash-card>
+<flash-card term="isolated">A vertex with degree 0</flash-card>
+<flash-card term="path">Ordered edges that connect two vertices in a graph</flash-card>
+<flash-card term="depth-first traversal">Go as far away as you can before coming back to visit other vertices</flash-card>
+<flash-card term="breadth-first traversal">Visit all the vertices next to the current one before moving farther away</flash-card>
+<flash-card term="adjacency list">A list, for each vertex, of the vertices it's adjacent to</flash-card>
+<flash-card term="adjacency matrix">An <i>n</i> × <i>n</i> table that shows whether there is an edge between each pair of vertices</flash-card>
+</flash-cards>
+
 ## Exercise 1
 
 Draw three graphs associated with this adjacency matrix.

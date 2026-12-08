@@ -1,5 +1,14 @@
 # Recursion Exercises
 
+<flash-cards title="Unit 5 Vocabulary">
+<flash-card term="recursive function">A function that solves problems by calling itself</flash-card>
+<flash-card term="base case">The end case for a recursive function. Instead of calling the function again, it returns a value we already know.</flash-card>
+<flash-card term="recursive case">The case where the function calls itself again on a smaller version of the problem</flash-card>
+<flash-card term="call stack">The data structure that keeps track of the function calls that are still running</flash-card>
+<flash-card term="stack frame">One entry on the call stack. It stores a single call's variables and where it left off.</flash-card>
+<flash-card term="recursion tree">A diagram that shows every call a recursive function makes, and what each call returns. You can also use a stack diagram.</flash-card>
+</flash-cards>
+
 ## Exercise 1
 
 What is a **base case**? What would happen if you wrote a recursive function without one?
