@@ -8,6 +8,51 @@
 5. Calculate probabilities, and use a confusion matrix to find accuracy, precision, recall, and F1 score.
 6. Interpret correlation coefficients, F-scores, p-values, and explained variance.
 
+<flash-cards title="Unit 1 Vocabulary">
+<flash-card term="slope">How much the prediction changes when the input goes up by 1</flash-card>
+<flash-card term="intercept">The prediction when every input is 0</flash-card>
+<flash-card term="weight">The slope for one feature in a model that uses more than one feature</flash-card>
+<flash-card term="feature">A column the model uses to make its prediction, like <code>age</code> or <code>fare</code></flash-card>
+<flash-card term="label encoding">Turning categories into numbers, like <code>male</code> → <code>0</code> and <code>female</code> → <code>1</code></flash-card>
+<flash-card term="one-hot encoding">Turning a category into one 0-or-1 column per choice, so no choice looks bigger than another</flash-card>
+<flash-card term="scaling">Putting features on the same range so no single feature controls the distance</flash-card>
+<flash-card term="z-score">How many standard deviations a value is from the mean: (<i>x</i> − mean) ÷ standard deviation</flash-card>
+<flash-card term="distance formula">The straight-line distance between two points: the square root of (<i>x</i>₂ − <i>x</i>₁)² + (<i>y</i>₂ − <i>y</i>₁)²</flash-card>
+<flash-card term="clustering">Grouping data points so similar points end up in the same group</flash-card>
+<flash-card term="unsupervised learning">Machine learning with no "right answers" given; the model finds patterns on its own</flash-card>
+<flash-card term="cluster">One group of similar data points</flash-card>
+<flash-card term="centroid">The center point of a cluster, found by averaging all of its points</flash-card>
+<flash-card term="K">The number of clusters you ask K-Means to find</flash-card>
+<flash-card term="inertia">The sum of the squared distances from each point to its centroid; lower means tighter clusters</flash-card>
+<flash-card term="silhouette score">A score from -1 to 1 for how well each point fits its own cluster compared to the next closest one; higher is better</flash-card>
+<flash-card term="converged">When the model stops changing (or the loss stops going down), so more steps won't help</flash-card>
+<flash-card term="classification">A model that predicts which group (class) something belongs to, like <em>survived</em> or <em>did not survive</em></flash-card>
+<flash-card term="K-nearest neighbors (KNN)">A model that predicts a new point's class by a majority vote of the K closest points in the training data</flash-card>
+<flash-card term="training and testing data">The model learns from the training data, then we check it on testing data it has never seen</flash-card>
+<flash-card term="hyperparameter">A setting you choose before training, like the number of neighbors in KNN</flash-card>
+<flash-card term="overfitting">The model memorizes the training data, so it does well on training data but poorly on new data</flash-card>
+<flash-card term="underfitting">The model is too simple, so it does poorly on both training and testing data</flash-card>
+<flash-card term="parameters">The values a model learns, like the slope and intercept of a line</flash-card>
+<flash-card term="loss">A number that measures how wrong a model's predictions are</flash-card>
+<flash-card term="mean squared error (MSE)">The average of the squared errors. Big misses count much more.</flash-card>
+<flash-card term="mean absolute error (MAE)">The average size of the errors, in the same units as the data</flash-card>
+<flash-card term="gradient descent">Lowering the loss by moving each parameter a small step in the direction that makes the loss smaller</flash-card>
+<flash-card term="learning rate">How big each step is. Too big overshoots; too small takes many more steps.</flash-card>
+<flash-card term="epoch">One pass through all the training data</flash-card>
+<flash-card term="probability">How likely something is: the number of ways it can happen ÷ the total number of outcomes</flash-card>
+<flash-card term="conditional probability">The probability of something given that something else is true. The order matters.</flash-card>
+<flash-card term="confusion matrix">A table that counts correct and incorrect predictions for each class</flash-card>
+<flash-card term="accuracy">Correct predictions ÷ all predictions</flash-card>
+<flash-card term="precision">Of the things predicted positive, the fraction that really were: TP ÷ (TP + FP)</flash-card>
+<flash-card term="recall">Of the things that really were positive, the fraction the model caught: TP ÷ (TP + FN)</flash-card>
+<flash-card term="F1 score">One score from 0 to 1 that combines precision and recall; higher is better</flash-card>
+<flash-card term="correlation coefficient (r)">A number from -1 to 1. The sign gives the direction, and the size gives the strength.</flash-card>
+<flash-card term="p-value">How likely a result this strong would be by random chance. Under 0.05 means the relationship is unlikely to be chance.</flash-card>
+<flash-card term="F-score">A number that compares groups. A big F-score with a tiny p-value means the groups really are different.</flash-card>
+<flash-card term="PCA">Principal Component Analysis; combines many features into fewer new features (principal components) that keep most of the information</flash-card>
+<flash-card term="explained variance">How much of the data's information one principal component keeps</flash-card>
+</flash-cards>
+
 ## Exercise 1
 
 A taxi company charges using the equation $y = 2.5x + 4$, where $x$ is the number of miles driven and $y$ is the total cost in dollars.

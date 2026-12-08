@@ -81,6 +81,9 @@ const unitInfo = {
 // Optionally tag a file with the Colorado CS standards it covers (codes and descriptions are in
 // standards.js). They show as badges at the end of the page:
 //     { file: "Recursion-Lab", type: "assignment", unit: 5, standards: ["CS.HS.1.2", "CS.HS.3.2"] },
+// Exercises in Data Structures and Pi's and Python get a "Download Template" button (a fill-in .md file).
+// To give an exercise in another class one too, add template: true:
+//     { file: "Statistics-and-Matrices-Math-Practice", type: "exercise", unit: 0, template: true },
 // Comment out a line to hide that file.
 const curriculum = {
             "Pi's-and-Python": [
@@ -251,7 +254,7 @@ const curriculum = {
                 // Unit 0: Data Foundations (Labs 1–2)
                 { file: "Math-Background-Pre-assessment", displayName: "Math Background Pre-assessment",  type: "assignment", unit: 0 },
                 { file: "Statistics-and-Matrices-Notes", type: "notes", unit: 0 },
-                { file: "Statistics-and-Matrices-Math-Practice", type: "exercise", unit: 0, standards: ["CS.HS.1.1", "CS.HS.1.6", "CS.HS.3.1", "MA.HS.N-VM.B", "MA.HS.N-VM.C", "MA.HS.S-ID.A", "LINALG.II", "AP.STAT.1.7"] },
+                { file: "Statistics-and-Matrices-Math-Practice", type: "exercise", unit: 0, template: true, standards: ["CS.HS.1.1", "CS.HS.1.6", "CS.HS.3.1", "MA.HS.N-VM.B", "MA.HS.N-VM.C", "MA.HS.S-ID.A", "LINALG.II", "AP.STAT.1.7"] },
                 { file: "pandas-Notes", type: "notes", unit: 0 },
                 { file: "NumPy-and-Images-Notes", type: "notes", unit: 0 },
                 { file: "Images-Are-Just-Arrays-Lab", type: "assignment", unit: 0, standards: ["CS.HS.1.1", "CS.HS.1.6", "CS.HS.3.1", "CS.HS.3.3", "MA.HS.N-VM.C", "LINALG.IX"] },
@@ -260,13 +263,13 @@ const curriculum = {
                 { file: "Data-as-Argument", type: "wfr", unit: 0, standards: ["CS.HS.3.5", "MA.HS.S-IC.B", "MA.HS.S-ID.B", "AP.STAT.1.12", "AP.STAT.1.13"] },
 
                 // Unit 1: Classical Machine Learning (Labs 3–4)
-                { file: "Distance-Probability-and-Loss-Math-Practice", displayName: "Distance, Probability, and Loss Math Practice", type: "exercise", unit: 1, standards: ["CS.HS.1.1", "CS.HS.3.1", "MA.HS.A-SSE.A", "MA.HS.N-VM.A", "MA.HS.S-ID.B", "MA.HS.S-ID.C", "AP.STAT.2.4", "AP.STAT.2.6", "AP.STAT.5.3"] },
+                { file: "Distance-Probability-and-Loss-Math-Practice", displayName: "Distance, Probability, and Loss Math Practice", type: "exercise", unit: 1, template: true, standards: ["CS.HS.1.1", "CS.HS.3.1", "MA.HS.A-SSE.A", "MA.HS.N-VM.A", "MA.HS.S-ID.B", "MA.HS.S-ID.C", "AP.STAT.2.4", "AP.STAT.2.6", "AP.STAT.5.3"] },
                 { file: "Customer-Personas-with-K-Means-Lab", displayName: "Customer Personas with K-Means Lab", type: "assignment", unit: 1, standards: ["CS.HS.1.1", "CS.HS.1.6", "CS.HS.1.8", "CS.HS.3.1", "CS.HS.3.3", "CS.HS.3.4", "CS.HS.5.1", "MA.HS.N-VM.A", "MA.HS.S-ID.B"] },
                 { file: "Titanic-Survival-Classification-Lab", type: "assignment", unit: 1, standards: ["CS.HS.1.1", "CS.HS.1.6", "CS.HS.1.8", "CS.HS.3.1", "CS.HS.3.3", "CS.HS.5.1", "CS.HS.5.3", "MA.HS.A-SSE.A", "MA.HS.F-LE.B", "MA.HS.N-Q.A", "MA.HS.S-IC.B", "MA.HS.S-ID.A", "MA.HS.S-ID.B", "AP.STAT.2.1", "AP.STAT.2.2", "AP.STAT.2.6"] },
                 { file: "The-5-Whys", type: "wfr", unit: 1, standards: ["CS.HS.3.4"] },
 
                 // Unit 2: Neural Networks (Labs 5–7)
-                { file: "How-Networks-Learn-Math-Practice", type: "exercise", unit: 2, standards: ["CS.HS.1.1", "CS.HS.3.1", "MA.HS.F-IF.B", "MA.HS.F-IF.C", "MA.HS.F-LE.A", "MA.HS.N-VM.B", "MA.HS.N-VM.C", "LINALG.I", "LINALG.II"] },
+                { file: "How-Networks-Learn-Math-Practice", type: "exercise", unit: 2, template: true, standards: ["CS.HS.1.1", "CS.HS.3.1", "MA.HS.F-IF.B", "MA.HS.F-IF.C", "MA.HS.F-LE.A", "MA.HS.N-VM.B", "MA.HS.N-VM.C", "LINALG.I", "LINALG.II"] },
                 { file: "Build-a-Neural-Network-by-Hand-Lab", type: "assignment", unit: 2, standards: ["CS.HS.1.1", "CS.HS.1.6", "CS.HS.1.8", "CS.HS.3.1", "CS.HS.3.3", "CS.HS.5.1", "MA.HS.F-IF.C", "MA.HS.N-VM.B", "MA.HS.N-VM.C", "LINALG.I", "LINALG.II", "LINALG.IX"] },
                 { file: "Ticket-Price-Regression-in-Keras-Lab", type: "assignment", unit: 2, standards: ["CS.HS.1.1", "CS.HS.1.6", "CS.HS.1.8", "CS.HS.3.1", "CS.HS.3.3", "CS.HS.3.4", "CS.HS.5.1", "CS.HS.5.3", "MA.HS.A-SSE.A", "MA.HS.F-IF.B", "MA.HS.F-IF.C", "MA.HS.F-LE.A", "MA.HS.F-LE.B", "MA.HS.N-Q.A", "MA.HS.N-VM.C", "MA.HS.S-IC.B", "MA.HS.S-ID.A", "MA.HS.S-ID.B", "MA.HS.S-ID.C", "AP.STAT.5.1", "AP.STAT.5.3", "AP.STAT.5.4", "AP.STAT.5.5"] },
                 { file: "Why-Did-the-Model-Say-No-Lab", displayName: "Why Did the Model Say No? Lab", type: "assignment", unit: 2, standards: ["CS.HS.1.1", "CS.HS.1.6", "CS.HS.3.1", "CS.HS.3.3", "CS.HS.3.5", "CS.HS.5.3", "CS.HS.5.4", "MA.HS.A-SSE.A", "MA.HS.S-IC.B", "MA.HS.S-ID.B", "AP.STAT.2.2", "AP.STAT.2.6"] },

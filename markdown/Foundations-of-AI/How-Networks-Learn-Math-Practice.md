@@ -6,6 +6,48 @@
 3. Compare the shape, output range, and typical uses of ReLU, Sigmoid, and Tanh activation functions.
 4. Use TensorFlow Playground to observe how activation functions and network structure affect what a model can learn.
 
+<flash-cards title="Unit 2 Vocabulary">
+<flash-card term="matrix multiplication">Each entry of the result is a row of the first matrix times a column of the second: multiply matching entries, then add. The order matters.</flash-card>
+<flash-card term="neuron">One unit in a layer. It multiplies each input by a weight, adds them up with its bias, then applies an activation function.</flash-card>
+<flash-card term="layer">A group of neurons calculated together with one matrix multiplication, <i>Wx</i> + <i>b</i></flash-card>
+<flash-card term="weight">How much a neuron cares about one input. Each row of a layer's weight matrix holds the weights for one neuron.</flash-card>
+<flash-card term="bias">A number each neuron adds after multiplying by the weights, so it can shift its output up or down</flash-card>
+<flash-card term="hidden layer">A layer between the inputs and the output. It lets the network learn patterns a straight line can't.</flash-card>
+<flash-card term="perceptron">The simplest neural network: one neuron that adds up weighted inputs and makes a yes/no decision</flash-card>
+<flash-card term="forward pass">Running the inputs through every layer, one after another, to get a prediction</flash-card>
+<flash-card term="backpropagation">Working backward from the loss to find how much each weight caused the error, so each one can be updated</flash-card>
+<flash-card term="activation function">A function each neuron applies to its output. It adds curves (non-linearity) to the network.</flash-card>
+<flash-card term="non-linearity">Curves that let a network fit patterns a straight line can't. Without it, any number of layers collapses into one linear model.</flash-card>
+<flash-card term="ReLU">Flat at 0 for negative inputs and a straight line for positive inputs. Output range: 0 to ∞. The usual choice for hidden layers.</flash-card>
+<flash-card term="sigmoid">An S-curve with outputs from 0 to 1, so it can be read as a probability. Used for the output of yes/no classifiers.</flash-card>
+<flash-card term="tanh">An S-curve with outputs from -1 to 1, centered at 0. Used in hidden layers.</flash-card>
+<flash-card term="decision boundary">The line or shape where the model's prediction switches from one class to the other</flash-card>
+<flash-card term="loss">How wrong the model's predictions are; training tries to make it smaller</flash-card>
+<flash-card term="loss curve">A graph of the loss after each epoch. It should drop and then level off.</flash-card>
+<flash-card term="gradient descent">Updating each weight a small step in the direction opposite the slope of the loss: new <i>w</i> = <i>w</i> − learning rate × slope</flash-card>
+<flash-card term="slope of the loss">Which way is "uphill" for the loss. A slope of 0 means the loss is flat, usually at a minimum.</flash-card>
+<flash-card term="learning rate">How big a step the model takes each time it updates its weights. Too big, and it overshoots the minimum.</flash-card>
+<flash-card term="epoch">One full pass through the training data</flash-card>
+<flash-card term="linear regression">A model that predicts a number by multiplying each feature by a weight and adding them up</flash-card>
+<flash-card term="feature engineering">Creating or changing features so the model can use them, like turning <code>"one"</code> stop into <code>1</code></flash-card>
+<flash-card term="one-hot encoding">Turning a category into several 0/1 columns, one per value (<code>class_Economy</code>, <code>class_Business</code>)</flash-card>
+<flash-card term="scaling">Putting features on the same range so no single feature controls training</flash-card>
+<flash-card term="mean absolute error (MAE)">The average distance between the predicted and real values</flash-card>
+<flash-card term="logistic regression">A simple model that predicts the probability of a yes/no outcome. A good baseline for classification.</flash-card>
+<flash-card term="imbalanced data">A dataset where one class is much more common than the other, like far more approvals than rejections</flash-card>
+<flash-card term="class weights">Telling the model to count mistakes on the rarer class more, so it doesn't just ignore that class</flash-card>
+<flash-card term="ROC-AUC">A score from 0 to 1 for how well a classifier separates the two classes at every threshold. 0.5 is guessing; 1 is perfect.</flash-card>
+<flash-card term="SHAP">A tool that measures how much each feature pushed the model's predictions up or down, overall and for each person</flash-card>
+<flash-card term="LIME">A tool that explains one prediction at a time by testing small changes to that one example</flash-card>
+<flash-card term="proxy feature">A feature that stands in for a sensitive one, like a ZIP code that reveals race, so bias can remain after the sensitive feature is removed</flash-card>
+<flash-card term="model card">A short document about a model: its intended use, how well it works for each group, what drives it, and its known risks</flash-card>
+<flash-card term="adversary">An opponent that tries to make you fail; here, a model that picks the challenge you're most likely to fail</flash-card>
+<flash-card term="label">The answer the model learns to predict, like whether the player failed a challenge (1) or not (0)</flash-card>
+<flash-card term="baseline">A simple model or rule to compare against, so you know if your real model actually helps</flash-card>
+<flash-card term="data leakage">When information from the testing data sneaks into training, so the model looks better than it really is</flash-card>
+<flash-card term="A/B test">An experiment that compares two versions (A and B) by having people use both and measuring the difference</flash-card>
+</flash-cards>
+
 ## Exercise 1
 
 For each pair, decide whether the matrices can be multiplied in the order given. If they can, give the dimensions of the result.

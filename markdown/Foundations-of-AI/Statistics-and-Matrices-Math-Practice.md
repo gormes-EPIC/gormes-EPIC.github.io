@@ -8,6 +8,41 @@
 3. Represent data and images as vectors and matrices, and identify their dimensions.
 4. Perform basic matrix operations, including addition, scalar multiplication, and transposition, and crop, compress, flip, and rotate a grid of pixels.
 
+<flash-cards title="Unit 0 Vocabulary">
+<flash-card term="mean">The average: add the values, then divide by how many there are</flash-card>
+<flash-card term="median">The middle value once the values are in order</flash-card>
+<flash-card term="mode">The value that appears most often</flash-card>
+<flash-card term="range">The largest value minus the smallest</flash-card>
+<flash-card term="standard deviation">How far values usually are from the mean</flash-card>
+<flash-card term="outlier">A value far away from the rest of the data, like a typo or a rare extreme case</flash-card>
+<flash-card term="rate">A fraction of the total, like wins ÷ games played</flash-card>
+<flash-card term="correlation">How strongly two numeric columns move together, from -1 to 1</flash-card>
+<flash-card term="missing value">An empty entry in a dataset, shown as <code>NaN</code> in <code>pandas</code></flash-card>
+<flash-card term="data cleaning">Fixing or removing incorrect, missing, duplicate, or inconsistently formatted data</flash-card>
+<flash-card term="cleaning log">A list of every change you made to your data and why</flash-card>
+<flash-card term="visualization">A chart or graph that represents data, such as a bar chart, line graph, histogram, or scatter plot</flash-card>
+<flash-card term="pivot table">A table that summarizes one column, broken down by two others (like average price by city and year)</flash-card>
+<flash-card term="dataframe">A table of rows and columns, like a SQL table</flash-card>
+<flash-card term="series">One column of a dataframe</flash-card>
+<flash-card term="index (pandas)">The row labels of a dataframe (0, 1, 2, … by default)</flash-card>
+<flash-card term="merge">Combining two dataframes on a shared column, like a SQL <code>JOIN</code></flash-card>
+<flash-card term="aggregate">Summarizing many rows into one value, like a count, sum, average, or max</flash-card>
+<flash-card term="vector">A list of numbers in one row or one column</flash-card>
+<flash-card term="matrix">A grid of numbers in rows and columns</flash-card>
+<flash-card term="dimensions">The size of a matrix, written rows × columns</flash-card>
+<flash-card term="transpose">Flipping a matrix so its rows become columns</flash-card>
+<flash-card term="array">A grid of numbers that all have the same type. Images are stored as arrays of pixel values.</flash-card>
+<flash-card term="shape">The size of an array in each direction, like <code>(rows, columns)</code> or <code>(height, width, channels)</code></flash-card>
+<flash-card term="index (NumPy)">The position of a value in an array; counting starts at 0</flash-card>
+<flash-card term="slicing">Selecting part of an array using <code>arr[start:stop:step]</code></flash-card>
+<flash-card term="dtype">The type of number an array stores, like <code>uint8</code> or <code>float64</code></flash-card>
+<flash-card term="`uint8`">Whole numbers from 0 to 255; the type most photos use</flash-card>
+<flash-card term="pixel">The smallest unit of a digital image; a single point of color</flash-card>
+<flash-card term="color channel">One layer of an image that stores a single color (red, green, or blue) for every pixel</flash-card>
+<flash-card term="grayscale">An image with one brightness value per pixel instead of three color values</flash-card>
+<flash-card term="kernel">A small grid of numbers (like 3×3) that slides over an image to make each new pixel from its neighbors</flash-card>
+</flash-cards>
+
 ## Exercise 1
 
 A student's last five quiz scores are: 7, 9, 4, 9, 6. Find the mean, median, mode, and range.

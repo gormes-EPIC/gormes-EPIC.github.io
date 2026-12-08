@@ -4162,10 +4162,11 @@
                 const isTutorial = className === TUTORIALS_FOLDER;
 
                 const hasChecklist = typeof checklistText === 'string';
-                // Exercises in TEMPLATE_CLASSES get a Download Template button instead of Quiz Mode
-                // (see downloadExerciseTemplate()).
+                // Exercises in TEMPLATE_CLASSES, or with template: true in curriculum.js, get a Download
+                // Template button instead of Quiz Mode (see downloadExerciseTemplate()).
                 const exerciseListing = (curriculum[className] || []).find(item => item.file === assignmentName);
-                const offersTemplate = TEMPLATE_CLASSES.includes(className) && exerciseListing?.type === 'exercise';
+                const offersTemplate = (TEMPLATE_CLASSES.includes(className) || exerciseListing?.template === true)
+                    && exerciseListing?.type === 'exercise';
                 // Other exercise files with <quiz-mode></quiz-mode> get a Quiz Mode button (see setUpQuiz()).
                 const hasQuiz = !offersTemplate && markdownText.includes('<quiz-mode>');
                 // Pages with <fill-in> boxes get a Download PDF button under the last box (see setUpFillIns()).
