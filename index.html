@@ -1557,6 +1557,31 @@
             return `${date.toLocaleDateString(undefined, { weekday: 'long' })}, ${date.toLocaleDateString(undefined, { month: 'long' })} ${day}${suffix}`;
         }
 
+        // The "Due Today" box at the top of an agenda: everything in duedates.js due on that date, each
+        // linked to its page (things with no page, like quizzes, are plain text). Empty if nothing is due.
+        function dueOnDateHTML(className, date) {
+            const due = getDueDates(className).filter(entry => entry.due === date);
+            if (due.length === 0) return '';
+            const files = curriculum[className] || [];
+            const items = due.map(entry => {
+                const item = entry.file ? files.find(f => f.file === entry.file) : null;
+                const name = item ? getDisplayName(item) : (entry.name || entry.file.replace(/-/g, ' '));
+                const icon = item ? TYPE_ICONS[item.type] : null;
+                const label = item
+                    ? `<a href="#${className}/${item.file}">${name}</a>`
+                    : `<span>${name}</span>`;
+                return `<li class="due-today-item${item ? ` type-${item.type}` : ''}">
+                        <span class="type-dot">${icon ? `<img src="${icon.src}" alt="${icon.label}:">` : ''}</span>
+                        ${label}
+                        ${entry.points ? `<span class="due-today-points">${entry.points} pts</span>` : ''}
+                    </li>`;
+            }).join('');
+            return `<div class="due-today-box" role="note" aria-label="Due today">
+                    <div class="due-today-title"><span class="due-today-pin" aria-hidden="true"></span>Due Today</div>
+                    <ul class="due-today-list">${items}</ul>
+                </div>`;
+        }
+
         // The Assignment Calendar page, built from duedates.js as markdown: every due date in order,
         // with each assignment linking to its page.
         function buildAssignmentCalendarMarkdown(className) {
@@ -1828,10 +1853,12 @@
 
                 // The circle shows the file's type as an icon. A type without an icon keeps its tag on the right.
                 html += `
-                    <a href="#${className}/${item.file}" class="list-item type-${item.type}">
+                    <a href="#${className}/${item.file}" class="list-item type-${item.type}${due?.due === getTodayString() ? ' is-due-today' : ''}">
                         <span class="type-dot"${icon ? ` title="${icon.label}"` : ''}>${icon ? `<img src="${icon.src}" alt="${icon.label}:">` : ''}</span>
                         <span class="list-item-text">${cleanFileName}</span>
-                        ${due ? `<span class="due-date">Due ${formatDueDate(due.due)}</span>` : ''}
+                        ${due ? (due.due === getTodayString()
+                            ? `<span class="due-date due-today-tag">Due Today</span>`
+                            : `<span class="due-date">Due ${formatDueDate(due.due)}</span>`) : ''}
                         ${icon ? '' : `<span class="badge ${badgeClass}">${item.type.toUpperCase()}</span>`}
                     </a>
                 `;
@@ -2139,7 +2166,7 @@
                 try {
                     const response = await fetch(`markdown/${className}/${AGENDA_FOLDER}/${today}.md`);
                     if (!response.ok) throw new Error('Agenda file not found.');
-                    todayHtml = `<div class="markdown-body">${marked.parse(await response.text())}</div>`;
+                    todayHtml = `${dueOnDateHTML(className, today)}<div class="markdown-body">${marked.parse(await response.text())}</div>`;
                 } catch (error) {
                     todayHtml = `<div class="error"><strong>Error:</strong> Could not load <code>markdown/${className}/${AGENDA_FOLDER}/${today}.md</code>.</div>`;
                 }
@@ -4150,6 +4177,7 @@
                     htmlContent = `
                         <h1>${formatWarmupDate(date)}</h1>
                         <p class="day-meta"><span class="day-label">Agenda</span></p>
+                        ${dueOnDateHTML(className, date)}
                         ${htmlContent}
                     `;
                 }

@@ -3629,3 +3629,67 @@ body.halloween-mode .agenda-box .unit-box {
     .flashcards-progress, .flashcards-study, .flashcards-done, .flashcards-reverse-label, .flashcards-count { display: none !important; }
     .flashcards-print { display: table; width: 100%; margin-top: 0.5rem; }
 }
+
+/* =====================================================================
+   Due Today (from duedates.js; dueOnDateHTML() in index.html).
+   A box at the top of an agenda listing what's due that day, and a tag on class-page rows that is
+   always visible (unlike other due dates, which show on hover).
+   ===================================================================== */
+.due-today-box {
+    margin: 0.75rem 0 1rem;
+    padding: 0.75rem 1rem;
+    border: 2px solid var(--class-color, var(--primary));
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--class-color, var(--primary)) 12%, transparent);
+}
+.due-today-title {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+}
+/* The pushpin icon (white in the file) is used as a mask, so it takes the title's color in every theme */
+.due-today-title { display: flex; align-items: center; gap: 0.4rem; }
+.due-today-pin {
+    width: 1.1rem;
+    height: 1.1rem;
+    flex-shrink: 0;
+    background: currentColor;
+    -webkit-mask: url("../assets/assignment-icons/pushpin.svg") center / contain no-repeat;
+    mask: url("../assets/assignment-icons/pushpin.svg") center / contain no-repeat;
+}
+.due-today-list { list-style: none; margin: 0; padding: 0; }
+.due-today-item {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.25rem 0;
+    font-weight: 600;
+}
+.due-today-item .type-dot { width: 26px; height: 26px; background: var(--type-color, #5c606b); }
+.due-today-item .type-dot img { width: 15px; height: 15px; }
+.due-today-item.type-notes { --type-color: var(--badge-note-text); }
+.due-today-item.type-assignment { --type-color: var(--badge-assign-text); }
+.due-today-item.type-exercise { --type-color: var(--badge-exercise-text); }
+.due-today-item.type-optional { --type-color: var(--badge-optional-text); }
+.due-today-item.type-document { --type-color: var(--badge-document-text); }
+.due-today-item.type-wfr { --type-color: var(--badge-wfr-text); }
+.due-today-item a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.due-today-points { margin-left: auto; font-size: 0.85rem; font-weight: 400; opacity: 0.75; white-space: nowrap; }
+
+/* Class-page rows due today: the tag always shows, as a filled pill in the row's type color */
+.unit-box .list-item .due-date.due-today-tag {
+    opacity: 1;
+    padding: 0.1rem 0.6rem;
+    border-radius: 999px;
+    background: var(--type-color, var(--primary));
+    color: var(--bg);
+    font-size: 0.75rem;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+.unit-box .list-item.is-due-today .type-dot { background: var(--type-color, var(--primary)); }
+@media print {
+    .due-today-box { border: 1px solid #000; background: none; }
+}
