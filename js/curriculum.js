@@ -78,6 +78,9 @@ const unitInfo = {
 // and the site shows it with dashes turned into spaces. To show a different name, add
 // `displayName`, for example:
 //     { file: "Intentions-and-Goal-setting", displayName: "Intentions and Goal-setting", type: "wfr", unit: 0 },
+// A practice quiz uses type: "quiz". Its page needs <quiz-mode></quiz-mode>, and it opens straight
+// into Quiz Mode. Leave it out of duedates.js so it has no due date:
+//     { file: "Unit-0-Practice-Quiz", type: "quiz", unit: 0 },
 // Optionally tag a file with the Colorado CS standards it covers (codes and descriptions are in
 // standards.js). They show as badges at the end of the page:
 //     { file: "Recursion-Lab", type: "assignment", unit: 5, standards: ["CS.HS.1.2", "CS.HS.3.2"] },
@@ -149,6 +152,7 @@ const curriculum = {
                 { file: "My-Strengths-and-Weaknesses", type: "wfr", unit: 0 },
                 { file: "Object-Oriented-Programming-Principles-Notes", type: "notes", unit: 0 },
                 { file: "Object-Oriented-Programming-Principles-Lab", type: "assignment", unit: 0, standards: ["CS.HS.1.1", "CS.HS.1.2", "CS.HS.1.3", "CS.HS.1.5", "CS.HS.1.6", "CS.HS.3.1", "CS.HS.3.2"] },
+                { file: "Unit-0-Practice-Quiz", type: "quiz", unit: 0 },
                 { file: "Card-Game-Engine-Optional-Lab", type: "optional", unit: 0, standards: ["CS.HS.1.1", "CS.HS.1.2", "CS.HS.1.3", "CS.HS.1.5", "CS.HS.1.6", "CS.HS.3.1", "CS.HS.3.2"] },
                 
                 { file: "Big-O-Notation-and-Sorting-Algorithms-Notes", type: "notes", unit: 1 },
@@ -156,6 +160,7 @@ const curriculum = {
                 { file: "Big-O-Notation-and-Sorting-Algorithms-Exercises", type: "exercise", unit: 1, standards: ["CS.HS.1.1", "CS.HS.1.2", "CS.HS.1.3", "CS.HS.1.6", "MA.HS.A-APR.A", "MA.HS.A-CED.A", "MA.HS.A-REI.A", "MA.HS.A-SSE.A", "MA.HS.A-SSE.B", "MA.HS.F-BF.A", "MA.HS.F-BF.B", "MA.HS.F-IF.A", "MA.HS.F-IF.B", "MA.HS.F-IF.C", "MA.HS.F-LE.A", "MA.HS.N-RN.A", "AP.CALC.LIM-1", "AP.CALC.LIM-7"] },
                 { file: "Quad-Sorts-Lab", type: "assignment", unit: 1, standards: ["CS.HS.1.1", "CS.HS.1.2", "CS.HS.1.3", "CS.HS.1.6", "CS.HS.3.1", "CS.HS.3.2", "MA.HS.A-APR.A", "MA.HS.A-CED.A", "MA.HS.A-REI.A", "MA.HS.A-SSE.A", "MA.HS.A-SSE.B", "MA.HS.F-BF.A", "MA.HS.F-BF.B", "MA.HS.F-IF.A", "MA.HS.F-IF.B", "MA.HS.F-IF.C", "MA.HS.F-LE.A", "MA.HS.N-RN.A", "MA.HS.S-ID.B", "MA.HS.S-ID.C", "AP.CALC.LIM-1", "AP.CALC.LIM-7"] },
                 { file: "State-of-the-Art", type: "wfr", unit: 1},
+                { file: "Unit-1-Practice-Quiz", type: "quiz", unit: 1 },
                 { file: "Quick-Sort-Optional-Lab", type: "optional", unit: 1, standards: ["CS.HS.1.1", "CS.HS.1.2", "CS.HS.1.3", "CS.HS.1.6", "CS.HS.3.1", "CS.HS.3.2", "MA.HS.F-IF.A"] },
                 { file: "Radix-Sort-Optional-Lab", type: "optional", unit: 1, standards: ["CS.HS.1.1", "CS.HS.1.2", "CS.HS.1.3", "CS.HS.1.6", "CS.HS.3.1", "CS.HS.3.2"] },
                 
@@ -164,6 +169,7 @@ const curriculum = {
                 { file: "Stack-and-Queue-Exercises", type: "exercise", unit: 2, standards: ["CS.HS.1.1", "CS.HS.1.2", "CS.HS.1.3", "CS.HS.1.6", "MA.HS.A-REI.A", "MA.HS.A-SSE.A"] },
                 { file: "Stack-and-Queue-Lab", type: "assignment", unit: 2, standards: ["CS.HS.1.1", "CS.HS.1.2", "CS.HS.1.3", "CS.HS.1.6", "CS.HS.3.1", "CS.HS.3.2", "AP.CALC.LIM-1", "AP.CALC.LIM-7"] },
                 { file: "Reverse-Polish-Notation-Lab", type: "assignment", unit: 2, standards: ["CS.HS.1.1", "CS.HS.1.2", "CS.HS.1.3", "CS.HS.1.6", "CS.HS.3.1", "CS.HS.3.2", "MA.HS.A-SSE.A"] },
+                { file: "Unit-2-Practice-Quiz", type: "quiz", unit: 2 },
                 { file: "Bracket-Checker-Optional-Lab", type: "optional", unit: 2, standards: ["CS.HS.1.1", "CS.HS.1.2", "CS.HS.1.3", "CS.HS.1.6", "CS.HS.3.1", "CS.HS.3.2"] },
                 { file: "Theme-Park-Line-Simulator-Optional-Lab", type: "optional", unit: 2, standards: ["CS.HS.1.1", "CS.HS.1.2", "CS.HS.1.3", "CS.HS.1.6", "CS.HS.3.1", "CS.HS.3.2", "MA.HS.S-IC.A", "MA.HS.S-ID.A", "AP.STAT.2.3"] },
                 
@@ -172,6 +178,7 @@ const curriculum = {
                 { file: "ArrayList-Lab", type: "assignment", unit: 3, standards: ["CS.HS.1.1", "CS.HS.1.2", "CS.HS.1.3", "CS.HS.1.6", "CS.HS.3.1", "CS.HS.3.2", "MA.HS.A-SSE.B", "MA.HS.F-BF.A", "MA.HS.F-IF.A", "MA.HS.F-LE.A"] },
                 { file: "Mid-term-WFR-Reflection", displayName: "Mid-term WFR Reflection", type: "wfr", unit: 3 },
                 { file: "Doubly-Linked-List-Lab", type: "assignment", unit: 3, standards: ["CS.HS.1.1", "CS.HS.1.2", "CS.HS.1.3", "CS.HS.1.6", "CS.HS.3.1", "CS.HS.3.2"] },
+                { file: "Unit-3-Practice-Quiz", type: "quiz", unit: 3 },
                 { file: "Build-Your-Own-ArrayList-Optional-Lab", type: "optional", unit: 3, standards: ["CS.HS.1.1", "CS.HS.1.2", "CS.HS.1.3", "CS.HS.1.6", "CS.HS.3.1", "CS.HS.3.2", "MA.HS.A-SSE.B", "MA.HS.F-BF.A", "MA.HS.F-IF.A", "MA.HS.F-LE.A"] },
 
                 { file: "Tree-Notes", type: "notes", unit: 4 },
@@ -182,12 +189,14 @@ const curriculum = {
                 { file: "Heap-Notes", type: "notes", unit: 4 },
                 { file: "Heap-Exercises", type: "exercise", unit: 4, standards: ["CS.HS.1.1", "CS.HS.1.2", "CS.HS.1.3", "CS.HS.1.6"] },
                 { file: "Priority-Queue-Lab", type: "assignment", unit: 4, standards: ["CS.HS.1.1", "CS.HS.1.2", "CS.HS.1.3", "CS.HS.1.6", "CS.HS.3.1", "CS.HS.3.2", "MA.HS.F-BF.B", "MA.HS.F-LE.A"] },
+                { file: "Unit-4-Practice-Quiz", type: "quiz", unit: 4 },
 
                 { file: "Refining-Your-Resume", type: "wfr", unit: 5},
                 { file: "Graph-Notes", type: "notes", unit: 5 },
                 { file: "Graph-Exercises", type: "exercise", unit: 5, standards: ["CS.HS.1.1", "CS.HS.1.2", "CS.HS.1.3", "CS.HS.1.6", "MA.HS.N-VM.C"] },
                 { file: "Graphs-Lab", type: "assignment", unit: 5, standards: ["CS.HS.1.1", "CS.HS.1.2", "CS.HS.1.3", "CS.HS.1.6", "CS.HS.3.1", "CS.HS.3.2", "MA.HS.N-VM.C"] },
                 { file: "Update-Your-Portfolio", type: "wfr", unit: 5 },
+                { file: "Unit-5-Practice-Quiz", type: "quiz", unit: 5 },
 
                 // { file: "Data-Utility-Lab", type: "assignment", unit: 6 },
 

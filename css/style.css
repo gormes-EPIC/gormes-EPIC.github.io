@@ -23,6 +23,8 @@
     /* WFR Colors (Yellow) */
     --badge-wfr-bg: rgba(234, 179, 8, 0.2);
     --badge-wfr-text: #facc15;
+    --badge-quiz-bg: rgba(34, 211, 238, 0.18);
+    --badge-quiz-text: #22d3ee;
 }
 
 /* Automatically scale up the UI on screens wider than 1200px */
@@ -52,6 +54,8 @@ body.light-mode {
     --badge-document-text: #c2410c;
     --badge-wfr-bg: #fef9c3;
     --badge-wfr-text: #a16207;
+    --badge-quiz-bg: #cffafe;
+    --badge-quiz-text: #0e7490;
 }
 
 /* Ocean Theme */
@@ -74,6 +78,8 @@ body.ocean-mode {
     --badge-document-text: #fdba74;
     --badge-wfr-bg: rgba(234, 179, 8, 0.2);
     --badge-wfr-text: #fde047;
+    --badge-quiz-bg: rgba(34, 211, 238, 0.2);
+    --badge-quiz-text: #a5f3fc;
 }
 
 /* Forest Theme */
@@ -96,6 +102,8 @@ body.forest-mode {
     --badge-document-text: #fdba74;
     --badge-wfr-bg: rgba(250, 204, 21, 0.2);
     --badge-wfr-text: #fef08a;
+    --badge-quiz-bg: rgba(34, 211, 238, 0.2);
+    --badge-quiz-text: #a5f3fc;
 }
 
 /* Sunset Theme */
@@ -118,6 +126,8 @@ body.sunset-mode {
     --badge-document-text: #ffedd5;
     --badge-wfr-bg: rgba(202, 138, 4, 0.3);
     --badge-wfr-text: #fef9c3;
+    --badge-quiz-bg: rgba(34, 211, 238, 0.2);
+    --badge-quiz-text: #a5f3fc;
 }
 
 /* Pink Theme: a light, Barbie-pink theme */
@@ -140,6 +150,8 @@ body.pink-mode {
     --badge-document-text: #be123c;
     --badge-wfr-bg: #fef9c3;
     --badge-wfr-text: #a16207;
+    --badge-quiz-bg: #cffafe;
+    --badge-quiz-text: #0e7490;
 }
 body.pink-mode .markdown-body a { color: #c2187a; }
 body.pink-mode .markdown-body pre {
@@ -183,6 +195,8 @@ body.oldschool-mode {
     --badge-document-text: #000000;
     --badge-wfr-bg: transparent;
     --badge-wfr-text: #000000;
+    --badge-quiz-bg: transparent;
+    --badge-quiz-text: #000000;
 
     font-family: "Times New Roman", Times, serif;
 }
@@ -385,6 +399,8 @@ body.starwars-mode {
     --badge-document-text: #fca5a5;
     --badge-wfr-bg: rgba(192, 132, 252, 0.18);
     --badge-wfr-text: #d8b4fe;
+    --badge-quiz-bg: rgba(34, 211, 238, 0.18);
+    --badge-quiz-text: #67e8f9;
 
     /* Stars: a few layers of tiny dots, repeated at different sizes so the pattern doesn't look tiled */
     background-color: #05060d;
@@ -453,6 +469,8 @@ body.hotdog-mode {
     --badge-document-text: #b00000;
     --badge-wfr-bg: #000000;
     --badge-wfr-text: #ffffff;
+    --badge-quiz-bg: transparent;
+    --badge-quiz-text: #ffffff;
 }
 /* Square corners and no soft shadows, like 1992 */
 body.hotdog-mode * { border-radius: 0 !important; }
@@ -556,6 +574,8 @@ body.hacker-mode {
     --badge-document-text: #bbf7d0;
     --badge-wfr-bg: #e5e5e5;
     --badge-wfr-text: #0a0a0a;
+    --badge-quiz-bg: rgba(34, 211, 238, 0.15);
+    --badge-quiz-text: #22d3ee;
 }
 body.hacker-mode .markdown-body a { color: var(--primary); }
 /* Terminal-style monospace font across the whole page, including form controls */
@@ -927,6 +947,10 @@ body:not([class*="-mode"]) h3 { color: var(--text); }
     background-color: var(--badge-wfr-bg);
     color: var(--badge-wfr-text);
 }
+.badge-quiz {
+    background-color: var(--badge-quiz-bg);
+    color: var(--badge-quiz-text);
+}
 
 /* About Me button, centered under the class cards */
 .about-link {
@@ -1259,6 +1283,20 @@ quiz-answer { display: none; }
 }
 .quiz-summary { text-align: center; padding: 2rem 1rem; }
 .quiz-score { font-size: 1.5rem; font-weight: 700; color: var(--primary); }
+.quiz-review { max-width: 32rem; margin: 1rem auto; text-align: left; }
+.quiz-review[hidden] { display: none; }
+.quiz-review p { font-weight: 700; margin-bottom: 0.25rem; }
+.quiz-review ul { margin: 0; padding-left: 1.25rem; }
+.quiz-review-link {
+    background: none;
+    border: none;
+    padding: 0.15rem 0;
+    color: var(--primary);
+    font: inherit;
+    text-align: left;
+    text-decoration: underline;
+    cursor: pointer;
+}
 
 /* --- Checklist Mode --- */
 #checklist-view[hidden], #full-view[hidden] { display: none; }
@@ -1783,6 +1821,7 @@ body.has-sidebar.sidebar-open #course-sidebar { transform: none; }
 .sidebar-dot.badge-optional { background: var(--badge-optional-text); }
 .sidebar-dot.badge-document { background: var(--badge-document-text); }
 .sidebar-dot.badge-wfr { background: var(--badge-wfr-text); }
+.sidebar-dot.badge-quiz { background: var(--badge-quiz-text); }
 
 /* Button that brings the outline back once it's hidden */
 #sidebar-open-btn {
@@ -2337,6 +2376,7 @@ body.class-view #app {
 .list-item.type-optional { --type-color: var(--badge-optional-text); }
 .list-item.type-document { --type-color: var(--badge-document-text); }
 .list-item.type-wfr { --type-color: var(--badge-wfr-text); }
+.list-item.type-quiz { --type-color: var(--badge-quiz-text); }
 /* The circle on each file row holds an icon for the file's type (assets/assignment-icons, light gray),
    so it uses a dark gray that the icon shows up on in every theme */
 .type-dot {
@@ -3165,6 +3205,8 @@ body.snowy-mode {
     --badge-document-text: #a4511b;
     --badge-wfr-bg: #f4efd2;
     --badge-wfr-text: #8a6d0b;
+    --badge-quiz-bg: #d5f1f5;
+    --badge-quiz-text: #0e6d7c;
 
     background-color: #dde2e8;
     background-image: linear-gradient(180deg, #98a2b0 0%, #bcc4ce 45%, #dde1e7 100%);
@@ -3429,6 +3471,8 @@ body.halloween-mode {
     --badge-document-text: #fda4af;
     --badge-wfr-bg: rgba(250, 204, 21, 0.16);
     --badge-wfr-text: #fde047;
+    --badge-quiz-bg: rgba(34, 211, 238, 0.16);
+    --badge-quiz-text: #67e8f9;
 
     background-color: #1d0833;
     background-image: linear-gradient(180deg, #12031f 0%, #2e0c4f 40%, #5a1f86 80%, #7a2e8f 100%);
@@ -3675,6 +3719,7 @@ body.halloween-mode .agenda-box .unit-box {
 .due-today-item.type-optional { --type-color: var(--badge-optional-text); }
 .due-today-item.type-document { --type-color: var(--badge-document-text); }
 .due-today-item.type-wfr { --type-color: var(--badge-wfr-text); }
+.due-today-item.type-quiz { --type-color: var(--badge-quiz-text); }
 .due-today-item a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .due-today-points { margin-left: auto; font-size: 0.85rem; font-weight: 400; opacity: 0.75; white-space: nowrap; }
 

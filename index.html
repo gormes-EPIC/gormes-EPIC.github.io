@@ -1499,6 +1499,7 @@
             if (type === 'optional') return 'badge-optional';
             if (type === 'document') return 'badge-document';
             if (type === 'wfr') return 'badge-wfr';
+            if (type === 'quiz') return 'badge-quiz';
             return ''; // Default fallback
         }
 
@@ -1512,6 +1513,7 @@
             exercise: { src: 'assets/assignment-icons/exercises.svg', label: 'Exercise' },
             optional: { src: 'assets/assignment-icons/optional.svg', label: 'Optional' },
             wfr: { src: 'assets/assignment-icons/wfr.svg', label: 'WFR' },
+            quiz: { src: 'assets/assignment-icons/practice_quiz.svg', label: 'Practice Quiz' },
         };
         const WARMUP_ICON = 'assets/assignment-icons/warmup.svg';
         // Type names for the course outline sidebar.
@@ -1521,7 +1523,8 @@
             assignment: 'Assignments',
             exercise: 'Exercises',
             optional: 'Optional',
-            wfr: 'WFR'
+            wfr: 'WFR',
+            quiz: 'Practice Quizzes'
         };
 
         // The name a file shows on the site: its `displayName` from curriculum.js (or warmups.js) if it
@@ -3533,7 +3536,7 @@
             return bigO ? bigO[1] : s;
         }
 
-        function setUpQuiz() {
+        function setUpQuiz(startInQuiz = false) {
             const fullView = document.getElementById('full-view');
             const toggleBtn = document.getElementById('quiz-toggle-btn');
             fullView.querySelectorAll('quiz-mode').forEach(marker => {
@@ -3570,6 +3573,10 @@
                 <p>You got</p>
                 <p class="quiz-score"></p>
                 <p>right on the first try.</p>
+                <div class="quiz-review" hidden>
+                    <p>Questions to review:</p>
+                    <ul></ul>
+                </div>
                 <div class="quiz-actions" style="justify-content: center">
                     <button type="button" class="btn quiz-restart-btn">Start Over</button>
                     <button type="button" class="btn quiz-exit-btn">Back to Full View</button>
@@ -3740,7 +3747,7 @@
                 if (answer) answer.before(panel); else section.append(panel);
             });
 
-            function show(newIndex) {
+            function show(newIndex, scroll = true) {
                 index = newIndex;
                 const done = index >= sections.length;
                 sections.forEach((section, i) => section.classList.toggle('quiz-current', i === index));
@@ -3748,15 +3755,31 @@
                 if (done) {
                     const right = sections.filter(section => section.firstTry === true).length;
                     summary.querySelector('.quiz-score').textContent = `${right} out of ${sections.length}`;
+                    // List the questions that weren't right on the first try, each a button back to it.
+                    const review = summary.querySelector('.quiz-review');
+                    const list = review.querySelector('ul');
+                    list.innerHTML = '';
+                    sections.forEach((section, i) => {
+                        if (section.firstTry === true) return;
+                        const item = document.createElement('li');
+                        const jump = document.createElement('button');
+                        jump.type = 'button';
+                        jump.className = 'quiz-review-link';
+                        jump.textContent = section.querySelector('h2')?.textContent || `Question ${i + 1}`;
+                        jump.addEventListener('click', () => show(i));
+                        item.append(jump);
+                        list.append(item);
+                    });
+                    review.hidden = !list.children.length;
                 }
                 label.textContent = done ? 'Finished!' : `Question ${index + 1} of ${sections.length}`;
                 backBtn.disabled = index === 0;
                 nextBtn.hidden = done;
                 nextBtn.textContent = index === sections.length - 1 ? 'Finish →' : 'Next →';
-                fullView.scrollIntoView({ block: 'start' });
+                if (scroll) fullView.scrollIntoView({ block: 'start' });
             }
 
-            function setQuizMode(on) {
+            function setQuizMode(on, scroll = true) {
                 fullView.classList.toggle('quiz-active', on);
                 toggleBtn.textContent = on ? 'Exit Quiz' : 'Quiz Mode';
                 toggleBtn.setAttribute('aria-pressed', String(on));
@@ -3765,7 +3788,7 @@
                     const answer = section.querySelector('.quiz-answer');
                     if (answer) answer.open = on && section.classList.contains('quiz-revealed');
                 });
-                if (on) show(Math.min(index, sections.length - 1));
+                if (on) show(Math.min(index, sections.length - 1), scroll);
                 else window.scrollTo(0, 0);
             }
 
@@ -3777,7 +3800,7 @@
             });
             summary.querySelector('.quiz-exit-btn').addEventListener('click', () => setQuizMode(false));
             toggleBtn.addEventListener('click', () => setQuizMode(!fullView.classList.contains('quiz-active')));
-            setQuizMode(false);
+            setQuizMode(startInQuiz, false);
         }
 
         function setUpTabs(root) {
@@ -4198,6 +4221,8 @@
                     && exerciseListing?.type === 'exercise';
                 // Other exercise files with <quiz-mode></quiz-mode> get a Quiz Mode button (see setUpQuiz()).
                 const hasQuiz = !offersTemplate && markdownText.includes('<quiz-mode>');
+                // Practice quizzes (type: "quiz" in curriculum.js) open straight into Quiz Mode.
+                const isPracticeQuiz = exerciseListing?.type === 'quiz';
                 // Pages with <fill-in> boxes get a Download PDF button under the last box (see setUpFillIns()).
                 const hasFillIns = markdownText.includes('<fill-in');
                 // Open in the visitor's default view (Style menu). No checklist? Always the full lab.
@@ -4290,7 +4315,7 @@
                 document.fonts?.ready.then(fitBannerTitle);
                 await enhanceMarkdown(assignmentName.split('/').pop().replace(/-/g, ' '));
 
-                if (hasQuiz) setUpQuiz();
+                if (hasQuiz) setUpQuiz(isPracticeQuiz);
                 if (hasFillIns) setUpFillIns(className, assignmentName);
                 if (offersTemplate) {
                     document.getElementById('template-btn').addEventListener('click', () => downloadExerciseTemplate(assignmentName, markdownText));
