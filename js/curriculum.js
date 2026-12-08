@@ -26,7 +26,7 @@ const classColors = {
 // Operating Systems" instead of just "Unit 0". A unit left out of this
 // list just displays as "Unit <number>".
 //
-// Add `icon: "assets/unit-icons/<class>/unitN.png"` to show a picture above the
+// Add `icon: "assets/unit-icons/<class>/unitN.svg"` to show a picture above the
 // unit's name on the class page (white icons look best). Each class has its own
 // folder: rpp (Pi's and Python), dsa (Data Structures and Algorithms),
 // swe (Software Engineering), fai (Foundations of AI). A unit without one
@@ -37,38 +37,38 @@ const classColors = {
 // checkboxes visitors see on the site, which only affect their own browser.
 const unitInfo = {
     "Pi's-and-Python": {
-        0: { name: "Linux and Operating Systems", icon: "assets/unit-icons/rpp/unit0.png" },
-        1: { name: "Variables and Functions", icon: "assets/unit-icons/rpp/unit1.png" },
-        2: { name: "If Statements", icon: "assets/unit-icons/rpp/unit2.png" },
-        3: { name: "Loops and Data Collections", icon: "assets/unit-icons/rpp/unit3.png" },
-        4: { name: "Objects", icon: "assets/unit-icons/rpp/unit4.png" },
-        5: { name: "Recursion", icon: "assets/unit-icons/rpp/unit5.png" },
-        6: { name: "Final Project", icon: "assets/unit-icons/rpp/unit6.png" }
+        0: { name: "Linux and Operating Systems", icon: "assets/unit-icons/rpp/unit0.svg" },
+        1: { name: "Variables and Functions", icon: "assets/unit-icons/rpp/unit1.svg" },
+        2: { name: "If Statements", icon: "assets/unit-icons/rpp/unit2.svg" },
+        3: { name: "Loops and Data Collections", icon: "assets/unit-icons/rpp/unit3.svg" },
+        4: { name: "Objects", icon: "assets/unit-icons/rpp/unit4.svg" },
+        5: { name: "Recursion", icon: "assets/unit-icons/rpp/unit5.svg" },
+        6: { name: "Final Project", icon: "assets/unit-icons/rpp/unit6.svg" }
     },
     "Data-Structures-and-Algorithms": {
-        0: { name: "Programming in Java", icon: "assets/unit-icons/dsa/unit0.png" },
-        1: { name: "Searching and Sorting", icon: "assets/unit-icons/dsa/unit1.png" },
-        2: { name: "Stacks and Queues", icon: "assets/unit-icons/dsa/unit2.png" },
-        3: { name: "Lists", icon: "assets/unit-icons/dsa/unit3.png" },
-        4: { name: "Trees and Heaps", icon: "assets/unit-icons/dsa/unit4.png" },
-        5: { name: "Graphs", icon: "assets/unit-icons/dsa/unit5.png" },
+        0: { name: "Programming in Java", icon: "assets/unit-icons/dsa/unit0.svg" },
+        1: { name: "Searching and Sorting", icon: "assets/unit-icons/dsa/unit1.svg" },
+        2: { name: "Stacks and Queues", icon: "assets/unit-icons/dsa/unit2.svg" },
+        3: { name: "Lists", icon: "assets/unit-icons/dsa/unit3.svg" },
+        4: { name: "Trees and Heaps", icon: "assets/unit-icons/dsa/unit4.svg" },
+        5: { name: "Graphs", icon: "assets/unit-icons/dsa/unit5.svg" },
         6: { name: "Final Project", visible: false},
         7: { name: "Optional"}
     },
     "Software-Engineering": {
-        0: { name: "CI/CD and Version Control", icon: "assets/unit-icons/swe/unit0.png" },
-        1: { name: "Databases with SQLite", icon: "assets/unit-icons/swe/unit1.png" },
-        2: { name: "How Computers Talk and APIs", icon: "assets/unit-icons/swe/unit2.png" },
-        3: { name: "Adversarial Simon", icon: "assets/unit-icons/swe/unit3.png" }
+        0: { name: "CI/CD and Version Control", icon: "assets/unit-icons/swe/unit0.svg" },
+        1: { name: "Databases with SQLite", icon: "assets/unit-icons/swe/unit1.svg" },
+        2: { name: "How Computers Talk and APIs", icon: "assets/unit-icons/swe/unit2.svg" },
+        3: { name: "Adversarial Simon", icon: "assets/unit-icons/swe/unit3.svg" }
     },
     "Foundations-of-AI": {
         // Follows "Foundations of AI — 10-Lab Sequence" (Dec 2026): five units, then the capstone.
-        0: { name: "Data Foundations", icon: "assets/unit-icons/fai/unit0.png" },
-        1: { name: "Classical Machine Learning", icon: "assets/unit-icons/fai/unit1.png" },
-        2: { name: "Neural Networks", icon: "assets/unit-icons/fai/unit2.png" },
-        3: { name: "Computer Vision and Tuning", icon: "assets/unit-icons/fai/unit3.png" },
-        4: { name: "Large Language Models", icon: "assets/unit-icons/fai/unit4.png" },
-        5: { name: "Capstone", icon: "assets/unit-icons/fai/unit5.png" },
+        0: { name: "Data Foundations", icon: "assets/unit-icons/fai/unit0.svg" },
+        1: { name: "Classical Machine Learning", icon: "assets/unit-icons/fai/unit1.svg" },
+        2: { name: "Neural Networks", icon: "assets/unit-icons/fai/unit2.svg" },
+        3: { name: "Computer Vision and Tuning", icon: "assets/unit-icons/fai/unit3.svg" },
+        4: { name: "Large Language Models", icon: "assets/unit-icons/fai/unit4.svg" },
+        5: { name: "Capstone", icon: "assets/unit-icons/fai/unit5.svg" },
         6: { name: "Optional", visible: false }
     }
 };
