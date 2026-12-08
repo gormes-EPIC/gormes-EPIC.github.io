@@ -3693,3 +3693,11 @@ body.halloween-mode .agenda-box .unit-box {
 @media print {
     .due-today-box { border: 1px solid #000; background: none; }
 }
+
+/* "Last updated <date>" at the bottom of each page (js/lastupdated.js) */
+.last-updated {
+    margin: 2rem 0 0;
+    font-size: 0.8rem;
+    opacity: 0.6;
+    text-align: right;
+}

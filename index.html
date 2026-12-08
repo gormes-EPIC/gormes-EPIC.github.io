@@ -154,6 +154,7 @@
     <script src="js/resources.js"></script>
     <script src="js/tutorials.js"></script>
     <script src="js/whatsnew.js"></script>
+    <script src="js/lastupdated.js"></script>
     <script src="assets/hex-error/hex-error.js"></script>
 
     <script>
@@ -4214,6 +4215,12 @@
                 // Its due date (duedates.js), shown right after the title in the banner.
                 const pageDue = getDueDate(className, assignmentName);
 
+                // "Last updated <date>" at the very bottom, from js/lastupdated.js (made from the git history).
+                const updated = typeof lastUpdated !== 'undefined' ? lastUpdated[`${className}/${assignmentName}`] : null;
+                const lastUpdatedHTML = updated && !isWarmupOrAgenda && !isCalendar
+                    ? `<p class="last-updated">Last updated ${new Date(...updated.split('-').map((n, i) => i === 1 ? n - 1 : +n)).toLocaleDateString(undefined, { month: 'long', day: 'numeric', year: 'numeric' })}</p>`
+                    : '';
+
                 // Pages end with badges for the standards they're tagged with in curriculum.js.
                 // Tagging is optional, so a page with no standards shows nothing.
                 if (listedFile?.standards?.length) htmlContent += standardsBadgesHTML(listedFile.standards);
@@ -4266,6 +4273,7 @@
                             ${marked.parse(checklistText)}
                         </div>
                     </div>` : ''}
+                    ${lastUpdatedHTML}
                     </div>
                     </div>
                 `;
