@@ -93,6 +93,9 @@
                             <button type="button" class="style-option" role="radio" data-pet="nate"><span class="style-swatch pet-swatch"></span>Nate</button>
                             <button type="button" class="style-option" role="radio" data-pet="alien-cat"><span class="style-swatch pet-swatch"></span>Alien Cat</button>
                             <button type="button" class="style-option" role="radio" data-pet="code-spirit"><span class="style-swatch pet-swatch"></span>Code Spirit</button>
+                            <button type="button" class="style-option" role="radio" data-pet="train"><span class="style-swatch pet-swatch"></span>Train</button>
+                            <button type="button" class="style-option" role="radio" data-pet="star"><span class="style-swatch pet-swatch"></span>Spinning Star</button>
+                            <button type="button" class="style-option" role="radio" data-pet="kenneth"><span class="style-swatch pet-swatch"></span>Kenneth Ronald Blue</button>
                             </div>
                             <p class="settings-hint">Your pet walks along the bottom of the page. Drag it to pick it up.</p>
                         </section>
@@ -1219,6 +1222,21 @@
                 heldFile: 'assets/sprites/code-spirit/code-spirit-hold.png',
                 width: 50, height: 50, // The art is 25 by 25, shown at 2x so the pixels stay sharp.
                 speed: 45,
+            },
+            train: {
+                files: ['assets/sprites/train/train1.png', 'assets/sprites/train/train2.png'],
+                width: 64, height: 66, // The art is 32 by 33, shown at 2x so the pixels stay sharp.
+                speed: 55,
+            },
+            star: {
+                files: [1, 2, 3, 4, 5, 6].map(i => `assets/sprites/star/star${i}.png`), // It spins as it moves.
+                width: 48, height: 48, // The frames are 16 by 16 (cut from Rotating Star.png), shown at 3x.
+                speed: 45,
+            },
+            kenneth: { // Kenneth Ronald Blue
+                files: [1, 2, 3].map(i => `assets/sprites/kenneth/blue${i}.png`),
+                width: 48, height: 51, // The tallest frame is 16 by 17, shown at 3x.
+                speed: 50,
             },
         };
 
