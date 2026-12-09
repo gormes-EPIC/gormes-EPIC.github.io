@@ -1,4 +1,5 @@
 # Data Scavenger Hunt
+![Scoring a goal](assets/fai/fifa.gif)
 
 ## Objectives
 1. Load and explore a multi-table dataset to locate the information needed to answer a question

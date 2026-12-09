@@ -1,11 +1,13 @@
 # Ticket Price Regression in Keras Lab
 
+![An animation of linear regression. Gray points show ticket prices that drop as the days left before the flight go up. A line starts at a random slant, with dotted lines showing how far off each point is. Epoch by epoch, the line tilts to fit the points while a small loss graph in the corner drops. At the end, the line predicts that a flight with 12 days left costs about 7,500 rupees.](assets/fai/ticket_price_regression.gif)
+
 ## Objectives
-1. Engineer features from ticket data, and normalize them with a Keras `Normalization` layer.
-2. Compare a linear regression baseline, a one-neuron Keras model, and a deeper neural network.
-3. Run an experiment grid of learning rates and epochs, and use training and validation loss curves to spot underfitting and overfitting.
-4. Evaluate predictions in dollars with MAE, RMSE, and a predicted-vs-actual plot.
-5. Save your model and serve it through a Flask or FastAPI endpoint that returns a price.
+1. Explore flight data with graphs, and engineer features: drop columns that don't help, turn `stops` into a number, one-hot encode categories, and scale numbers.
+2. Build a linear regression model in Keras (one `Dense` layer with one unit), train it, and plot its loss for each epoch.
+3. Test your model with mean absolute error (MAE), and explain what that error means in rupees.
+4. Experiment with epochs and learning rates, and compare a model with all features to one with only the numeric features.
+5. Save your best model, load it back, and use it to predict prices for new flights.
 
 ## Vocabulary
 

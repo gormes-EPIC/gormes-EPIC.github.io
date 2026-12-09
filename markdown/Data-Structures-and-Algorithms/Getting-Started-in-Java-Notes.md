@@ -104,7 +104,7 @@ The **default** is the value an instance variable gets if the constructor doesn'
 - A single character: `char`, in **single** quotes. Text: `String`, in **double** quotes.
 - Yes or no: `boolean`.
 
-### Why size matters
+### Why bits matters
 
 Each type has a fixed number of bits, so it can only store so many different values. With $n$ bits, you can store $2^n$ different values. A `byte` has 8 bits, so it can store $2^8 = 256$ values: -128 to 127.
 
@@ -115,6 +115,12 @@ int big = 2147483647;  // The largest int
 big = big + 1;
 System.out.println(big);  // -2147483648
 ```
+
+This happens in real programs. In the LEGO Star Wars switch game, I got so many studs that the counter went past the largest `int` and wrapped around to a negative number:
+
+![A video game's pause menu. The stud counter at the bottom is zoomed in, and it shows -1,863,769,131 studs.](assets/dsa/lego-star-wars.png)
+
+I really had 2,431,198,165 studs. That's more than 2,147,483,647, so the `int` overflowed and wrapped around. Using a `long` would have fixed it.
 
 Decimal types can't store most decimals exactly, so tiny rounding errors can appear:
 

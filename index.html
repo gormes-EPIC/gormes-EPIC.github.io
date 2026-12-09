@@ -1834,6 +1834,7 @@
 
             text = text.replace(/<quiz-mode>\s*<\/quiz-mode>\s*/g, '');
             text = text.replace(/<quiz-answer[^>]*>[\s\S]*?<\/quiz-answer>\s*/g, '');
+            text = text.replace(/<\/?no-vocab>/g, '');
 
             // Answer dropdowns become a place to write the answer. Other dropdowns (like reference code) stay.
             text = text.replace(/<details>\s*<summary>([\s\S]*?)<\/summary>[\s\S]*?<\/details>/g, (block, summary) =>
@@ -4757,8 +4758,11 @@
         // #glossary-tip. Plain words match the page's text (plurals too); code words, like `ArrayList`,
         // match inline code with exactly that text. A page only uses its own unit's words. Skipped on
         // quiz pages so it doesn't give answers away.
-        const GLOSSARY_SKIP = '.glossary-skip, pre, code, a, h1, h2, h3, h4, h5, h6, button, summary, label, input, textarea, select, .flashcards, .drag-sort, .drag-order, .sort-stepper, .katex, .glossary-term, .standards-row, .last-updated, .tab-list';
+        const GLOSSARY_SKIP = '.glossary-skip, no-vocab, pre, code, a, h1, h2, h3, h4, h5, h6, button, summary, label, input, textarea, select, .flashcards, .drag-sort, .drag-order, .sort-stepper, .katex, .glossary-term, .standards-row, .last-updated, .tab-list';
         const glossaryCache = {};
+        // Entries with needsArticle ("mean", "key", "range"...) are also everyday verbs or adjectives,
+        // so they only count right after one of these words ("the mean", not "What does it mean?").
+        const GLOSSARY_ARTICLE = /\b(the|a|an|its|their|our|your|his|her|each|every|same|overall|sample|population)\s+$/i;
 
         // Only the page's own unit's words, since a word can mean something else in another unit.
         function getGlossaryMatchers(className, unit) {
@@ -4823,6 +4827,7 @@
                     for (let match; (match = matchers.pattern.exec(text));) {
                         const entry = matchers.byWord.get(match[1].toLowerCase());
                         if (!entry || used.has(entry)) continue;
+                        if (entry.needsArticle && !GLOSSARY_ARTICLE.test(text.slice(0, match.index))) continue;
                         used.add(entry);
                         pieces.push(text.slice(last, match.index));
                         const span = makeGlossaryTerm(entry);

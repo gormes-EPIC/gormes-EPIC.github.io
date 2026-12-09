@@ -1,6 +1,6 @@
 # Customer Personas with K-Means Lab
 
-![Two scatter plots side by side. "Before K-Means" shows scattered blue points. "After K-Means" shows the same points grouped into four colored clusters, each circled.](assets/fai/kmeans_clustering.png)
+![An animation of K-Means. Gray points start all the same color. Four starting centers (X marks) appear, each point takes the color of its closest center, and the centers move to the middle of their points over a few rounds. At the end, a loop is drawn around each of the four colored groups.](assets/fai/kmeans_clustering.gif)
 
 ## Objectives
 1. Choose and scale features, and group data with K-Means in a scikit-learn `Pipeline`.

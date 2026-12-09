@@ -1,4 +1,5 @@
 # Is It a Cat? Lab
+![A neural network sorting images into cat or dog](assets/fai/cat.gif)
 
 ## Objectives
 1. Apply 3×3 edge, sharpen, and blur kernels to a photo using your kernel loop from the Images Are Just Arrays Lab.
