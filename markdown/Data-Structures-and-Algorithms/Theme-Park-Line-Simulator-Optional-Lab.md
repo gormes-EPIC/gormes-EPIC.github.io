@@ -25,6 +25,7 @@ Following the steps below, you will create the following:
 3. A [`Simulation` class](#simulation) that runs one day at the park
 4. A [FastPass line](#fastpass)
 5. A [report](#report) that answers the park's questions
+6. [Javadoc comments](#javadoc) for your `Rider`, `Ride`, and `Simulation` classes
 
 You can use your own `Queue` from the [Stack and Queue Lab](#Data-Structures-and-Algorithms/Stack-and-Queue-Lab) (changed to hold `Rider` objects), or Java's `Queue<Rider> line = new LinkedList<>();`. Test each step as soon as you write it.
 
@@ -106,6 +107,10 @@ Run experiments to answer each question below. Change one thing at a time, and r
 
 > Riders arrive at about 2 per minute, on average. Compare that to how many riders the ride can take per minute (its **throughput**). What do you notice?
 
+### <a id="javadoc"></a>Step 6: Javadoc
+
+Add Javadoc comments to your `Rider`, `Ride`, and `Simulation` classes and each of their methods, then generate the Javadoc HTML reference. See Step 3 of the [Stack and Queue Lab](#Data-Structures-and-Algorithms/Stack-and-Queue-Lab) if you need a refresher.
+
 ## Tips, Tricks, and Resources
 - [Java `Random` (W3 Schools)](https://www.w3schools.com/java/java_howto_random_number.asp)
 - [Stack and Queue Notes](#Data-Structures-and-Algorithms/Stack-and-Queue-Notes)
@@ -124,7 +129,7 @@ Run experiments to answer each question below. Change one thing at a time, and r
 
 ## How to Submit
 
-Attach your GitHub repository and your results table to Google Classroom. Then, show your instructor your GitHub repository and demonstrate your working program in class. You will also need to answer the reflection questions, either written or in person.
+Attach your GitHub repository (with your Javadoc) and your results table to Google Classroom. Then, show your instructor your GitHub repository and demonstrate your working program in class. You will also need to answer the reflection questions, either written or in person.
 
 ## Rubric
 - **20 points** - All required items are present.

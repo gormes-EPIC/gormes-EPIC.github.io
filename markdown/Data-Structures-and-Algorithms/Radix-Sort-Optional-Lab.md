@@ -6,7 +6,7 @@
 
 1. Implement a radix sort that puts words in alphabetical order.
 2. Read input from a file and write the results to a new file.
-3. Document your code with Javadoc and test it with JUnit.
+3. (Optional) Document your code with Javadoc and test it with JUnit.
 
 ## Vocabulary
 | Vocabulary| Description |
@@ -28,8 +28,10 @@ Following the steps below, you will create the following:
 1. A program that [reads the words](#read) from a file
 2. A [radix sort](#sort) for words
 3. An [output file](#write) with the sorted words
-4. [Javadoc](#javadoc) for your main class
-5. [JUnit tests](#test) with at least 85% code coverage
+4. **(Optional)** [Javadoc](#javadoc) for your main class
+5. **(Optional)** [JUnit tests](#test) with at least 85% code coverage
+
+Javadoc and JUnit are optional in this lab, because you learn them later in the course, in the [Stack and Queue Lab](#Data-Structures-and-Algorithms/Stack-and-Queue-Lab) and the [Doubly Linked List Lab](#Data-Structures-and-Algorithms/Doubly-Linked-List-Lab). If you've already done those, add them for practice.
 
 You will need at least one class. Test each piece as soon as you write it.
 
@@ -95,11 +97,11 @@ STENCILED
 
 Write the sorted words, one per line, to a file named after the input file plus `_key`. For example, `some_file.txt` becomes `some_file_key.txt`.
 
-### <a id="javadoc"></a>Step 4: Javadoc
+### <a id="javadoc"></a>Step 4: Javadoc (Optional)
 
 Add Javadoc comments to your main class and its methods, then generate the Javadoc HTML reference.
 
-### <a id="test"></a>Step 5: Test Your Program
+### <a id="test"></a>Step 5: Test Your Program (Optional)
 
 Write JUnit tests with at least **85% code coverage**. Make several word list files to test with, and a way to check that each output file is sorted correctly. For example:
 
@@ -127,7 +129,7 @@ Keep your test files in a testing directory in your project, and mark it as your
 
 ## How to Submit
 
-Attach your GitHub repository, with your program and your tests, to Google Classroom. Then, show your instructor your GitHub repository and demonstrate your working program in class. You will also need to answer the reflection questions, either written or in person.
+Attach your GitHub repository, with your program (and your tests and Javadoc, if you added them), to Google Classroom. Then, show your instructor your GitHub repository and demonstrate your working program in class. You will also need to answer the reflection questions, either written or in person.
 
 ## Rubric
 - **20 points** - All required items are present.

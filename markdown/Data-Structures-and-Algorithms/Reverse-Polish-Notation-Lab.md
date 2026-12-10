@@ -22,6 +22,7 @@ Following the steps below, you will create the following:
 2. An [invalid expression check](#invalid) for `evaluatePostfix`
 3. An [`infixToPostfix` method](#translate)
 4. A [`Main` class](#test) that tests both methods
+5. [Javadoc comments](#javadoc) for your `ReversePolishNotation` class
 
 Put both methods in a class called `ReversePolishNotation`. You can use your own `Stack` and `Queue` classes from the [Stack and Queue Lab](#Data-Structures-and-Algorithms/Stack-and-Queue-Lab), or Java's `Stack` and `Queue`, although Java's will be more complicated to use than yours.
 
@@ -98,6 +99,10 @@ In a `Main` class, test both methods with the examples above and a few of your o
 | `infixToPostfix("a + b * c + ( d * e + f ) * g")` | `"a b c * + d e * f + g * +"` |
 | `evaluatePostfix(infixToPostfix("( 5 + 3 ) - 7 * 9 + 2"))` | `-53` |
 
+### <a id="javadoc"></a>Step 5: Javadoc
+
+Add Javadoc comments to your `ReversePolishNotation` class and each of its methods, then generate the Javadoc HTML reference. See Step 3 of the [Stack and Queue Lab](#Data-Structures-and-Algorithms/Stack-and-Queue-Lab) if you need a refresher.
+
 ## Tips, Tricks, and Resources
 - [Infix to Postfix with a Stack](https://www.youtube.com/watch?v=TB7qzDgX-pI)
 
@@ -111,7 +116,7 @@ In a `Main` class, test both methods with the examples above and a few of your o
 
 ## How to Submit
 
-Attach your GitHub repository to Google Classroom. Then, show your instructor your GitHub repository and demonstrate your working program in class. You will also need to answer the reflection questions, either written or in person.
+Attach your GitHub repository, with your Javadoc, to Google Classroom. Then, show your instructor your GitHub repository and demonstrate your working program in class. You will also need to answer the reflection questions, either written or in person.
 
 ## Rubric
 - **20 points** - All required items are present.

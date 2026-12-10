@@ -184,7 +184,7 @@ New to JUnit? Read the [JUnit notes](#Data-Structures-and-Algorithms/ArrayList,-
 The quality of your tests matters more than how many you write:
 - **Test that it works:** check that each method gives the right answer.
 - **Test that it breaks correctly:** check that bad input, like an invalid index, throws the right exception. These **edge cases** are hard to think of, but they're often the most valuable tests.
-- **Check your code coverage:** run your tests **with Coverage** to see what percentage of your `DoublyLinkedList` lines they run. Aim for at least **80%**. The first 80% is usually easy; the last 20% is the tricky part.
+- **Check your code coverage:** run your tests **with Coverage** to see what percentage of your `DoublyLinkedList` lines they run. Aim for at least **85%**. The first 80% is usually easy; the rest is the tricky part.
 
 ### <a id="javadoc"></a>Step 5: Javadoc
 
@@ -234,7 +234,7 @@ If a method is $O(1)$, calling it n times is $O(n)$, so the time should grow abo
 
 ## How to Submit
 
-Attach your GitHub repository, with your test class and your timing table, to Google Classroom. Then, show your instructor your GitHub repository and demonstrate your working program and your tests' code coverage in class. You will also need to answer the reflection questions, either written or in person.
+Attach your GitHub repository, with your test class, your Javadoc, and your timing table, to Google Classroom. Then, show your instructor your GitHub repository and demonstrate your working program and your tests' code coverage in class. You will also need to answer the reflection questions, either written or in person.
 
 ## Rubric
 - **30 points** - All required items are present.

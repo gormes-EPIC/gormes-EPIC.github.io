@@ -1,6 +1,6 @@
 # Radix Sort Optional Lab: Checklist
 
-> **The goal:** read a list of words from a file, sort them alphabetically with radix sort, and write them to a new file, with Javadoc and JUnit tests.
+> **The goal:** read a list of words from a file, sort them alphabetically with radix sort, and write them to a new file. Javadoc and JUnit tests are optional.
 
 ## Step 1: Get Set Up
 
@@ -77,12 +77,16 @@ Notice the words are in **alphabetical** order, ignoring capital letters, and ea
 - [ ] Open the new file and compare it with the example.
 - [ ] Commit and push to GitHub.
 
-## Step 5: Javadoc
+## Step 5: Javadoc (Optional)
+
+You learn Javadoc later, in the [Stack and Queue Lab](#Data-Structures-and-Algorithms/Stack-and-Queue-Lab). Skip this step if you haven't done that lab yet.
 
 - [ ] Add Javadoc comments to your main class and its methods.
 - [ ] Generate the Javadoc HTML reference.
 
-## Step 6: JUnit Tests
+## Step 6: JUnit Tests (Optional)
+
+You learn JUnit later, in the [Doubly Linked List Lab](#Data-Structures-and-Algorithms/Doubly-Linked-List-Lab). Skip this step if you haven't done that lab yet.
 
 - [ ] Create a testing directory in your project and mark it as your testing folder in the project settings.
 - [ ] Write several word list files to test with, like a short list, a list with repeated words, and a list of words with very different lengths.
@@ -92,7 +96,7 @@ Notice the words are in **alphabetical** order, ignoring capital letters, and ea
 
 ## Step 7: ✋ Check In
 
-- [ ] Attach your repository, with your program and tests, to Google Classroom.
+- [ ] Attach your repository, with your program (and tests, if you wrote them), to Google Classroom.
 - [ ] Show your instructor your working program.
 - [ ] Answer the reflection questions, written or in person:
     - [ ] What is the runtime of radix sort? What do the letters in your answer stand for?

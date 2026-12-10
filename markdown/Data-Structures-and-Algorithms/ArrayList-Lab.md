@@ -22,6 +22,7 @@ Following the steps below, you will create the following:
 3. A [`Leaderboard` class](#leaderboard) that keeps the top scores in order
 4. A [`main` method](#test) that tests your `Leaderboard`
 5. [The math behind growing](#growing): why adding to an `ArrayList` stays fast
+6. [Javadoc comments](#javadoc) for your `ChatHistory`, `Score`, and `Leaderboard` classes
 
 Test each part as soon as you write it.
 
@@ -149,6 +150,10 @@ Pretend the array starts with a capacity of `1` and **doubles** every time it's 
 5. For $n$ items (when $n$ is a power of 2), the copies add up to $n - 1$. Divide by $n$. About how many copies does each add cost on average? Explain why adding to the end is $O(1)$ on average, even though one add can copy the whole array.
 6. What if the array grew by **10 spots** instead of doubling? Find the total copies to hold 100 items: $10 + 20 + 30 + \dots + 90$. Is this series arithmetic or geometric? Compare it with doubling, which copies $1 + 2 + \dots + 64 = 127$ items to hold 100.
 
+### <a id="javadoc"></a>Step 6: Javadoc
+
+Add Javadoc comments to your `ChatHistory`, `Score`, and `Leaderboard` classes and each of their methods, then generate the Javadoc HTML reference. See Step 3 of the [Stack and Queue Lab](#Data-Structures-and-Algorithms/Stack-and-Queue-Lab) if you need a refresher.
+
 ## Tips, Tricks, and Resources
 - [W3 Schools](https://www.w3schools.com/java/java_arraylist.asp?authuser=0)
 - [Array vs ArrayList](https://www.youtube.com/watch?v=NbYgm0r7u6o)
@@ -166,7 +171,7 @@ Pretend the array starts with a capacity of `1` and **doubles** every time it's 
 
 ## How to Submit
 
-Attach your GitHub repository and your Step 5 answers to Google Classroom. Then, show your instructor your GitHub repository and demonstrate your working program in class. You will also need to answer the reflection questions, either written or in person.
+Attach your GitHub repository (with your Javadoc) and your Step 5 answers to Google Classroom. Then, show your instructor your GitHub repository and demonstrate your working program in class. You will also need to answer the reflection questions, either written or in person.
 
 ## Rubric
 - **30 points** - All required items are present.

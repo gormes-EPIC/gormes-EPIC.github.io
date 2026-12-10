@@ -27,6 +27,7 @@ Following the steps below, you will create the following:
 3. [Error messages](#errors) with the line and column
 4. A way to [skip strings and comments](#skip)
 5. A [`main` method](#file) that checks a whole `.java` file
+6. [Javadoc comments](#javadoc) for your `Bracket` and `BracketChecker` classes
 
 You can use your own `Stack` from the [Stack and Queue Lab](#Data-Structures-and-Algorithms/Stack-and-Queue-Lab) (changed to hold `Bracket` objects), or Java's `Stack`. Test each step as soon as you write it.
 
@@ -111,6 +112,10 @@ It can throw an `IOException`, so put it in a `try`/`catch`, or add `throws IOEx
 | `char c = '{';` | `All brackets match!` |
 | `// TODO: fix (this later` | `All brackets match!` |
 
+### <a id="javadoc"></a>Step 6: Javadoc
+
+Add Javadoc comments to your `Bracket` and `BracketChecker` classes and each of their methods, then generate the Javadoc HTML reference. See Step 3 of the [Stack and Queue Lab](#Data-Structures-and-Algorithms/Stack-and-Queue-Lab) if you need a refresher.
+
 ## Tips, Tricks, and Resources
 - [Balanced Brackets with a Stack](https://www.geeksforgeeks.org/check-for-balanced-parentheses-in-an-expression/)
 - [Stack and Queue Notes](#Data-Structures-and-Algorithms/Stack-and-Queue-Notes)
@@ -129,7 +134,7 @@ It can throw an `IOException`, so put it in a `try`/`catch`, or add `throws IOEx
 
 ## How to Submit
 
-Attach your GitHub repository to Google Classroom. Then, show your instructor your GitHub repository and demonstrate your working program in class. You will also need to answer the reflection questions, either written or in person.
+Attach your GitHub repository, with your Javadoc, to Google Classroom. Then, show your instructor your GitHub repository and demonstrate your working program in class. You will also need to answer the reflection questions, either written or in person.
 
 ## Rubric
 - **20 points** - All required items are present.

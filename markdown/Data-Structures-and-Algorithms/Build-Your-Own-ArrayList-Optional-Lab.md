@@ -27,6 +27,7 @@ Following the steps below, you will create the following:
 3. A [`grow` method](#grow) that makes the array bigger
 4. A [`MyArrayListTest` class](#junit) of JUnit tests
 5. A [timing comparison](#timing) between your two lists
+6. [Javadoc comments](#javadoc) for `MyArrayList`
 
 Test each method as soon as you write it.
 
@@ -131,7 +132,7 @@ System.out.println(list.toString()); // [5, 10, 40]
 
 Create a `MyArrayListTest` class. Start by copying your `DoublyLinkedListTest`, and change `DoublyLinkedList` to `MyArrayList`. Because both classes implement the same `List` interface, most of your tests should work without any other changes.
 
-Then add tests for what's new: the constructor that takes a capacity, and growing. Aim for at least **80%** code coverage, like in the Doubly Linked List Lab.
+Then add tests for what's new: the constructor that takes a capacity, and growing. Aim for at least **85%** code coverage, like in the Doubly Linked List Lab.
 
 ### <a id="timing"></a>Step 5: Race the Lists
 
@@ -153,6 +154,10 @@ Use `System.currentTimeMillis()`, and record your results:
 
 *Note: some of these will take a long time at 100,000. If a test takes more than a few minutes, stop it and write "too long."*
 
+### <a id="javadoc"></a>Step 6: Javadoc
+
+Add Javadoc comments to your `MyArrayList` class and each of its methods, then generate the Javadoc HTML reference. See Step 3 of the [Stack and Queue Lab](#Data-Structures-and-Algorithms/Stack-and-Queue-Lab) if you need a refresher.
+
 ## Tips, Tricks, and Resources
 - [ArrayList, LinkedList, and List Interface Notes](#Data-Structures-and-Algorithms/ArrayList,-LinkedList,-and-List-Interface-Notes)
 - [Array vs ArrayList](https://www.youtube.com/watch?v=NbYgm0r7u6o)
@@ -173,7 +178,7 @@ Use `System.currentTimeMillis()`, and record your results:
 
 ## How to Submit
 
-Attach your GitHub repository, with your test class, your timing table, and your answers to the math questions in Step 3, to Google Classroom. Then, show your instructor your GitHub repository and demonstrate your working program and your tests' code coverage in class. You will also need to answer the reflection questions, either written or in person.
+Attach your GitHub repository, with your test class, your Javadoc, your timing table, and your answers to the math questions in Step 3, to Google Classroom. Then, show your instructor your GitHub repository and demonstrate your working program and your tests' code coverage in class. You will also need to answer the reflection questions, either written or in person.
 
 ## Rubric
 - **20 points** - All required items are present.
