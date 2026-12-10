@@ -2518,20 +2518,32 @@ body.class-view #app {
 }
 
 /* --- Corner tools: a small "<" button folds the Scratchpad and Resources buttons away --- */
+/* The same white-outlined square squoval with a dark, blurred backing as the file page's ☰ button.
+   Its arrow is an SVG (so it sits exactly in the middle) that points left while folded and turns
+   to point right while the buttons show. */
 #corner-tools-toggle {
-    width: 30px;
-    height: 30px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
     padding: 0;
-    border: 1px solid var(--unit-line);
-    border-radius: 5px;
-    background: var(--bg);
-    color: var(--unit-line);
-    font-family: inherit;
-    font-size: 12px;
-    line-height: 1;
+    box-sizing: border-box;
+    border: 1px solid #ffffff;
+    border-radius: 14px;
+    corner-shape: squircle;
+    background: rgba(0, 0, 0, 0.6);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    color: #ffffff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
     cursor: pointer;
+    transition: background-color 0.2s;
 }
-#corner-tools-toggle:hover { border-color: var(--primary); color: var(--primary); }
+#corner-tools-toggle:hover,
+#corner-tools-toggle:focus-visible { background: rgba(0, 0, 0, 0.8); }
+#corner-tools-toggle svg { display: block; transition: transform 0.2s ease; }
+#corner-tools-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
 #corner-tools.collapsed #style-menu-btn,
 #corner-tools.collapsed #scratchpad-btn,
 #corner-tools.collapsed #tutorials-btn,
@@ -2705,7 +2717,7 @@ body.seamless .file-card {
         font-size: clamp(28px, 8.6vw, 48px); /* Same size as the class page title on phones */
     }
     /* Phones: the buttons sit in their own row between the banner and the page, centered, each a
-       clear button with an outline (white in the dark themes) 80% of the screen wide */
+       clear button with an outline (white in the dark themes) 90% of the screen wide */
     .file-actions { height: auto; margin-top: 20px; }
     .file-actions-buttons {
         position: static;
@@ -2713,7 +2725,7 @@ body.seamless .file-card {
         align-items: center;
     }
     .file-actions .btn {
-        width: 80vw;
+        width: 90vw;
         justify-content: center;
         background: transparent;
         border: 1px solid var(--text);
@@ -3330,7 +3342,11 @@ body.oldschool-mode .banner-docs a::after { content: attr(aria-label); }
     font-size: 0.75rem;
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
-    cursor: help;
+}
+/* The "?" cursor only where hovering shows something: a badge with a description, on a screen
+   that can hover */
+@media (hover: hover) {
+    .markdown-body .standard-badge[title] { cursor: help; }
 }
 
 /* =====================================================================

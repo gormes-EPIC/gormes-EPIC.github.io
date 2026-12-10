@@ -146,7 +146,7 @@
             </div>
             <button type="button" id="resources-btn" class="btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="resources-panel">Resources</button>
         </div>
-        <button type="button" id="corner-tools-toggle" aria-expanded="false" aria-label="Show the Settings, Scratchpad, Tutorials, and Resources buttons" title="Show the Settings, Scratchpad, Tutorials, and Resources buttons">&lt;</button>
+        <button type="button" id="corner-tools-toggle" aria-expanded="false" aria-label="Show the Settings, Scratchpad, Tutorials, and Resources buttons" title="Show the Settings, Scratchpad, Tutorials, and Resources buttons"><svg viewBox="0 0 10 16" width="10" height="16" aria-hidden="true" focusable="false"><path d="M8 2L2 8l6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </div>
     <div id="pet" hidden title="Click me, drag me around, or pet me by moving your mouse back and forth!"><div class="pet-heart"></div><div class="pet-hop"><div class="pet-sprite"></div></div></div>
 
@@ -969,14 +969,13 @@
         });
 
         // --- CORNER TOOLS TOGGLE ---
-        // The small "<" button in the bottom right folds the Settings, Scratchpad, and Resources
+        // The small arrow button in the bottom right folds the Settings, Scratchpad, and Resources
         // buttons away. They start folded; the choice is saved in localStorage.
         // Folding only hides the buttons: an open scratchpad or pop-up stays open.
         const cornerTools = document.getElementById('corner-tools');
         const cornerToolsToggle = document.getElementById('corner-tools-toggle');
         function setCornerToolsOpen(open) {
             cornerTools.classList.toggle('collapsed', !open);
-            cornerToolsToggle.textContent = open ? '>' : '<';
             const label = open ? 'Hide the Settings, Scratchpad, Tutorials, and Resources buttons' : 'Show the Settings, Scratchpad, Tutorials, and Resources buttons';
             cornerToolsToggle.setAttribute('aria-label', label);
             cornerToolsToggle.title = label;
