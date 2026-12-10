@@ -2636,9 +2636,9 @@ body.class-view #app {
     gap: 1.25rem;
 }
 .class-banner-top .class-banner-back { position: static; }
-/* The ☰ outline button (shown while the outline is closed) starts just under the back button and rides up
-   as you scroll until it's pinned in the top-left corner (placeOutlineButton() in index.html sets
-   --outline-btn-top). It's shaped like the other banner buttons (end of this file), with a darker
+/* The ☰ outline button (shown while the outline is closed) sits beside the back button and stays
+   pinned at that height as you scroll (placeOutlineButton() in index.html sets --outline-btn-top and
+   --outline-btn-left). It's shaped like the other banner buttons (end of this file), with a darker
    backing so it stays readable once it floats over the page. */
 .class-banner-top { gap: 10px; }
 .class-banner-outline {
@@ -2708,7 +2708,7 @@ body.seamless .file-card {
         gap: 12px;
         height: auto;
         min-height: 170px;
-        padding: 56px 20px 16px;
+        padding: 72px 20px 16px; /* Room under the Back and outline buttons */
         box-sizing: border-box;
     }
     .file-banner .class-banner-top { left: 20px; }
@@ -2835,11 +2835,7 @@ html.unit-folding::view-transition-group(*) { animation-timing-function: cubic-b
 }
 .class-banner .class-banner-outline:hover,
 .class-banner .class-banner-outline:focus-visible { background: rgba(0, 0, 0, 0.8); }
-@media (max-width: 700px) {
-    .class-banner-outline { left: 16px; }
-    /* Room under the back button for the Outline button */
-    body.has-sidebar:not(.sidebar-open) .file-banner { padding-top: 114px; }
-}
+
 
 /* --- Corner menu buttons (Settings, Scratchpad, Resources): the same white-outlined squoval with a
    dark, blurred backing as the floating Outline button, so they read on any page or photo --- */
@@ -3265,6 +3261,46 @@ body.light-mode .agenda-box .unit-box {
     }
     .class-banner:not(.file-banner):not(.hub-banner) .class-banner-input::placeholder { color: transparent; }
 }
+/* Larger screens where the title would have to shrink too small to fit beside the search box
+   (fitBannerTitle() in index.html adds .banner-stacked): the same stacked layout as phones */
+.class-banner.banner-stacked {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    height: auto;
+    padding: 14px 18px 18px;
+    box-sizing: border-box;
+}
+.class-banner.banner-stacked > .class-banner-back {
+    position: static;
+    margin-bottom: 26px;
+}
+.class-banner.banner-stacked > .class-banner-title {
+    position: static;
+    font-size: clamp(28px, 8.6vw, 48px);
+    line-height: 1.05;
+    white-space: normal;
+}
+.class-banner.banner-stacked > .banner-docs {
+    position: static;
+    margin-top: 10px;
+}
+.class-banner.banner-stacked > .class-banner-search {
+    position: static;
+    align-self: stretch;
+    margin-top: 16px;
+    gap: 12px;
+}
+/* The search box stays open instead of sliding out from behind the Search button */
+.class-banner.banner-stacked .class-banner-search .class-banner-input {
+    width: auto;
+    flex: 1;
+    min-width: 0;
+    padding: 0 0.6rem;
+    margin-right: 0;
+    border-color: #ffffff;
+    opacity: 1;
+}
 /* Old School is text only: the icons become plain links */
 body.oldschool-mode .banner-docs img { display: none; }
 body.oldschool-mode .banner-docs a { width: auto; height: auto; opacity: 1; }
@@ -3483,39 +3519,36 @@ body.hacker-mode .agenda-box .unit-box {
 }
 @media (max-width: 700px) {
     .file-banner .banner-due { position: static; font-size: 18px; }
-    /* Phones keep the ☰ button icon-only, and the back button says where it goes */
-    .outline-btn-label { display: none; }
 }
-/* Larger screens: "Back" and "☰ See Course Outline" side by side in the top left (placeOutlineButton()
-   in index.html puts the outline button beside the back button), then the title lined up with them,
-   with the due date under it */
+/* "Back" and "☰ See Course Outline" side by side in the top left (placeOutlineButton() in index.html
+   puts the outline button beside the back button). Once you scroll, it slides into the corner as
+   just the ☰. */
+.class-banner .class-banner-outline {
+    width: auto;
+    padding: 0 0.9rem;
+    gap: 8px;
+    transition: background-color 0.2s, left 0.3s ease, padding 0.3s ease, gap 0.3s ease;
+}
+.outline-btn-label {
+    display: inline-block;
+    max-width: 12em;
+    overflow: hidden;
+    white-space: nowrap;
+    transition: max-width 0.3s ease, opacity 0.2s ease;
+}
+.class-banner .class-banner-outline.compact { padding: 0 9px; gap: 0; }
+.class-banner-outline.compact .outline-btn-label { max-width: 0; opacity: 0; }
+@media (prefers-reduced-motion: reduce) {
+    .class-banner .class-banner-outline,
+    .outline-btn-label { transition: none; }
+}
+/* Larger screens: the title lines up with the buttons, with the due date under it */
 @media (min-width: 701px) {
-    .back-class-name { display: none; }
-    .class-banner .class-banner-outline {
-        width: auto;
-        padding: 0 0.9rem;
-        gap: 8px;
-        transition: background-color 0.2s, left 0.3s ease, padding 0.3s ease, gap 0.3s ease;
-    }
-    .outline-btn-label {
-        display: inline-block;
-        max-width: 12em;
-        overflow: hidden;
-        white-space: nowrap;
-        transition: max-width 0.3s ease, opacity 0.2s ease;
-    }
-    /* Scrolled down: slides into the corner as just the ☰ (a 36px square, like on phones) */
-    .class-banner .class-banner-outline.compact { padding: 0 9px; gap: 0; }
-    .class-banner-outline.compact .outline-btn-label { max-width: 0; opacity: 0; }
     .file-banner .class-banner-title { left: 18px; }
     .file-banner:has(.banner-due) .class-banner-title { bottom: calc(40px - 0.14em); }
     /* The date takes about 40px under the title, so the banner grows by that much to keep the
        same room between the buttons and the title */
     .file-banner:has(.banner-due) { height: calc(clamp(150px, 12.8vw, 230px) + 40px); }
-    @media (prefers-reduced-motion: reduce) {
-        .class-banner .class-banner-outline,
-        .outline-btn-label { transition: none; }
-    }
     /* Pink's script title has tails (y, g, p), so it sits a little higher over the date */
     body.pink-mode .file-banner:has(.banner-due) .class-banner-title { bottom: calc(40px + 0.12em); }
     .file-banner .banner-due {
