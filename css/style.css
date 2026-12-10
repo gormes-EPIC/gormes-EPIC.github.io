@@ -2702,9 +2702,27 @@ body.seamless .file-card {
     .file-banner .class-banner-top { left: 20px; }
     .file-banner .class-banner-title {
         position: static;
-        font-size: 30px;
+        font-size: clamp(28px, 8.6vw, 48px); /* Same size as the class page title on phones */
     }
-    .file-actions-buttons { right: 16px; }
+    /* Phones: the buttons sit in their own row between the banner and the page, centered, each a
+       clear button with an outline (white in the dark themes) 80% of the screen wide */
+    .file-actions { height: auto; margin-top: 20px; }
+    .file-actions-buttons {
+        position: static;
+        flex-direction: column;
+        align-items: center;
+    }
+    .file-actions .btn {
+        width: 80vw;
+        justify-content: center;
+        background: transparent;
+        border: 1px solid var(--text);
+        color: var(--text);
+        box-shadow: none;
+    }
+    .file-actions .btn:hover,
+    .file-actions .btn:focus-visible { background: color-mix(in srgb, var(--text) 12%, transparent); }
+    .file-actions + .class-content { padding-top: 20px; }
     .file-card { padding: 1.25rem; }
 }
 
@@ -2746,6 +2764,11 @@ html.unit-folding::view-transition-group(*) { animation-timing-function: cubic-b
 @keyframes unit-box-tuck {
     from { transform: translateX(0); clip-path: inset(0 0 0 0 round 10px); }
     to { transform: translateX(-60px); clip-path: inset(0 100% 0 0 round 10px); }
+}
+/* Phones: the file box is under the panel, so it slides up and tucks under it instead */
+@keyframes unit-box-tuck-up {
+    from { transform: translateY(0); clip-path: inset(0 0 0 0 round 0 0 10px 10px); }
+    to { transform: translateY(-40px); clip-path: inset(0 0 100% 0 round 0 0 10px 10px); }
 }
 
 
@@ -2803,7 +2826,7 @@ html.unit-folding::view-transition-group(*) { animation-timing-function: cubic-b
 @media (max-width: 700px) {
     .class-banner-outline { left: 16px; }
     /* Room under the back button for the Outline button */
-    body.has-sidebar:not(.sidebar-open) .file-banner { padding-top: 100px; }
+    body.has-sidebar:not(.sidebar-open) .file-banner { padding-top: 114px; }
 }
 
 /* --- Corner menu buttons (Settings, Scratchpad, Resources): the same white-outlined squoval with a
@@ -3078,9 +3101,75 @@ body.light-mode .agenda-box .unit-box {
     }
 }
 
+/* Phones: each unit's panel is a short card with the icon on the left, a small "UNIT 0" above,
+   and the unit's name big beside it. Today's agenda is one line: "TODAY'S AGENDA  DECEMBER 10". */
+@media (max-width: 700px) {
+    .unit-section .unit-heading.unit-panel:not(.agenda-header) {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        align-items: center;
+        align-content: center;
+        column-gap: 14px;
+        row-gap: 2px;
+        padding: 16px 2.25rem 16px 18px;
+    }
+    .unit-section .unit-panel:not(.agenda-header) .unit-icon {
+        grid-column: 1;
+        grid-row: 1 / 3;
+        width: 40px;
+        height: 40px;
+    }
+    .unit-section .unit-panel:not(.agenda-header) .unit-number {
+        grid-column: 2;
+        grid-row: 1;
+        align-self: end;
+        min-width: 0;
+        font-size: 15px;
+        line-height: 1;
+        opacity: 0.8;
+        transform: none;
+    }
+    .unit-section .unit-panel:not(.agenda-header) .unit-name {
+        grid-column: 2;
+        grid-row: 2;
+        align-self: start;
+        margin: 0;
+        font-family: "Uni Sans", "Liberation Sans", Arial, sans-serif;
+        font-weight: 900;
+        font-size: 22px;
+        line-height: 1.05;
+        text-transform: uppercase;
+    }
+    /* A unit without a name: just the number, big, beside the icon */
+    .unit-section .unit-panel:not(.agenda-header):not(:has(.unit-name)) .unit-number {
+        grid-row: 1 / 3;
+        align-self: center;
+        font-size: 22px;
+        opacity: 1;
+    }
+    .unit-section .agenda-header.unit-panel,
+    .unit-section:not(.collapsed) .agenda-header.unit-panel {
+        flex-wrap: wrap;
+        align-items: baseline;
+        padding: 16px 2.25rem 14px 18px;
+    }
+    .unit-section .agenda-header .agenda-label,
+    .unit-section.collapsed .agenda-header .agenda-label,
+    .unit-section .agenda-header .agenda-month,
+    .unit-section.collapsed .agenda-header .agenda-month,
+    .unit-section .agenda-header .agenda-day,
+    .unit-section.collapsed .agenda-header .agenda-day {
+        font-size: 22px;
+        line-height: 1.1;
+        margin-top: 0;
+        transform: none;
+    }
+    .unit-section .agenda-header .agenda-label { margin-right: 0.4em; }
+}
+
 /* --- Course documents: three small icons right after the class title in the banner (Syllabus,
    Assignment Calendar, Course Outline). fitBannerTitle() in index.html places them after the
-   title's last letter; on phones they sit in the top-right corner. --- */
+   title's last letter; on phones they sit in a row under the title. --- */
 .banner-docs {
     position: absolute;
     bottom: 14px;
@@ -3111,6 +3200,43 @@ body.light-mode .agenda-box .unit-box {
 }
 @media (max-width: 700px) {
     .banner-docs { left: auto !important; right: 16px; top: 18px; bottom: auto; }
+}
+/* Phones: the class page banner stacks instead of placing things by hand. Back button, then the
+   title (left, wrapping onto as many lines as it needs), then the course document icons under it,
+   then the search box with its Search button. The banner grows to fit. */
+@media (max-width: 700px) {
+    .class-banner:not(.file-banner):not(.hub-banner) {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        height: auto;
+        padding: 14px 18px 18px;
+        box-sizing: border-box;
+    }
+    .class-banner:not(.file-banner):not(.hub-banner) > .class-banner-back {
+        position: static;
+        margin-bottom: 26px;
+    }
+    .class-banner:not(.file-banner):not(.hub-banner) > .class-banner-title {
+        position: static;
+        font-size: clamp(28px, 8.6vw, 48px);
+        line-height: 1.05;
+    }
+    .class-banner:not(.file-banner):not(.hub-banner) > .banner-docs {
+        position: static;
+        margin-top: 10px;
+    }
+    .class-banner:not(.file-banner):not(.hub-banner) > .class-banner-search {
+        position: static;
+        align-self: stretch;
+        margin-top: 16px;
+        gap: 12px;
+    }
+    .class-banner:not(.file-banner):not(.hub-banner) .class-banner-search-label {
+        display: inline-flex;
+        flex: none;
+    }
+    .class-banner:not(.file-banner):not(.hub-banner) .class-banner-input::placeholder { color: transparent; }
 }
 /* Old School is text only: the icons become plain links */
 body.oldschool-mode .banner-docs img { display: none; }
@@ -3323,6 +3449,7 @@ body.hacker-mode .agenda-box .unit-box {
     text-transform: uppercase;
     color: #ffffff;
     white-space: nowrap;
+    opacity: 0.8;
 }
 @media (max-width: 700px) {
     .file-banner .banner-due { position: static; font-size: 18px; }

@@ -2079,11 +2079,13 @@
 
                 // The unit being folded: its file box slides left and tucks under the panel
                 // (or, unfolding, slides back out from under it once the panel is in place).
+                // On phones the box sits under the panel, so it slides up into it instead.
                 if (section === target) {
+                    const tuck = window.matchMedia('(max-width: 700px)').matches ? 'unit-box-tuck-up' : 'unit-box-tuck';
                     // (Scoped to html.unit-folding so it outranks the 0.3s wait style.css gives everything else.)
                     css.push(folding
-                        ? `html.unit-folding::view-transition-old(unit-${i}-box) { animation: unit-box-tuck 0.3s cubic-bezier(0.4, 0, 1, 1) 0s both; }`
-                        : `html.unit-unfolding::view-transition-new(unit-${i}-box) { animation: unit-box-tuck 0.3s cubic-bezier(0, 0, 0.2, 1) 0.2s both reverse; }`);
+                        ? `html.unit-folding::view-transition-old(unit-${i}-box) { animation: ${tuck} 0.3s cubic-bezier(0.4, 0, 1, 1) 0s both; }`
+                        : `html.unit-unfolding::view-transition-new(unit-${i}-box) { animation: ${tuck} 0.3s cubic-bezier(0, 0, 0.2, 1) 0.2s both reverse; }`);
                 }
             });
             const styleEl = document.createElement('style');
@@ -5224,7 +5226,7 @@
                     function showChecklist(on) {
                         fullView.hidden = on;
                         checklistView.hidden = !on;
-                        toggleBtn.textContent = on ? 'Full Lab View' : 'Checklist Mode';
+                        toggleBtn.textContent = on ? 'Switch to Full Lab View' : 'Switch to Checklist Mode';
                         toggleBtn.setAttribute('aria-pressed', String(on));
                         renderVisibleMermaid();
                     }
