@@ -3127,7 +3127,7 @@ body.light-mode .agenda-box .unit-box {
         font-size: 15px;
         line-height: 1;
         opacity: 0.8;
-        transform: none;
+        transform: translateY(0.11em); /* Uni Sans sits high, so nudge it down to look centered */
     }
     .unit-section .unit-panel:not(.agenda-header) .unit-name {
         grid-column: 2;
@@ -3139,6 +3139,7 @@ body.light-mode .agenda-box .unit-box {
         font-size: 22px;
         line-height: 1.05;
         text-transform: uppercase;
+        transform: translateY(0.11em);
     }
     /* A unit without a name: just the number, big, beside the icon */
     .unit-section .unit-panel:not(.agenda-header):not(:has(.unit-name)) .unit-number {
@@ -3151,7 +3152,7 @@ body.light-mode .agenda-box .unit-box {
     .unit-section:not(.collapsed) .agenda-header.unit-panel {
         flex-wrap: wrap;
         align-items: baseline;
-        padding: 16px 2.25rem 14px 18px;
+        padding: 15px 2.25rem 15px 18px;
     }
     .unit-section .agenda-header .agenda-label,
     .unit-section.collapsed .agenda-header .agenda-label,
@@ -3162,7 +3163,8 @@ body.light-mode .agenda-box .unit-box {
         font-size: 22px;
         line-height: 1.1;
         margin-top: 0;
-        transform: none;
+        /* Uni Sans draws its capitals high in the line, so nudge them down to look centered */
+        transform: translateY(0.11em);
     }
     .unit-section .agenda-header .agenda-label { margin-right: 0.4em; }
 }
