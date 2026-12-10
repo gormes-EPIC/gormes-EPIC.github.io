@@ -2644,7 +2644,7 @@ body.class-view #app {
 .class-banner-outline {
     position: fixed;
     top: var(--outline-btn-top, 58px);
-    left: 18px;
+    left: var(--outline-btn-left, 18px);
     z-index: 250;
     font: inherit;
     cursor: pointer;
@@ -2955,6 +2955,7 @@ body.oldschool-mode .class-banner .class-banner-outline {
 /* The outline button says "Outline" instead of showing the three-line icon */
 body.oldschool-mode .class-banner-outline svg { display: none; }
 body.oldschool-mode .class-banner-outline::after { content: "Outline"; }
+body.oldschool-mode .outline-btn-label { display: none; }
 
 /* Home page: the classes are plain blue underlined links */
 body.oldschool-mode .class-tile,
@@ -3020,7 +3021,10 @@ body.starwars-mode .class-tile-title {
 body.starwars-mode .unit-section .unit-heading.unit-panel,
 body.starwars-mode .unit-section .unit-heading.unit-panel:hover { background: #7c89a6; }
 
-/* Today's agenda panel looks like a calendar page: the month in capitals over a big day number */
+/* Today's agenda panel looks like a calendar page: the month in capitals over a big day number.
+   (.agenda-date wraps the month and day so phones can keep them on one line; elsewhere it isn't
+   a box of its own.) */
+.agenda-date { display: contents; }
 .unit-section .agenda-month {
     font-family: "Uni Sans", "Liberation Sans", Arial, sans-serif;
     font-weight: 900;
@@ -3172,13 +3176,22 @@ body.light-mode .agenda-box .unit-box {
     .unit-section.collapsed .agenda-header .agenda-month,
     .unit-section .agenda-header .agenda-day,
     .unit-section.collapsed .agenda-header .agenda-day {
-        font-size: 22px;
+        /* Shrinks with the screen so "TODAY'S AGENDA  SEPTEMBER 30" fits on one line on any phone */
+        font-size: min(22px, 4.8vw);
         line-height: 1.1;
         margin-top: 0;
         /* Uni Sans draws its capitals high in the line, so nudge them down to look centered */
         transform: translateY(0.11em);
     }
     .unit-section .agenda-header .agenda-label { margin-right: 0.4em; }
+    /* If it still has to wrap (a wider font, like the dyslexia-friendly one), the whole date goes
+       to the next line, not just the day number */
+    .unit-section .agenda-header .agenda-date {
+        display: inline-flex;
+        align-items: baseline;
+        column-gap: 0.3em;
+        white-space: nowrap;
+    }
 }
 
 /* --- Course documents: three small icons right after the class title in the banner (Syllabus,
@@ -3454,8 +3467,7 @@ body.hacker-mode .agenda-box .unit-box {
     border-color: #22e55f;
 }
 
-/* A page's due date (duedates.js) right after its title in the banner, on the title's baseline.
-   fitBannerTitle() in index.html places it, like the course document icons on class pages. */
+/* A page's due date (duedates.js), in small capitals just under its title in the banner */
 .banner-due {
     position: absolute;
     bottom: 14px;
@@ -3471,6 +3483,46 @@ body.hacker-mode .agenda-box .unit-box {
 }
 @media (max-width: 700px) {
     .file-banner .banner-due { position: static; font-size: 18px; }
+    /* Phones keep the ☰ button icon-only, and the back button says where it goes */
+    .outline-btn-label { display: none; }
+}
+/* Larger screens: "Back" and "☰ See Course Outline" side by side in the top left (placeOutlineButton()
+   in index.html puts the outline button beside the back button), then the title lined up with them,
+   with the due date under it */
+@media (min-width: 701px) {
+    .back-class-name { display: none; }
+    .class-banner .class-banner-outline {
+        width: auto;
+        padding: 0 0.9rem;
+        gap: 8px;
+        transition: background-color 0.2s, left 0.3s ease, padding 0.3s ease, gap 0.3s ease;
+    }
+    .outline-btn-label {
+        display: inline-block;
+        max-width: 12em;
+        overflow: hidden;
+        white-space: nowrap;
+        transition: max-width 0.3s ease, opacity 0.2s ease;
+    }
+    /* Scrolled down: slides into the corner as just the ☰ (a 36px square, like on phones) */
+    .class-banner .class-banner-outline.compact { padding: 0 9px; gap: 0; }
+    .class-banner-outline.compact .outline-btn-label { max-width: 0; opacity: 0; }
+    .file-banner .class-banner-title { left: 18px; }
+    .file-banner:has(.banner-due) .class-banner-title { bottom: calc(40px - 0.14em); }
+    /* The date takes about 40px under the title, so the banner grows by that much to keep the
+       same room between the buttons and the title */
+    .file-banner:has(.banner-due) { height: calc(clamp(150px, 12.8vw, 230px) + 40px); }
+    @media (prefers-reduced-motion: reduce) {
+        .class-banner .class-banner-outline,
+        .outline-btn-label { transition: none; }
+    }
+    /* Pink's script title has tails (y, g, p), so it sits a little higher over the date */
+    body.pink-mode .file-banner:has(.banner-due) .class-banner-title { bottom: calc(40px + 0.12em); }
+    .file-banner .banner-due {
+        left: 20px;
+        bottom: 14px;
+        font-size: 18px;
+    }
 }
 body.oldschool-mode .banner-due { color: #000000; font-family: "Times New Roman", Times, serif; text-transform: none; }
 
