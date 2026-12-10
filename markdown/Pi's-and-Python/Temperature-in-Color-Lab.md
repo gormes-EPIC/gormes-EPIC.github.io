@@ -74,6 +74,8 @@ while True:
 2. The next step is to record temperature decay of cold air. Place an ice pack on your sensor for a few minutes then remove the ice pack. The temperature should slowly rise until it returns to room temperature. 
 3. Open `temperature.csv` in Google Sheets or a similar program. Using our data, we will make two different graphs.
 4. First, plot **Celsius vs Fahrenheit** using a **scatter plot**. Then, add a line of best fit. For your trendline, try the different types of equation(linear, quadratic, etc.) and choose the model with the highest $R^2$ value. Make sure to add a title and axis labels! 
+    - Find the **correlation coefficient** $r$ in an empty cell with `=CORREL(` and your Celsius and Fahrenheit columns `)`. $R^2$ tells you how well the line fits. $r$ also tells you the direction: positive or negative.
+    - Make a **residual plot**. A residual is how far a point is from the line: **residual = actual Fahrenheit − predicted Fahrenheit**. Add a column that uses your trendline's equation to predict Fahrenheit from Celsius. Add another column for the residual. Then make a scatter plot of Celsius vs. residual.
 5. Second, plot **Celsius or Fahrenheit over time** using a **scatter plot**. **Select the heating portion only!** Then, add a line of best fit. For your trendline, try the different types of equation(linear, quadratic, etc.) and choose the model with the highest $R^2$ value. Make sure to add a title and axis labels!
 
 ## Tips, Tricks, and Resources
@@ -85,24 +87,32 @@ while True:
 1. Update the program to capture humidity (`sensor.humidity`). Then, write a new function to calculate the Heat Index (what the temperature actually feels like to the human body based on humidity). Then change your program to trigger the red or blue LEDs based on the Heat Index.
 
 ## Reflection Questions
-1. Answer the following questions about your first graph
-	- What is the equation of the line of best fit? How do you know it is the best option?
-	- Why does that make sense based on what we know about Celsius and Fahrenheit? 
-2. Answer the following questions about your second graph
-    - What kind of model best represents our data(linear, quadratic, exponential)? How do you know it is the best option?
-	- What is the equation of the line of best fit? 
-	- Why does this make sense for representing temperature? *Hint: do a little bit of research into the formula for temperature decay according to Newton's Law of Cooling. Watch the first few minutes of [this video](https://www.youtube.com/watch?v=v1ikej73-CY&t=9s) to start.*
+1. Your first graph (Celsius vs. Fahrenheit):
+    - What is the equation of your line? What do the slope (1.8) and intercept (32) mean for Celsius and Fahrenheit?
+    - How do you know a linear model is the best option? Use your $R^2$ and your residual plot (do the points make a pattern, or scatter around 0?).
+    - What is your $r$? What does it tell you that $R^2$ doesn't?
+2. Your second graph (temperature over time):
+    - Which model fits best (linear, quadratic, or exponential), and what is its equation? How do you know?
+    - Why does this model make sense for temperature? *Hint: look up Newton's Law of Cooling. Watch the first few minutes of [this video](https://www.youtube.com/watch?v=v1ikej73-CY&t=9s) to start.*
+3. Call the curve in your second graph $f(t)$, where $t$ is the time in minutes. Sketch each change on your graph, or try it in [Desmos](https://www.desmos.com/calculator) with your trendline.
+    - $f(t) + 5$ (the room and the ice pack are both 5 degrees warmer): how does the graph move, and where does it level off?
+    - $f(t - 2)$ (the ice pack comes off 2 minutes later): how does the graph move?
+    - A colder start in the same room: which part of the graph changes? Is that still just a shift? Why or why not?
 
 <details>
 <summary>Need help getting started? See sentence starters.</summary>
 
 1. First graph:
-    - "The equation of my line of best fit is ___. I know it is the best option because ___."
-    - "This makes sense because Celsius and Fahrenheit ___."
+    - "My equation is ___. The slope 1.8 means that for every 1 degree Celsius, ___. The intercept 32 means ___."
+    - "A linear model is best because my $R^2$ is ___ and my residuals ___."
+    - "My $r$ is ___. It tells me ___, which $R^2$ doesn't."
 2. Second graph:
-    - "A ___ model best represents our data. I know because ___."
-    - "The equation of the line of best fit is ___."
+    - "A ___ model fits best, with the equation ___. I know because ___."
     - "This makes sense for temperature because Newton's Law of Cooling says ___."
+3. Changing the graph:
+    - "$f(t) + 5$ moves the graph ___. It would level off at ___."
+    - "$f(t - 2)$ moves the graph ___ because ___."
+    - "A colder start changes ___. It is / is not just a shift because ___."
 
 </details>
 

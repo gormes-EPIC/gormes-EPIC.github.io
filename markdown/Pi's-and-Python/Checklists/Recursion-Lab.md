@@ -1,6 +1,6 @@
 # Recursion Lab: Checklist
 
-> **The goal:** write recursive functions to solve four programming challenges: The Collatz Conjecture, Palindromes, Matryoshka Dolls, and Fractal Art.
+> **The goal:** write recursive functions to solve four programming challenges: The Collatz Conjecture, Palindromes, a Folder Size Calculator, and an Hourglass Pattern.
 >
 > Every recursive function needs a **base case** (when to stop and return a value you already know) and a **recursive case** (when the function calls itself on a smaller problem).
 
@@ -11,14 +11,14 @@
 
 ## Step 2: The Collatz Conjecture
 
-If **n** is even, divide it by 2. If **n** is odd, multiply it by 3 and add 1. Keep going until you reach 1. For example, 42 → 21 → 64 → 32 → 16 → 8 → 4 → 2 → 1 takes **8 steps**.
+The **Collatz Conjecture** says that every positive whole number eventually reaches 1. If **n** is even, divide it by 2. If **n** is odd, multiply it by 3 and add 1. For example, 42 → 21 → 64 → 32 → 16 → 8 → 4 → 2 → 1 takes **8 steps**. Your function `collatz(n)` returns how many steps it takes.
 
 - [ ] Create a new program called `collatz.py`.
 - [ ] On paper, draw a recursion tree or a stack diagram for `collatz(5)`.
 - [ ] Define your function with the header `def collatz(n):`
-- [ ] Add your **base case**.
-- [ ] Add your **recursive case(s)**. Use your recursion tree or stack diagram to guide you.
-- [ ] Print the result of each test case below and make sure they all match:
+- [ ] Add your **base case**. For what value of `n` should your recursion stop?
+- [ ] Add your **recursive case**. Use your recursion tree or stack diagram to guide you.
+- [ ] Test your function with every test case below and make sure they all match:
 
 | Function Call | Result |
 | ----------- | ----------- |
@@ -32,16 +32,16 @@ If **n** is even, divide it by 2. If **n** is odd, multiply it by 3 and add 1. K
 
 ## Step 3: Palindromes
 
-A palindrome reads the same forward and backward, like "tacocat".
+A **palindrome** reads the same forward and backward, like "tacocat" or "Never odd or even." Your function `is_palindrome(text)` returns `True` or `False`.
 
 - [ ] Create a new program called `palindrome.py`.
 - [ ] Review how string slicing works in Python.
 - [ ] On paper, draw recursion trees or stack diagrams for `is_palindrome("tacocat")` and `is_palindrome("abc")`. How are they different?
 - [ ] Define your function with the header `def is_palindrome(text):`
 - [ ] Make your function ignore spaces, capitalization, and punctuation.
-- [ ] Add your **base cases**. This problem has two.
-- [ ] Add your **recursive case**. Use your recursion trees or stack diagrams to guide you.
-- [ ] Print the result of each test case below and make sure they all match:
+- [ ] Add your **base cases**. This problem has **two**.
+- [ ] Add your **recursive case**. It should compare the first and last letters, then pass the middle of the string to itself.
+- [ ] Test your function with every test case below and make sure they all match:
 
 | Function Call | Result |
 | ----------- | ----------- |
@@ -54,56 +54,50 @@ A palindrome reads the same forward and backward, like "tacocat".
 
 - [ ] Commit and push `palindrome.py` to GitHub.
 
-## Step 4: Matryoshka Dolls
+## Step 4: Folder Size Calculator
 
-Each doll is a dictionary with a `"size"` and an `"inner_doll"`. The innermost doll's `"inner_doll"` is `None`.
+A folder can hold files **and** other folders. Here, a folder is a dictionary. Each value is either a **number** (a file's size in KB) or **another dictionary** (a folder inside the folder). Your function `folder_size(folder)` adds up every file, no matter how deep it is.
 
-- [ ] Create a new program called `matryoshka.py`.
-- [ ] Review how to get a value out of a dictionary by its key, and how to check whether a value is `None`.
-- [ ] Copy the three test dolls below into your program.
-- [ ] On paper, draw a recursion tree or a stack diagram for `open_doll(doll_two)`.
-- [ ] Define your function with the header `def open_doll(doll):`
-- [ ] Add your **base case**. Think carefully about what value you want to return.
-- [ ] Add your **recursive case**. Use your recursion tree or stack diagram to guide you.
-- [ ] Print `open_doll()` for each test doll and make sure you get **5**, **7**, and **3**:
+- [ ] Create a new program called `folder_size.py`.
+- [ ] Review how to loop through the values in a dictionary, and how to check whether a value is a dictionary.
+- [ ] Copy the test folders below, and the `pi_home` folder from the [lab page](#Pi's-and-Python/Recursion-Lab), into your program.
+- [ ] On paper, draw a recursion tree or a stack diagram for `folder_size(school)`.
+- [ ] Define your function with the header `def folder_size(folder):`
+- [ ] Add your **base case**. What do you add to the total when an item is just a file?
+- [ ] Add your **recursive case**. What do you do when an item is another folder? Use your recursion tree or stack diagram to guide you.
+- [ ] Test your function with every test folder below and make sure you get **0**, **124**, and **4724**. Then find the total for `pi_home` and write it down. You will tell your instructor this number.
 
 ```
-doll_one = {
-    "size": 5, 
-    "inner_doll": None
-}
-# Expected output: 5
+empty = {}
+# Expected output: 0
 
-doll_two = {
-    "size": 12, 
-    "inner_doll": {
-        "size": 7, 
-        "inner_doll": None
-    }
+homework = {
+    "essay.docx": 120,
+    "notes.txt": 4
 }
-# Expected output: 7
+# Expected output: 124
 
-doll_three = {
-    "size": 20, 
-    "inner_doll": {
-        "size": 15, 
-        "inner_doll": {
-            "size": 10, 
-            "inner_doll": {
-                "size": 3, 
-                "inner_doll": None
-            }
+school = {
+    "schedule.pdf": 300,
+    "homework": {
+        "essay.docx": 120,
+        "notes.txt": 4
+    },
+    "photos": {
+        "field_trip.jpg": 2500,
+        "old": {
+            "blurry.jpg": 1800
         }
     }
 }
-# Expected output: 3
+# Expected output: 4724
 ```
 
-- [ ] Commit and push `matryoshka.py` to GitHub.
+- [ ] Commit and push `folder_size.py` to GitHub.
 
-## Step 5: Fractal Art
+## Step 5: Hourglass Pattern
 
-This function **prints** a pattern instead of returning a value. `draw_pattern(3)` should print:
+This function **prints** a pattern instead of returning a value. The rows of asterisks shrink, then grow again, like an hourglass on its side. `draw_pattern(n)` starts and ends with a row of `n` asterisks, so `draw_pattern(3)` should print:
 
 ```
 ***
@@ -113,13 +107,13 @@ This function **prints** a pattern instead of returning a value. `draw_pattern(3
 ***
 ```
 
-- [ ] Create a new program called `fractal.py`.
+- [ ] Create a new program called `hourglass.py`.
 - [ ] On paper, draw a recursion tree or a stack diagram for `draw_pattern(3)`.
 - [ ] Define your function with the header `def draw_pattern(n):`
-- [ ] Add your **base case** and your **recursive case**.
-- [ ] Place `print()` statements around your recursive call to build the shape.
-- [ ] Test `draw_pattern(3)` and make sure it matches the shape above. Then try `draw_pattern(5)`.
-- [ ] Commit and push `fractal.py` to GitHub.
+- [ ] Add your **base case** and your **recursive case**. What should `draw_pattern(1)` print? What about `draw_pattern(0)`?
+- [ ] Place your `print()` statements before and after your recursive call to build the shape.
+- [ ] Test your function with `draw_pattern(3)` and make sure it matches the shape above. Then try `draw_pattern(5)`.
+- [ ] Commit and push `hourglass.py` to GitHub.
 
 <details>
 <summary>Stuck? Try these resources.</summary>
@@ -134,12 +128,14 @@ This function **prints** a pattern instead of returning a value. `draw_pattern(3
 - [ ] Answer the reflection questions:
   - [ ] What would happen to your program if the Collatz Conjecture were false, and a number got stuck in an infinite loop instead of reaching 1?
   - [ ] "racecar" shrinks down to a single middle letter, but "noon" shrinks down to an empty string. How did your base case(s) handle both?
-  - [ ] When your function reaches the innermost doll and finds its size, how does that number travel all the way back to the original function call?
-  - [ ] In Fractal Art, why does code placed **after** the recursive call run in reverse order?
+  - [ ] `folder_size` only looks inside one folder at a time. How does the size of `waves.mp4`, three folders deep in `pi_home`, still end up in the final total?
+  - [ ] What is your base case in Folder Size? What does your function return for an empty folder like `Desktop`, and why?
+  - [ ] In the Hourglass Pattern, why does code placed **after** the recursive call run in reverse order?
 - [ ] Make sure all four programs are pushed to your GitHub repository.
 - [ ] Attach your GitHub repository to Google Classroom.
-- [ ] ✋ Show your instructor your GitHub repository with your programs in class.
+- [ ] ✋ Show your instructor your GitHub repository with your programs in class, and tell them the total size of `pi_home`.
 
-## Extension (Optional)
+## Extensions (Optional)
 
-- [ ] Write a function `sierpinski(n)` that prints a [Sierpinski carpet](https://en.wikipedia.org/wiki/Sierpi%C5%84ski_carpet) of hashtags. A depth of 1 is a 3x3 grid, a depth of 2 is 9x9, a depth of 3 is 27x27, and so on. Each time, the middle square is "punched out."
+- [ ] Want to draw a real fractal? Write a function `sierpinski(n)` that prints a [Sierpinski carpet](https://en.wikipedia.org/wiki/Sierpi%C5%84ski_carpet) of hashtags. A depth of 1 is a 3x3 grid, a depth of 2 is 9x9, a depth of 3 is 27x27, and so on. Each time, the middle square is "punched out."
+- [ ] Measure a **real** folder on your Pi. Write `real_folder_size(path)` using Python's `os` module, then check your answer with `du -sb <folder>` in the terminal. Your total may be a little different, because `du` also counts the space the folders themselves take up.

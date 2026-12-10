@@ -116,7 +116,7 @@ const curriculum = {
                 { file: "Loops-and-Data-Collections-Exercises", type: "exercise", unit: 3, standards: ["CS.HS.1.1", "CS.HS.1.2", "CS.HS.1.3", "CS.HS.1.6", "CS.HS.3.1", "CS.HS.3.2", "MA.HS.S-ID.A", "AP.STAT.1.3", "AP.STAT.1.7"] },
                 { file: "Loops-and-Data-Collections-Lab", type: "assignment", unit: 3, standards: ["CS.HS.1.1", "CS.HS.1.2", "CS.HS.1.3", "CS.HS.1.6", "CS.HS.3.1", "CS.HS.3.2", "AP.STAT.1.3"] },
                 { file: "File-Reading-and-Writing-Notes", type: "notes", unit: 3 },
-                { file: "Temperature-in-Color-Lab", type: "assignment", unit: 3, standards: ["CS.HS.1.1", "CS.HS.1.2", "CS.HS.1.3", "CS.HS.1.6", "CS.HS.1.8", "CS.HS.2.4", "CS.HS.3.1", "CS.HS.3.2", "MA.HS.A-CED.A", "MA.HS.F-BF.A", "MA.HS.F-BF.B", "MA.HS.F-IF.B", "MA.HS.F-IF.C", "MA.HS.F-LE.A", "MA.HS.F-LE.B", "MA.HS.N-Q.A", "MA.HS.S-ID.B", "MA.HS.S-ID.C", "AP.STAT.5.1", "AP.STAT.5.3"] },
+                { file: "Temperature-in-Color-Lab", type: "assignment", unit: 3, standards: ["CS.HS.1.1", "CS.HS.1.2", "CS.HS.1.3", "CS.HS.1.6", "CS.HS.1.8", "CS.HS.2.4", "CS.HS.3.1", "CS.HS.3.2", "MA.HS.A-CED.A", "MA.HS.F-BF.A", "MA.HS.F-BF.B", "MA.HS.F-IF.B", "MA.HS.F-IF.C", "MA.HS.F-LE.A", "MA.HS.F-LE.B", "MA.HS.N-Q.A", "MA.HS.S-ID.B", "MA.HS.S-ID.C", "AP.STAT.5.1", "AP.STAT.5.2", "AP.STAT.5.3", "AP.STAT.5.4"] },
                 { file: "Try-Except-and-Regex-Optional-Lab", type: "optional", unit: 3, standards: ["CS.HS.1.1", "CS.HS.1.2", "CS.HS.1.3", "CS.HS.1.7", "CS.HS.3.1", "CS.HS.3.2"] },
 
                 { file: "Objects-Notes", type: "notes", unit: 4 },
@@ -131,7 +131,7 @@ const curriculum = {
                 
                 { file: "Recursion-Notes", type: "notes", unit: 5 },
                 { file: "Recursion-Exercises", type: "exercise", unit: 5, standards: ["CS.HS.1.1", "CS.HS.1.2", "CS.HS.1.3", "CS.HS.1.4", "CS.HS.1.5", "CS.HS.3.1", "CS.HS.3.2", "MA.HS.F-BF.A", "MA.HS.F-IF.A"] },
-                { file: "Recursion-Lab", type: "assignment", unit: 5, standards: ["CS.HS.1.1", "CS.HS.1.2", "CS.HS.1.3", "CS.HS.1.4", "CS.HS.1.5", "CS.HS.3.1", "CS.HS.3.2", "MA.HS.F-BF.A", "MA.HS.F-IF.A"] },
+                { file: "Recursion-Lab", type: "assignment", unit: 5, standards: ["CS.HS.1.1", "CS.HS.1.2", "CS.HS.1.3", "CS.HS.1.4", "CS.HS.1.5", "CS.HS.1.6", "CS.HS.1.7", "CS.HS.3.1", "CS.HS.3.2", "MA.HS.F-BF.A", "MA.HS.F-IF.A"] },
                 { file: "Binary-Display-Lab", type: "assignment", unit: 5, standards: ["CS.HS.1.1", "CS.HS.1.2", "CS.HS.1.3", "CS.HS.1.4", "CS.HS.1.5", "CS.HS.1.6", "CS.HS.2.4", "CS.HS.3.1", "CS.HS.3.2"] },
                 // { file: "Effective-Collaboration-Activity", type: "wfr", unit: 5 },    
                 

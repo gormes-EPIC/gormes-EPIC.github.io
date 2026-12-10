@@ -119,19 +119,25 @@ This is a **piecewise function**: one output (red) above 72 degrees, and a diffe
 - [ ] **Graph 1:** Make a **scatter plot** of **Celsius vs. Fahrenheit**.
   - [ ] Add a trendline. Try different types (linear, quadratic, and so on) and pick the one with the highest $R^2$ value.
   - [ ] Add a title and axis labels.
+  - [ ] Find the correlation coefficient $r$ with `=CORREL(` and your Celsius and Fahrenheit columns `)`.
+  - [ ] Make a **residual plot**: add a column that predicts Fahrenheit with your trendline's equation, add a column for **actual − predicted**, then make a scatter plot of Celsius vs. residual.
 - [ ] **Graph 2:** Make a **scatter plot** of **temperature over time**. Select only the part of your data where the sensor is **warming back up**.
   - [ ] Add a trendline. Try different types and pick the one with the highest $R^2$ value.
   - [ ] Add a title and axis labels.
 
 ## Step 8: Reflect and Submit
 
-- [ ] Answer the questions about your first graph:
-  - [ ] What is the equation of the line of best fit? How do you know it's the best option?
-  - [ ] Why does that make sense based on what we know about Celsius and Fahrenheit?
-- [ ] Answer the questions about your second graph:
-  - [ ] What kind of model best represents your data (linear, quadratic, exponential)? How do you know it's the best option?
-  - [ ] What is the equation of the line of best fit?
-  - [ ] Why does this make sense for representing temperature? *Hint: research the formula for temperature decay from Newton's Law of Cooling.*
+- [ ] Answer the questions about your first graph (Celsius vs. Fahrenheit):
+  - [ ] What is the equation of your line? What do the slope (1.8) and intercept (32) mean for Celsius and Fahrenheit?
+  - [ ] How do you know a linear model is the best option? Use your $R^2$ and your residual plot.
+  - [ ] What is your $r$? What does it tell you that $R^2$ doesn't?
+- [ ] Answer the questions about your second graph (temperature over time):
+  - [ ] Which model fits best (linear, quadratic, or exponential), and what is its equation? How do you know?
+  - [ ] Why does this model make sense for temperature? *Hint: look up Newton's Law of Cooling.*
+- [ ] Call the curve in your second graph $f(t)$. Sketch each change, or try it in Desmos:
+  - [ ] $f(t) + 5$ (the room and the ice pack are both 5 degrees warmer): how does the graph move, and where does it level off?
+  - [ ] $f(t - 2)$ (the ice pack comes off 2 minutes later): how does the graph move?
+  - [ ] A colder start in the same room: which part of the graph changes? Is that still just a shift?
 - [ ] Attach your GitHub repository to Google Classroom.
 - [ ] ✋ Show your instructor your GitHub repository with your program and your graphs.
 - [ ] ✋ Demonstrate your lights and temperature sensor to your instructor in class.

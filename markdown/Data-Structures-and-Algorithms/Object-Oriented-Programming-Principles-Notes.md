@@ -1,5 +1,9 @@
 # Object-oriented Programming Principles Notes
 
+<pdf-viewer src="assets/presentations/Object-Oriented-Programming-Principles-Notes.pdf" title="OOP Principles Slides"></pdf-viewer>
+
+Follow along with the <a href="assets/presentations/Object-Oriented-Programming-Principles-Handout.pdf" target="_blank">OOP Principles handout</a>.
+
 Object-oriented programming (OOP) is built on **4 principles**. Each one helps you write code that is safer, easier to reuse, and easier to change.
 
 | Principle | The big idea | In Java |

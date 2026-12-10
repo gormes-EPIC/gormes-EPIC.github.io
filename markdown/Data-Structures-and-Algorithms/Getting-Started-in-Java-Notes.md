@@ -1,5 +1,9 @@
 # Getting Started in Java Notes
 
+<pdf-viewer src="assets/presentations/Getting-Started-in-Java-Notes.pdf" title="Getting Started in Java Slides"></pdf-viewer>
+
+Follow along with the <a href="assets/presentations/Getting-Started-in-Java-Handout.pdf" target="_blank">Getting Started in Java handout</a>.
+
 <tabs>
 <tab title="Grade Level">
 

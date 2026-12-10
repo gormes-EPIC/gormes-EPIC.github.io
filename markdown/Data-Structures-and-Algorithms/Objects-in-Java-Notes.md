@@ -1,5 +1,9 @@
 # Objects in Java Notes
 
+<pdf-viewer src="assets/presentations/Objects-in-Java-Notes.pdf" title="Objects in Java Slides"></pdf-viewer>
+
+Follow along with the <a href="assets/presentations/Objects-in-Java-Handout.pdf" target="_blank">Objects in Java handout</a>.
+
 <tabs>
 <tab title="Grade Level">
 
