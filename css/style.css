@@ -1236,7 +1236,7 @@ body:not([class*="-mode"]) h3 { color: var(--text); }
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    padding: 0.75rem 0;
+    padding: 0.75rem 1rem; /* Room on the sides, so Back and Next don't touch the bar's edges */
     margin-bottom: 0.5rem;
     background: var(--surface);
     border-bottom: 1px solid var(--border);
@@ -1331,7 +1331,7 @@ quiz-answer { display: none; }
     display: flex;
     align-items: center;
     gap: 1rem;
-    padding: 0.75rem 0;
+    padding: 0.75rem 1rem; /* Room on the sides, like the quiz bar */
     margin-bottom: 0.5rem;
     background: var(--surface);
     border-bottom: 1px solid var(--border);
@@ -3160,12 +3160,25 @@ body.light-mode .agenda-box .unit-box {
         font-size: 22px;
         opacity: 1;
     }
+    /* Open and folded look the same here, so nothing jumps when you tap it: same padding, same
+       spacing between "TODAY'S AGENDA" and the date, and the arrow in the same spot (it only turns) */
     .unit-section .agenda-header.unit-panel,
-    .unit-section:not(.collapsed) .agenda-header.unit-panel {
+    .unit-section:not(.collapsed) .agenda-header.unit-panel,
+    .unit-section.collapsed .agenda-header.unit-panel {
         flex-wrap: wrap;
         align-items: baseline;
+        column-gap: 0;
+        row-gap: 2px;
         padding: 15px 2.25rem 15px 18px;
     }
+    .unit-section .agenda-header.unit-panel .unit-fold-arrow {
+        top: 50%;
+        bottom: auto;
+        right: 1.25rem;
+        margin: 0;
+        transform: translateY(-50%) rotate(90deg);
+    }
+    .unit-section .agenda-header.unit-panel.collapsed .unit-fold-arrow { transform: translateY(-50%) rotate(0deg); }
     .unit-section .agenda-header .agenda-label,
     .unit-section.collapsed .agenda-header .agenda-label,
     .unit-section .agenda-header .agenda-month,
