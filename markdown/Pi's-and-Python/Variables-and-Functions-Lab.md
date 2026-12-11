@@ -290,6 +290,7 @@ To test your program, use the following inputs and expected outputs.
 1. What is a variable type?
 2. What is the return type of the function `calculate_mars_weight()`?
 3. What are some string functions you used in the problems this lab? Are you able to use those same functions on variables that are not strings? 
+4. Think about Weight on Mars. Is the relationship between Earth weight and Mars weight linear? What would the graph look like? What does 0.378 mean?
 
 <details>
 <summary>Need help getting started? See sentence starters.</summary>
@@ -297,6 +298,7 @@ To test your program, use the following inputs and expected outputs.
 1. "A variable type tells you ___. Some examples are ___."
 2. "The return type of `calculate_mars_weight()` is ___, because ___."
 3. "Some string functions I used were ___. When I tried them on a variable that is not a string, ___."
+4. "The relationship is / is not linear because ___. The graph would look like ___. The number 0.378 means ___."
 
 </details>
 

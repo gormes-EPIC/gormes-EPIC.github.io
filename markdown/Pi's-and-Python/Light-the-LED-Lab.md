@@ -47,11 +47,11 @@ Ohm's law states **V = IR**. **V** represents voltage and is measured in volts(V
 
 5. Next, we need to find the safe current value for the LED. This information is also [on the SparkFun website](https://www.sparkfun.com/led-basic-red-5mm.html). 
 
-6. But wait! There are two things we need to do before we can plug all our current into our function. Since we only want about half the maximum current to be applied to our LED, half your safe current value. Our safe current value is still in **mA** instead of **A**, so divide your **mA** value by 1000 to get it to **A**.   
+6. But wait! There are two things we need to do before we can plug all our current into our function. Since we only want about half the maximum current to be applied to our LED, half your safe current value. Our safe current value is still in **mA** instead of **A**, so divide your **mA** value by 1000 to get it to **A**. Show this conversion in your work, with the units written next to each number.
 
 7. Now, plug all of your values in and solve for resistance. Check your work with an instructor before moving forward.
 
-8. You must select a resistor with **the resistance you solved for or greater** or your LED will explode.
+8. Resistors only come in certain values, like 100Ω, 220Ω, and 330Ω. You probably won't find one that matches your answer exactly. You must select a resistor with **the resistance you solved for or greater** or your LED will explode.
    
 9. Check your math with your instructor before continuing
 
@@ -115,6 +115,7 @@ source venv/bin/activate
 2. Does the LED orientation matter (cathode & anode)?
 3. Why do you put a resistor in your circuit?
 4. How will a resistor with greater resistance affect the light?
+5. Resistors only come in certain values. Which one do you pick, and why must it round up?
 
 <details>
 <summary>Need help getting started? See sentence starters.</summary>
@@ -123,12 +124,13 @@ source venv/bin/activate
 2. "The LED orientation does / does not matter because ___."
 3. "A resistor is in the circuit to ___."
 4. "A resistor with more resistance would make the light ___, because ___."
+5. "I picked the ___Ω resistor. It must round up because ___."
 
 </details>
 
 ## How to Submit
 
-Attach your GitHub repository to Google Classroom. Then, show your instructor your GitHub repository with your program and demonstrate your light turns on in class. Show your instructor your math for calculating the appropriate resistor. You will also need to answer the reflection questions.
+Attach your GitHub repository to Google Classroom. Then, show your instructor your GitHub repository with your program and demonstrate your light turns on in class. Show your instructor your math for calculating the appropriate resistor, including your mA to A conversion. You will also need to answer the reflection questions.
 
 ## Rubric
 - **20 points** - All required items are present.

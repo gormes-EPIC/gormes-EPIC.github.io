@@ -133,6 +133,7 @@ main()
   - [ ] What is a variable type?
   - [ ] What is the return type of the function `calculate_mars_weight()`?
   - [ ] What are some string functions you used in this lab? Can you use those same functions on variables that are not strings?
+  - [ ] Think about Weight on Mars. Is the relationship between Earth weight and Mars weight linear? What would the graph look like? What does 0.378 mean?
 - [ ] Make sure all four programs are pushed to your GitHub repository.
 - [ ] Attach your GitHub repository to Google Classroom.
 - [ ] ✋ Show your instructor your GitHub repository with your 4 programs.

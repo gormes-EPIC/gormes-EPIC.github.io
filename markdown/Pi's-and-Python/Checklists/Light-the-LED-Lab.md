@@ -10,10 +10,10 @@
 - [ ] Find the LED's **forward voltage** (**V_forward**) on the [SparkFun LED page](https://www.sparkfun.com/led-basic-red-5mm.html) and write it down.
 - [ ] Find the LED's **safe current** on the same [SparkFun LED page](https://www.sparkfun.com/led-basic-red-5mm.html) and write it down.
 - [ ] Cut the safe current in half. We only want about half the maximum current going through the LED.
-- [ ] Convert that current from **mA** to **A** by dividing it by 1000.
+- [ ] Convert that current from **mA** to **A** by dividing it by 1000. Show this step in your work, with units.
 - [ ] Plug all of your values into your equation and solve for **R**.
 - [ ] ✋ Show your math to your instructor before moving on.
-- [ ] Pick a resistor with **the resistance you solved for or greater**. A smaller resistor can burn out the LED.
+- [ ] Pick a resistor with **the resistance you solved for or greater**. Resistors only come in certain values, so you'll usually round up to the next one. A smaller resistor can burn out the LED.
 
 ## Step 2: Gather Your Materials
 
@@ -98,8 +98,9 @@
   - [ ] Does the LED's orientation matter (cathode and anode)?
   - [ ] Why do you put a resistor in your circuit?
   - [ ] How would a resistor with greater resistance affect the light?
+  - [ ] Resistors only come in certain values. Which one do you pick, and why must it round up?
 - [ ] Attach your GitHub repository to Google Classroom.
-- [ ] ✋ Show your instructor your GitHub repository and your resistor math.
+- [ ] ✋ Show your instructor your GitHub repository and your resistor math, including your mA to A conversion.
 - [ ] ✋ Show your instructor your LED turning on in class.
 
 ## Extensions (Optional)
